@@ -84,12 +84,9 @@ Work cleanly and independently inside the current directory. Prioritize calm bip
 
 ## Pipeline Overview
 
-```mermaid
-flowchart LR
-    H["1. Human\nRaw Monocular Video(s)\n(*.mp4)"] -->|"video_recon (Sol / Neon)\nSAM3 + DA3 + Human3R + AnyHand + FoundationPose"| M["2. Meta-Human\nMetric SMPL-X + 6-DoF Object\n+ Shared 3D Room + Contact Targets"]
-    M -->|"pipeline/step0 & step0b\ncluster_handoff.json + Scene Agent PBR"| A["3a. Humanoid Stage A\nWhole-Body Kinematic & Contact Retargeting\n(human2robot: AgiBot A3 & G1 + X-Hand)"]
-    A -->|"pipeline/step2..step4\nSuperMimic-ObjWM (MuJoCo-Warp)"| B["3b. Humanoid Stage B\nClosed-Loop Physics Dynamics\n(.npz + 50 Hz PBR .mp4)"]
-```
+<p align="center">
+  <img src="docs/assets/pipeline_overview.png" alt="HMH Pipeline Overview: Human -> Meta-Human -> Humanoid" width="100%">
+</p>
 
 ### Unified Monorepo Layout
 
