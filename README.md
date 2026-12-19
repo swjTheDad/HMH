@@ -1,5 +1,8 @@
 # HMH: Human -> Meta-Human -> Humanoid
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.23185-b31b1b.svg)](https://arxiv.org/abs/2612.23185)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 > [!NOTE]
 > **An Honest Note Before You Start**
 >
@@ -190,6 +193,24 @@ Integration tests that require optional downloaded assets (`SMPLX_MALE.pkl`, rob
 - **Stage 0 (Human -> Meta-Human)**: [`video_recon/README.md`](video_recon/README.md) · [`video_recon/docs/INSTALL.md`](video_recon/docs/INSTALL.md) · [`video_recon/docs/BATCH.md`](video_recon/docs/BATCH.md) · [`video_recon/docs/design/STAGED_PIPELINE.md`](video_recon/docs/design/STAGED_PIPELINE.md) · [`video_recon/environments/README.md`](video_recon/environments/README.md) · [`video_recon/external/README.md`](video_recon/external/README.md)
 - **Stage A (Meta-Human -> Humanoid)**: [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) · [`docs/INPUTS.md`](docs/INPUTS.md) · [`docs/REWARDS.md`](docs/REWARDS.md) · [`docs/VALIDATION.md`](docs/VALIDATION.md) · [`docs/EXTENDING.md`](docs/EXTENDING.md) · [`tasks/agibot_a3/README.md`](tasks/agibot_a3/README.md)
 - **Stage B (SuperMimic-ObjWM)**: [`supermimic/README.md`](supermimic/README.md) · [`supermimic/ARCHITECTURE.md`](supermimic/ARCHITECTURE.md)
+
+---
+
+## Citation
+
+If you find this work useful in your research, please cite:
+
+```bibtex
+@misc{shen2026humanmetahumanhumanoidsmall,
+      title={Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos},
+      author={Weijie Shen and Yitian Liu and Zhixuan Liang and Yiming Meng and Yusen Qin and Yichao Yan and XiaoKang Yang and Feng Yang and Lei Xu and Xinping Guan and Yao Mu},
+      year={2026},
+      eprint={2612.23185},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.23185},
+}
+```
 
 ---
 
