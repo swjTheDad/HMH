@@ -1,0 +1,15 @@
+{
+  "schema_version": "a3-contact-materials/v1",
+  "sliding_friction": {
+    "foot_ground": 0.8,
+    "hand_object": 0.6,
+    "hard_shell_external": 0.3,
+    "object_support": 0.4
+  },
+  "assumptions": [
+    "Dry clean indoor contacts; engineering assumptions, not measured A3 materials.",
+    "Native palm/finger collision shapes approximate soft gripping pads; no separate palm-back material.",
+    "Fixed friction shared by training and evaluation; inherited foot friction randomization disabled.",
+    "Object mass is specified separately in the task JSON: 4 kg for the box and chair baseline."
+  ]
+}

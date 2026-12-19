@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obj-retarget"
+version = "0.3.0"
+description = "Video to digital human, rigid object and task scene reconstruction"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy==1.26.4", "scipy==1.15.3", "opencv-python==4.11.0.86", "trimesh==4.7.0", "h5py==3.14.0", "PyYAML==6.0.2", "mujoco==3.4.0", "PyOpenGL>=3.1.10", "pillow>=10.3", "huggingface-hub>=0.30,<1", "requests>=2.32", "rtree>=1.4", "torch==2.6.0", "torchvision==0.21.0", "smplx==0.1.28", "open3d==0.19.0", "networkx>=3.3,<4", "ipywidgets>=8.0.4", "iopath", "ninja", "threadpoolctl>=3", "modelscope", "setuptools<81", "wheel"]
+
+[project.optional-dependencies]
+cuda = ["pytorch3d==0.7.9", "nvdiffrast==0.4.0"]
+supervision = ["websocket-client>=1.6,<2"]
+
+[project.scripts]
+obj-retarget-scene = "obj_retarget.scene:main"
+obj-retarget-pipeline = "obj_retarget.pipeline.__main__:main"
+obj-retarget-setup = "obj_retarget.frontend.setup:main"
+obj-retarget-doctor = "obj_retarget.frontend.doctor:main"
+obj-retarget-hunyuan2mv = "obj_retarget.frontend.hunyuan:main"
+obj-retarget-weights = "obj_retarget.frontend.weights:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["obj_retarget*"]
+
+[tool.setuptools.package-data]
+"obj_retarget.humanfit" = ["surface_ties.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+no-build-isolation-package = ["pytorch3d", "nvdiffrast"]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+pytorch3d = { git = "https://github.com/facebookresearch/pytorch3d.git", rev = "0a7d4c1a171e8b768c63f15b17564f9ad495f49b" }
+nvdiffrast = { git = "https://github.com/NVlabs/nvdiffrast.git", rev = "253ac4fcea7de5f396371124af597e6cc957bfae" }
+
+[[tool.uv.dependency-metadata]]
+name = "pytorch3d"
+version = "0.7.9"
+requires-dist = ["iopath"]
+
+[[tool.uv.dependency-metadata]]
+name = "nvdiffrast"
+version = "0.4.0"
+requires-dist = ["numpy"]

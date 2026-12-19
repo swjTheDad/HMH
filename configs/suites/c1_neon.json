@@ -1,0 +1,10 @@
+{
+  "schema": "supermimic-objwm-a3-suite/v1",
+  "suite": "c1_neon",
+  "clips": [
+    "../../clips/c1_02/clip.json",
+    "../../clips/c1_04/clip.json",
+    "../../clips/c1_06/clip.json",
+    "../../clips/c1_08/clip.json"
+  ]
+}

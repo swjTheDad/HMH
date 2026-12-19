@@ -1,0 +1,14 @@
+{
+  "interaction_mode": "independent_video_v2",
+  "runtime": "${project_root}/configs/workflow_runtime.json",
+  "gpu_devices": ["0", "1", "2", "3"],
+  "gpu_min_free_mb": 18000,
+  "max_parallel_compute": 8,
+  "moge_frame_stride": 1,
+  "shared_environment": {
+    "scene": "${HMH_TASK_DIR}/environment/shared/scene.json",
+    "registrations": {"episode_a": "${HMH_TASK_DIR}/environment/episode_a/registration.json"}
+  },
+  "shared_object_scale": "${HMH_TASK_DIR}/scale/export/shared_scale.json",
+  "videos": [{"episode_id": "episode_a", "video": "${HMH_TASK_DIR}/videos/episode_a.mp4", "imports": {}}]
+}

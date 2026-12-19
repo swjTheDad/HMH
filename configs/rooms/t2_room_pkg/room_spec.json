@@ -1,0 +1,3956 @@
+{
+  "room_id": "t2_room_pkg",
+  "description": "Task 2 dormitory corridor, measured from the six calibrated clean plates and the t2_01 through t2_06 human and box tracks. Cabinet fronts, berth fascias and the beech door use rectified t2_05 photography. The cabinet skins lie 25 mm and 4 mm inward of the left and right fitted planes. The door leaf is recessed 215 mm.",
+  "floor_material": "corridor_porcelain",
+  "object_material": "corrugated_kraft",
+  "sky_top_rgb": [
+    0.848,
+    0.864,
+    0.857
+  ],
+  "sky_bottom_rgb": [
+    0.777,
+    0.785,
+    0.762
+  ],
+  "headlight_ambient": [
+    0.647,
+    0.648,
+    0.644
+  ],
+  "headlight_diffuse": [
+    0.145,
+    0.145,
+    0.142
+  ],
+  "headlight_specular": [
+    0.014,
+    0.014,
+    0.014
+  ],
+  "lights": [
+    {
+      "name": "ceiling_key",
+      "pos": [
+        0.629380496,
+        -0.791564652,
+        2.68
+      ],
+      "dir": [
+        -0.275442366,
+        -0.158090173,
+        -0.948229403
+      ],
+      "directional": true,
+      "castshadow": true,
+      "diffuse": [
+        0.056,
+        0.052,
+        0.046
+      ],
+      "specular": [
+        0.025,
+        0.024,
+        0.02
+      ],
+      "ambient": [
+        0.029,
+        0.028,
+        0.025
+      ]
+    },
+    {
+      "name": "ceiling_diffuser",
+      "pos": [
+        0.462990589,
+        -0.158465608,
+        2.68
+      ],
+      "dir": [
+        0.270982357,
+        0.175672299,
+        -0.946418409
+      ],
+      "directional": true,
+      "castshadow": true,
+      "diffuse": [
+        0.039,
+        0.038,
+        0.033
+      ],
+      "specular": [
+        0.02,
+        0.018,
+        0.016
+      ],
+      "ambient": [
+        0.023,
+        0.022,
+        0.022
+      ]
+    },
+    {
+      "name": "overhead_bounce",
+      "pos": [
+        0.95808819,
+        -1.022976086,
+        2.6
+      ],
+      "dir": [
+        -0.05695835,
+        0.022817094,
+        -0.998115788
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.078,
+        0.074,
+        0.066
+      ],
+      "specular": [
+        0.018,
+        0.016,
+        0.014
+      ],
+      "ambient": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_cupboard_fill",
+      "pos": [
+        1.269230188,
+        -0.326922455,
+        2.44
+      ],
+      "dir": [
+        -0.729120828,
+        -0.497762848,
+        -0.469696674
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.213,
+        0.216,
+        0.217
+      ],
+      "specular": [
+        0.031,
+        0.032,
+        0.032
+      ],
+      "ambient": [
+        0.05,
+        0.051,
+        0.054
+      ]
+    },
+    {
+      "name": "right_cupboard_fill",
+      "pos": [
+        0.224619497,
+        -1.076114355,
+        2.58
+      ],
+      "dir": [
+        0.334600615,
+        0.819230943,
+        -0.465728559
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.25,
+        0.245,
+        0.237
+      ],
+      "specular": [
+        0.037,
+        0.036,
+        0.031
+      ],
+      "ambient": [
+        0.051,
+        0.051,
+        0.053
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "corridor_porcelain",
+      "kind": "procedural_tile_floor",
+      "rgba": [
+        0.612,
+        0.622,
+        0.61,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.561,
+        0.576,
+        0.555
+      ],
+      "specular": 0.1,
+      "shininess": 0.29,
+      "reflectance": 0.05,
+      "texrepeat": [
+        0.44,
+        0.44
+      ],
+      "texuniform": true,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "corrugated_kraft",
+      "kind": "procedural_cardboard",
+      "rgba": [
+        0.76,
+        0.6,
+        0.42,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.6,
+        0.445,
+        0.302
+      ],
+      "specular": 0.045,
+      "shininess": 0.16,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "warm_white_plaster",
+      "kind": "procedural_plaster",
+      "rgba": [
+        0.822,
+        0.845,
+        0.839,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.809,
+        0.832,
+        0.827
+      ],
+      "specular": 0.025,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "porcelain_enamel_steel",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.55,
+        0.598,
+        0.596,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.11,
+      "shininess": 0.32,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "shaded_enamel_steel",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.309,
+        0.342,
+        0.332,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.09,
+      "shininess": 0.29,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "loft_rail_enamel",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.799,
+        0.852,
+        0.847,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.13,
+      "shininess": 0.29,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "maple_edge_banding",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.542,
+        0.462,
+        0.371,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.085,
+      "shininess": 0.24,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "plinth_recess",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.283,
+        0.267,
+        0.237,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.045,
+      "shininess": 0.19,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "beech_door_casing",
+      "kind": "procedural_wood_grain",
+      "rgba": [
+        0.71,
+        0.63,
+        0.526,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.659,
+        0.568,
+        0.471
+      ],
+      "specular": 0.09,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "rebate_shadow",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.206,
+        0.176,
+        0.145,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.035,
+      "shininess": 0.16,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "loft_deck",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.694,
+        0.704,
+        0.674,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.15,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "vent_frame",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.495,
+        0.55,
+        0.552,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.1,
+      "shininess": 0.27,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "vent_louvre",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.174,
+        0.207,
+        0.213,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.05,
+      "shininess": 0.2,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "satin_nickel",
+      "kind": "solid_pbr",
+      "rgba": [
+        0.64,
+        0.675,
+        0.674,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.29,
+      "shininess": 0.44,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": null,
+      "homography_panel": null,
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_cupboard_fronts",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/cupboard_fronts",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_maple_fascia",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/berth_fascia",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_steel_post_face",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/entry_corner_post",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_end_veneer",
+      "kind": "video_homography",
+      "rgba": [
+        0.39,
+        0.33,
+        0.26,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.04,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        3.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        1.180571033,
+        -1.924944094,
+        0.735285779
+      ],
+      "quad_u_vec": [
+        0.034644471,
+        0.040105672,
+        0.00054378
+      ],
+      "quad_v_vec": [
+        -0.000270665,
+        -0.002369257,
+        0.19198519
+      ]
+    },
+    {
+      "name": "left_pull_inlay",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/pull_grip_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_upper_pull_mount",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/pull_upper_foot_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_lower_pull_mount",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "left_cabinet/pull_lower_foot_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "left_rear_leaf_1",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.577513127,
+        -1.223693412,
+        1.081919364
+      ],
+      "quad_u_vec": [
+        0.011730075,
+        -0.010131316,
+        -0.000108492
+      ],
+      "quad_v_vec": [
+        -0.000306184,
+        -0.002680177,
+        0.217179611
+      ]
+    },
+    {
+      "name": "left_entry_leaf_1",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.891749978,
+        -1.495101133,
+        1.079012984
+      ],
+      "quad_u_vec": [
+        0.012108465,
+        -0.010458133,
+        -0.000111991
+      ],
+      "quad_v_vec": [
+        -0.000306184,
+        -0.002680177,
+        0.217179611
+      ]
+    },
+    {
+      "name": "left_rear_leaf_2",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        -0.377269511,
+        -0.398908406,
+        1.08078416
+      ],
+      "quad_u_vec": [
+        0.011730075,
+        -0.010131316,
+        -0.000108492
+      ],
+      "quad_v_vec": [
+        -0.000320235,
+        -0.002803168,
+        0.227145739
+      ]
+    },
+    {
+      "name": "left_entry_leaf_2",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.015104797,
+        -0.737803787,
+        1.077155086
+      ],
+      "quad_u_vec": [
+        0.012108465,
+        -0.010458133,
+        -0.000111991
+      ],
+      "quad_v_vec": [
+        -0.000320235,
+        -0.002803168,
+        0.227145739
+      ]
+    },
+    {
+      "name": "right_cupboard_fronts",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/cupboard_fronts",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_maple_fascia",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/berth_fascia",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_steel_post_face",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/entry_corner_post",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_end_veneer",
+      "kind": "video_homography",
+      "rgba": [
+        0.39,
+        0.33,
+        0.26,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.04,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        3.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        1.614393374,
+        -0.359658537,
+        0.890832979
+      ],
+      "quad_u_vec": [
+        0.077741466,
+        0.090092837,
+        0.000738275
+      ],
+      "quad_v_vec": [
+        -0.008577525,
+        0.003878744,
+        0.429896943
+      ]
+    },
+    {
+      "name": "right_pull_inlay",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/pull_grip_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_upper_pull_mount",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/pull_upper_foot_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_lower_pull_mount",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "right_cabinet/pull_lower_foot_1",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    },
+    {
+      "name": "right_rear_leaf_1",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.895918193,
+        -0.059424155,
+        1.063325037
+      ],
+      "quad_u_vec": [
+        -0.011731101,
+        0.010125481,
+        -0.000325422
+      ],
+      "quad_v_vec": [
+        -0.004259023,
+        0.001925924,
+        0.213457947
+      ]
+    },
+    {
+      "name": "right_entry_leaf_1",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        1.146270447,
+        -0.275511017,
+        1.070269837
+      ],
+      "quad_u_vec": [
+        -0.012109524,
+        0.010452109,
+        -0.00033592
+      ],
+      "quad_v_vec": [
+        -0.004259023,
+        0.001925924,
+        0.213457947
+      ]
+    },
+    {
+      "name": "right_rear_leaf_2",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.169542823,
+        0.568585663,
+        0.914735299
+      ],
+      "quad_u_vec": [
+        -0.011731101,
+        0.010125481,
+        -0.000325422
+      ],
+      "quad_v_vec": [
+        -0.001760028,
+        0.000795882,
+        0.088210835
+      ]
+    },
+    {
+      "name": "right_entry_leaf_2",
+      "kind": "video_homography",
+      "rgba": [
+        0.67,
+        0.7,
+        0.68,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": null,
+      "quad_center": [
+        0.436918582,
+        0.337805282,
+        0.922152333
+      ],
+      "quad_u_vec": [
+        -0.012109524,
+        0.010452109,
+        -0.00033592
+      ],
+      "quad_v_vec": [
+        -0.001760028,
+        0.000795882,
+        0.088210835
+      ]
+    },
+    {
+      "name": "beech_door_leaf",
+      "kind": "video_homography",
+      "rgba": [
+        0.8,
+        0.8,
+        0.78,
+        1.0
+      ],
+      "secondary_rgb": [
+        0.74,
+        0.72,
+        0.68
+      ],
+      "specular": 0.025,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false,
+      "source_episode": "t2_05",
+      "homography_panel": "door/door_leaf",
+      "quad_center": null,
+      "quad_u_vec": null,
+      "quad_v_vec": null
+    }
+  ],
+  "entities": [
+    {
+      "name": "left_cabinet",
+      "friction": [
+        0.8,
+        0.015,
+        0.001
+      ],
+      "load_bearing_or_lean": true,
+      "panels": [
+        {
+          "name": "cupboard_fronts",
+          "inward_face_center": [
+            0.303081304,
+            -0.981570522,
+            0.708687837
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 2.445,
+          "height": 1.358,
+          "thickness": 0.026,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "both",
+          "material": "left_cupboard_fronts",
+          "supports_object_lean": null
+        },
+        {
+          "name": "berth_fascia",
+          "inward_face_center": [
+            0.302661477,
+            -0.99021063,
+            1.47013936
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 2.445,
+          "height": 0.165,
+          "thickness": 0.031,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "visual",
+          "material": "left_maple_fascia",
+          "supports_object_lean": null
+        },
+        {
+          "name": "cabinet_body",
+          "inward_face_center": [
+            0.99553246,
+            -2.110483211,
+            0.769738055
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.748,
+          "height": 1.512,
+          "thickness": 2.484,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_end_veneer",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_end_infill",
+          "inward_face_center": [
+            1.010833967,
+            -2.122273112,
+            0.810617293
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.713,
+          "height": 1.598,
+          "thickness": 0.025,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_end_veneer",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_corner_post",
+          "inward_face_center": [
+            1.267528912,
+            -1.846577812,
+            0.818881843
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.052,
+          "height": 1.821,
+          "thickness": 0.072,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_steel_post_face",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rear_leaf_at_pull_1",
+          "inward_face_center": [
+            0.690145219,
+            -1.319652947,
+            1.080893934
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 0.264934263,
+          "height": 0.434392728,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "visual",
+          "material": "left_rear_leaf_1",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_leaf_at_pull_1",
+          "inward_face_center": [
+            0.835344374,
+            -1.445062083,
+            1.079550986
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 0.118795067,
+          "height": 0.434392728,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "visual",
+          "material": "left_entry_leaf_1",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_1",
+          "inward_face_center": [
+            0.856373032,
+            -1.432169253,
+            0.933163931
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.008,
+          "height": 0.132214071,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_1",
+          "inward_face_center": [
+            0.849678138,
+            -1.44048894,
+            0.871940072
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_1",
+          "inward_face_center": [
+            0.849497394,
+            -1.442071087,
+            1.000144253
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_2",
+          "inward_face_center": [
+            0.753585272,
+            -1.343424616,
+            0.936592295
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.008,
+          "height": 0.135328269,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_2",
+          "inward_face_center": [
+            0.746892574,
+            -1.351725089,
+            0.873811456
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_2",
+          "inward_face_center": [
+            0.746707439,
+            -1.353345664,
+            1.005129595
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rear_leaf_at_pull_2",
+          "inward_face_center": [
+            -0.227219782,
+            -0.527185716,
+            1.079412654
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 0.363820823,
+          "height": 0.454326521,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "visual",
+          "material": "left_rear_leaf_2",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_leaf_at_pull_2",
+          "inward_face_center": [
+            -0.042951898,
+            -0.686338682,
+            1.077708359
+          ],
+          "room_normal": [
+            0.653669011,
+            0.756711013,
+            0.01026
+          ],
+          "width": 0.123158537,
+          "height": 0.454326521,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756779031,
+            0.653633311,
+            0.006999457
+          ],
+          "role": "visual",
+          "material": "left_entry_leaf_2",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_3",
+          "inward_face_center": [
+            -0.019232966,
+            -0.675667863,
+            0.923803781
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.008,
+          "height": 0.134296179,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_3",
+          "inward_face_center": [
+            -0.025926392,
+            -0.683974704,
+            0.861538947
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_3",
+          "inward_face_center": [
+            -0.026110072,
+            -0.685582543,
+            0.991825076
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_4",
+          "inward_face_center": [
+            -0.130678736,
+            -0.579410701,
+            0.92476301
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.008,
+          "height": 0.133740738,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_4",
+          "inward_face_center": [
+            -0.137372553,
+            -0.587720969,
+            0.862775876
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_4",
+          "inward_face_center": [
+            -0.13755545,
+            -0.589321954,
+            0.992506606
+          ],
+          "room_normal": [
+            0.756779031,
+            -0.653633311,
+            -0.006999457
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653669267,
+            0.756710792,
+            0.010259998
+          ],
+          "role": "visual",
+          "material": "left_upper_pull_mount",
+          "supports_object_lean": null
+        }
+      ],
+      "boxes": [
+        {
+          "name": "recessed_plinth",
+          "center": [
+            0.06964482,
+            -1.280588846,
+            -0.035888523
+          ],
+          "half_size": [
+            1.2465,
+            0.0625,
+            0.3745
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "plinth_recess"
+        },
+        {
+          "name": "loft_deck_cap",
+          "center": [
+            0.06246399,
+            -1.300594708,
+            1.55597727
+          ],
+          "half_size": [
+            1.252,
+            0.0125,
+            0.389
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "maple_edge_banding"
+        },
+        {
+          "name": "sleeping_platform",
+          "center": [
+            0.030106825,
+            -1.295638318,
+            1.594995826
+          ],
+          "half_size": [
+            1.179,
+            0.0295,
+            0.334
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_deck"
+        },
+        {
+          "name": "end_crossmember",
+          "center": [
+            1.000003621,
+            -2.122430025,
+            0.440071507
+          ],
+          "half_size": [
+            0.0125,
+            0.0275,
+            0.3645
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "shaded_enamel_steel"
+        },
+        {
+          "name": "outer_end_stile",
+          "center": [
+            0.75437874,
+            -2.390427087,
+            0.766943408
+          ],
+          "half_size": [
+            0.0275,
+            0.853,
+            0.0175
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "end_top_beading",
+          "center": [
+            0.999366951,
+            -2.126538521,
+            1.612110314
+          ],
+          "half_size": [
+            0.0175,
+            0.0085,
+            0.353
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "maple_edge_banding"
+        },
+        {
+          "name": "rear_corner_post",
+          "center": [
+            -0.653796005,
+            -0.1892726,
+            0.84912661
+          ],
+          "half_size": [
+            0.0225,
+            0.897,
+            0.0255
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_top_rail",
+          "center": [
+            0.290164734,
+            -1.011044722,
+            1.707382953
+          ],
+          "half_size": [
+            1.259,
+            0.018,
+            0.0165
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_1",
+          "center": [
+            -0.266061006,
+            -0.528251383,
+            1.634550829
+          ],
+          "half_size": [
+            0.013,
+            0.069,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_2",
+          "center": [
+            0.10400394,
+            -0.847878072,
+            1.631128095
+          ],
+          "half_size": [
+            0.013,
+            0.069,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_3",
+          "center": [
+            0.474068887,
+            -1.167504761,
+            1.627705361
+          ],
+          "half_size": [
+            0.013,
+            0.069,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_4",
+          "center": [
+            0.844133833,
+            -1.487131451,
+            1.624282626
+          ],
+          "half_size": [
+            0.013,
+            0.069,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "door_joint_1",
+          "center": [
+            0.791015233,
+            -1.401044394,
+            0.66219584
+          ],
+          "half_size": [
+            0.00085,
+            0.635,
+            0.00055
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "pull_cap_1",
+          "center": [
+            0.84593279,
+            -1.425133903,
+            0.933236034
+          ],
+          "half_size": [
+            0.0025,
+            0.065107035,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "pull_cap_2",
+          "center": [
+            0.74314503,
+            -1.336389266,
+            0.936664398
+          ],
+          "half_size": [
+            0.0025,
+            0.066664134,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "door_joint_2",
+          "center": [
+            -0.088946181,
+            -0.641017928,
+            0.670334611
+          ],
+          "half_size": [
+            0.00085,
+            0.635,
+            0.00055
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "pull_cap_3",
+          "center": [
+            -0.029673208,
+            -0.668632513,
+            0.923875884
+          ],
+          "half_size": [
+            0.0025,
+            0.06614809,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "pull_cap_4",
+          "center": [
+            -0.141118977,
+            -0.572375351,
+            0.924835113
+          ],
+          "half_size": [
+            0.0025,
+            0.065870369,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.245530536,
+            0.247639223,
+            0.658441201,
+            0.666966832
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        }
+      ]
+    },
+    {
+      "name": "right_cabinet",
+      "friction": [
+        0.8,
+        0.015,
+        0.001
+      ],
+      "load_bearing_or_lean": true,
+      "panels": [
+        {
+          "name": "cupboard_fronts",
+          "inward_face_center": [
+            0.685989239,
+            0.124677917,
+            0.702899503
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 1.93,
+          "height": 1.308,
+          "thickness": 0.026,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "both",
+          "material": "right_cupboard_fronts",
+          "supports_object_lean": null
+        },
+        {
+          "name": "berth_fascia",
+          "inward_face_center": [
+            0.670704287,
+            0.130537249,
+            1.436217503
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 1.93,
+          "height": 0.159,
+          "thickness": 0.031,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "visual",
+          "material": "right_maple_fascia",
+          "supports_object_lean": null
+        },
+        {
+          "name": "cabinet_body",
+          "inward_face_center": [
+            1.686816059,
+            -0.249673828,
+            0.797263123
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.688,
+          "height": 1.456,
+          "thickness": 1.969,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_end_veneer",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_end_infill",
+          "inward_face_center": [
+            1.710177607,
+            -0.250359634,
+            0.838745261
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.62,
+          "height": 1.542,
+          "thickness": 0.025,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_end_veneer",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_corner_post",
+          "inward_face_center": [
+            1.49372037,
+            -0.521523159,
+            0.871381237
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.085,
+          "height": 1.807,
+          "thickness": 0.072,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_steel_post_face",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rear_leaf_at_pull_1",
+          "inward_face_center": [
+            0.975587299,
+            -0.12951001,
+            1.065546985
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 0.181255794,
+          "height": 0.427018236,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "visual",
+          "material": "right_rear_leaf_1",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_leaf_at_pull_1",
+          "inward_face_center": [
+            1.088843113,
+            -0.227264646,
+            1.068688714
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 0.118028144,
+          "height": 0.427018236,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "visual",
+          "material": "right_entry_leaf_1",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_1",
+          "inward_face_center": [
+            0.97989289,
+            -0.161203619,
+            0.933677783
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.008,
+          "height": 0.134605966,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_1",
+          "inward_face_center": [
+            0.989123343,
+            -0.153733185,
+            0.871476633
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_1",
+          "inward_face_center": [
+            0.98651805,
+            -0.152555075,
+            1.002051297
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_2",
+          "inward_face_center": [
+            1.085034707,
+            -0.251938125,
+            0.934558319
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.008,
+          "height": 0.136212557,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_2",
+          "inward_face_center": [
+            1.094281184,
+            -0.244474936,
+            0.871554066
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_2",
+          "inward_face_center": [
+            1.091643843,
+            -0.243282335,
+            1.003734936
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rear_leaf_at_pull_2",
+          "inward_face_center": [
+            0.258516342,
+            0.490468878,
+            0.917215353
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 0.205843153,
+          "height": 0.176463963,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "visual",
+          "material": "right_rear_leaf_2",
+          "supports_object_lean": null
+        },
+        {
+          "name": "entry_leaf_at_pull_2",
+          "inward_face_center": [
+            0.380283909,
+            0.385367483,
+            0.920593199
+          ],
+          "room_normal": [
+            -0.653289679,
+            -0.757082628,
+            -0.006203997
+          ],
+          "width": 0.1159335,
+          "height": 0.176463963,
+          "thickness": 0.002,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "role": "visual",
+          "material": "right_entry_leaf_2",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_3",
+          "inward_face_center": [
+            0.275516963,
+            0.446835349,
+            0.905587288
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.008,
+          "height": 0.121008917,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_3",
+          "inward_face_center": [
+            0.2846118,
+            0.454367109,
+            0.850183033
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_3",
+          "inward_face_center": [
+            0.282277738,
+            0.455422568,
+            0.967163907
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_upper_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_grip_4",
+          "inward_face_center": [
+            0.369024143,
+            0.366113525,
+            0.909749511
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.008,
+          "height": 0.132380786,
+          "thickness": 0.012,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_pull_inlay",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_lower_foot_4",
+          "inward_face_center": [
+            0.378232402,
+            0.373593996,
+            0.848660685
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_lower_pull_mount",
+          "supports_object_lean": null
+        },
+        {
+          "name": "pull_upper_foot_4",
+          "inward_face_center": [
+            0.375671496,
+            0.374752033,
+            0.977010702
+          ],
+          "room_normal": [
+            0.756845257,
+            -0.653256816,
+            0.020994974
+          ],
+          "width": 0.0226,
+          "height": 0.016,
+          "thickness": 0.015,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.653289633,
+            0.757082668,
+            0.006203996
+          ],
+          "role": "visual",
+          "material": "right_upper_pull_mount",
+          "supports_object_lean": null
+        }
+      ],
+      "boxes": [
+        {
+          "name": "recessed_plinth",
+          "center": [
+            0.951234134,
+            0.372486253,
+            -0.005214489
+          ],
+          "half_size": [
+            0.989,
+            0.058,
+            0.3445
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "plinth_recess"
+        },
+        {
+          "name": "loft_deck_cap",
+          "center": [
+            0.920321736,
+            0.391237082,
+            1.525866691
+          ],
+          "half_size": [
+            0.9945,
+            0.0125,
+            0.359
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "maple_edge_banding"
+        },
+        {
+          "name": "sleeping_platform",
+          "center": [
+            0.909458032,
+            0.422750471,
+            1.564374953
+          ],
+          "half_size": [
+            0.9215,
+            0.0295,
+            0.304
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_deck"
+        },
+        {
+          "name": "end_crossmember",
+          "center": [
+            1.70096321,
+            -0.232904838,
+            1.452050996
+          ],
+          "half_size": [
+            0.0125,
+            0.0275,
+            0.318
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "outer_end_stile",
+          "center": [
+            1.908876615,
+            0.007078708,
+            0.804878559
+          ],
+          "half_size": [
+            0.0275,
+            0.8205,
+            0.0175
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "end_top_beading",
+          "center": [
+            1.687677539,
+            -0.233977246,
+            1.611833946
+          ],
+          "half_size": [
+            0.0175,
+            0.0085,
+            0.3065
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "maple_edge_banding"
+        },
+        {
+          "name": "end_shelf",
+          "center": [
+            1.752380138,
+            -0.266610458,
+            0.312107476
+          ],
+          "half_size": [
+            0.0375,
+            0.0135,
+            0.32
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "maple_edge_banding"
+        },
+        {
+          "name": "rear_corner_post",
+          "center": [
+            -0.047047855,
+            0.788445266,
+            0.841322847
+          ],
+          "half_size": [
+            0.0225,
+            0.89,
+            0.0255
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_top_rail",
+          "center": [
+            0.68094705,
+            0.147756689,
+            1.721834951
+          ],
+          "half_size": [
+            1.0015,
+            0.018,
+            0.0165
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_1",
+          "center": [
+            0.242252834,
+            0.52593484,
+            1.606144975
+          ],
+          "half_size": [
+            0.013,
+            0.0945,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_2",
+          "center": [
+            0.534395103,
+            0.273777709,
+            1.614249035
+          ],
+          "half_size": [
+            0.013,
+            0.0945,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_3",
+          "center": [
+            0.826537373,
+            0.021620578,
+            1.622353095
+          ],
+          "half_size": [
+            0.013,
+            0.0945,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "guard_upright_4",
+          "center": [
+            1.118679642,
+            -0.230536553,
+            1.630457155
+          ],
+          "half_size": [
+            0.013,
+            0.0945,
+            0.0115
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel"
+        },
+        {
+          "name": "door_joint_1",
+          "center": [
+            1.052055022,
+            -0.192327635,
+            0.671053549
+          ],
+          "half_size": [
+            0.00085,
+            0.61,
+            0.00055
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "pull_cap_1",
+          "center": [
+            0.971412259,
+            -0.151902285,
+            0.933424651
+          ],
+          "half_size": [
+            0.0025,
+            0.066302983,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "pull_cap_2",
+          "center": [
+            1.076554076,
+            -0.242636791,
+            0.934305188
+          ],
+          "half_size": [
+            0.0025,
+            0.067106278,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "door_joint_2",
+          "center": [
+            0.341727195,
+            0.420778531,
+            0.651348974
+          ],
+          "half_size": [
+            0.00085,
+            0.61,
+            0.00055
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "porcelain_enamel_steel"
+        },
+        {
+          "name": "pull_cap_3",
+          "center": [
+            0.267036331,
+            0.456136683,
+            0.905334157
+          ],
+          "half_size": [
+            0.0025,
+            0.059504459,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        },
+        {
+          "name": "pull_cap_4",
+          "center": [
+            0.360543512,
+            0.375414859,
+            0.90949638
+          ],
+          "half_size": [
+            0.0025,
+            0.065190393,
+            0.0045
+          ],
+          "quat_wxyz": [
+            0.663261181,
+            0.662198781,
+            -0.254155018,
+            -0.238710302
+          ],
+          "role": "visual",
+          "material": "satin_nickel"
+        }
+      ]
+    },
+    {
+      "name": "door",
+      "friction": [
+        0.8,
+        0.015,
+        0.001
+      ],
+      "load_bearing_or_lean": false,
+      "panels": [
+        {
+          "name": "door_leaf",
+          "inward_face_center": [
+            -0.482532151,
+            0.468198794,
+            1.182123833
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.869,
+          "height": 2.444,
+          "thickness": 0.041,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "both",
+          "material": "beech_door_leaf",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rebated_lining",
+          "inward_face_center": [
+            -0.514894163,
+            0.496747732,
+            1.203824255
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.994,
+          "height": 2.512,
+          "thickness": 0.032,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "visual",
+          "material": "rebate_shadow",
+          "supports_object_lean": null
+        },
+        {
+          "name": "hinge_casing",
+          "inward_face_center": [
+            -0.160286102,
+            0.810228835,
+            1.183906873
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.058,
+          "height": 2.448,
+          "thickness": 0.084,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "visual",
+          "material": "beech_door_casing",
+          "supports_object_lean": null
+        },
+        {
+          "name": "latch_casing",
+          "inward_face_center": [
+            -0.775178974,
+            0.099246463,
+            1.180616974
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.06,
+          "height": 2.448,
+          "thickness": 0.084,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "visual",
+          "material": "beech_door_casing",
+          "supports_object_lean": null
+        },
+        {
+          "name": "head_casing",
+          "inward_face_center": [
+            -0.477562356,
+            0.456775509,
+            2.43622184
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.999,
+          "height": 0.06,
+          "thickness": 0.084,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "visual",
+          "material": "beech_door_casing",
+          "supports_object_lean": null
+        },
+        {
+          "name": "bottom_door_sweep",
+          "inward_face_center": [
+            -0.472395193,
+            0.464882541,
+            0.004171031
+          ],
+          "room_normal": [
+            0.756334146,
+            -0.654148126,
+            0.006992001
+          ],
+          "width": 0.867,
+          "height": 0.01,
+          "thickness": 0.004,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654141353,
+            0.756364225,
+            0.003499893
+          ],
+          "role": "visual",
+          "material": "rebate_shadow",
+          "supports_object_lean": null
+        },
+        {
+          "name": "rear_plaster_wall",
+          "inward_face_center": [
+            -0.565918682,
+            0.500056761,
+            1.333
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 2.81,
+          "height": 2.784,
+          "thickness": 0.09,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "left_jamb_return",
+          "inward_face_center": [
+            -0.698453815,
+            -0.009361965,
+            1.222
+          ],
+          "room_normal": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "width": 0.466,
+          "height": 2.528,
+          "thickness": 0.105,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756352849,
+            0.654163869,
+            -0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "right_jamb_return",
+          "inward_face_center": [
+            -0.099156107,
+            0.799732749,
+            1.226
+          ],
+          "room_normal": [
+            -0.654163869,
+            -0.756352849,
+            -0.0
+          ],
+          "width": 0.314,
+          "height": 2.536,
+          "thickness": 0.105,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "alcove_soffit",
+          "inward_face_center": [
+            -0.380652492,
+            0.379485459,
+            2.471
+          ],
+          "room_normal": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "width": 1.017,
+          "height": 0.438,
+          "thickness": 0.115,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "lintel_face",
+          "inward_face_center": [
+            -0.215767571,
+            0.236877736,
+            2.599
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 1.21,
+          "height": 0.254,
+          "thickness": 0.085,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "left_outer_wall",
+          "inward_face_center": [
+            -0.35936073,
+            -1.489917563,
+            1.35
+          ],
+          "room_normal": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "width": 2.918,
+          "height": 2.72,
+          "thickness": 0.07,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            -0.756352849,
+            0.654163869,
+            -0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "right_outer_wall",
+          "inward_face_center": [
+            1.173720662,
+            0.756538634,
+            1.35
+          ],
+          "room_normal": [
+            -0.654163869,
+            -0.756352849,
+            -0.0
+          ],
+          "width": 2.298,
+          "height": 2.72,
+          "thickness": 0.07,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "role": "visual",
+          "material": "warm_white_plaster",
+          "supports_object_lean": null
+        },
+        {
+          "name": "corridor_tile_field",
+          "inward_face_center": [
+            1.015043021,
+            -0.850117336,
+            0.0015
+          ],
+          "room_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "width": 2.944,
+          "height": 4.29,
+          "thickness": 0.023,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "corridor_porcelain",
+          "supports_object_lean": null
+        },
+        {
+          "name": "vent_surround",
+          "inward_face_center": [
+            0.030698895,
+            1.170001136,
+            2.249
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.185,
+          "height": 0.145,
+          "thickness": 0.021,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "vent_frame",
+          "supports_object_lean": null
+        },
+        {
+          "name": "vent_opening",
+          "inward_face_center": [
+            0.035237012,
+            1.166076153,
+            2.249
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.153,
+          "height": 0.11,
+          "thickness": 0.008,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "vent_louvre",
+          "supports_object_lean": null
+        },
+        {
+          "name": "vent_blade_1",
+          "inward_face_center": [
+            0.039018777,
+            1.162805334,
+            2.22
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.136,
+          "height": 0.008,
+          "thickness": 0.007,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "vent_frame",
+          "supports_object_lean": null
+        },
+        {
+          "name": "vent_blade_2",
+          "inward_face_center": [
+            0.039018777,
+            1.162805334,
+            2.247
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.136,
+          "height": 0.008,
+          "thickness": 0.007,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "vent_frame",
+          "supports_object_lean": null
+        },
+        {
+          "name": "vent_blade_3",
+          "inward_face_center": [
+            0.039018777,
+            1.162805334,
+            2.274
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.136,
+          "height": 0.008,
+          "thickness": 0.007,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "vent_frame",
+          "supports_object_lean": null
+        },
+        {
+          "name": "painted_cable_trunking",
+          "inward_face_center": [
+            0.081702776,
+            1.199927782,
+            2.444
+          ],
+          "room_normal": [
+            0.756352849,
+            -0.654163869,
+            0.0
+          ],
+          "width": 0.799,
+          "height": 0.026,
+          "thickness": 0.026,
+          "up_hint": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tangent_u": [
+            0.654163869,
+            0.756352849,
+            0.0
+          ],
+          "role": "visual",
+          "material": "loft_rail_enamel",
+          "supports_object_lean": null
+        }
+      ],
+      "boxes": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "handoff": "${HMH_TASK_DIR}/handoff.json",
+  "motion": "${HMH_TASK_DIR}/seed/object_motion.npz",
+  "environment_priors": "${HMH_TASK_DIR}/environment_priors_v001.json",
+  "states": "${HMH_TASK_DIR}/states_v001.json"
+}

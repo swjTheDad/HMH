@@ -1,0 +1,14 @@
+{
+  "schema_version": "a3-contact-materials/v1",
+  "sliding_friction": {
+    "foot_ground": 0.80,
+    "hand_object": 0.80,
+    "hard_shell_external": 0.30,
+    "object_support": 0.55
+  },
+  "hand_pad_solref": [0.016, 1.0],
+  "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+  "assumptions": [
+    "High-level visual physics prior for corrugated cardboard carton (~0.85 kg) manipulated by compliant silicone OmniHand pads."
+  ]
+}

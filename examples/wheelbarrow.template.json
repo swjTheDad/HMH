@@ -1,0 +1,118 @@
+{
+  "schema_version": "human2robot-task/v1",
+  "name": "wheelbarrow_example",
+  "intent": "Lift the supports from the floor, roll the wheelbarrow by both handles, then lower it to rest.",
+  "output_dir": "${HMH_DATA_ROOT}/runs/wheelbarrow_example",
+  "inputs": {
+    "human_motion": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/input/human.npz",
+    "human_mesh": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/input/human_mesh.npz",
+    "object_motion": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/input/object_motion.npz",
+    "hand_trajectory": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/input/xhand_trajectory.npz",
+    "wrist_targets": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/input/wrist_targets.npz"
+  },
+  "robot": {
+    "xml": "${HMH_DATA_ROOT}/assets/g1_xhand/model/g1_29dof_xhand.xml",
+    "omni_xml": "${HMH_DATA_ROOT}/assets/g1_omni/xml/g1.xml",
+    "hand_package": "${HMH_DATA_ROOT}/assets/g1_xhand",
+    "hand_collision_manifest": "${HMH_DATA_ROOT}/tasks/tray_v1/hand_collision/manifest.json",
+    "palm_bounds": {
+      "left": [
+        [
+          -0.02500000037252903,
+          -0.04363240301609039,
+          5.579378625775178e-10
+        ],
+        [
+          0.02500000037252903,
+          0.05020100623369217,
+          0.11759240180253983
+        ]
+      ],
+      "right": [
+        [
+          -0.02499999850988388,
+          -0.05020100995898247,
+          -1.6550134570190534e-18
+        ],
+        [
+          0.02500000037252903,
+          0.04363240301609039,
+          0.11759240925312042
+        ]
+      ]
+    },
+    "root_body": "pelvis",
+    "protected_bodies": [
+      "pelvis",
+      "waist_yaw_link",
+      "waist_roll_link",
+      "torso_link"
+    ],
+    "soft_limit_factor": 0.9
+  },
+  "object": {
+    "name": "object",
+    "body": "wheelbarrow",
+    "free_joint": "object_free_joint",
+    "xml": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/assets/wheelbarrow.xml",
+    "mass_kg": "FILL_ME_MATCH_XML",
+    "articulated_joint_names": [
+      "wheel_joint"
+    ],
+    "wheel_joint_names": [
+      "wheel_joint"
+    ]
+  },
+  "environment": [],
+  "goal_support": null,
+  "fps": 24.0,
+  "optimization": {
+    "omni": {},
+    "additional_constraints": [],
+    "use_model_constraints": false,
+    "gait_iterations": 24,
+    "gait_initial": null,
+    "hand_repair": true,
+    "hand_repair_settings": {}
+  },
+  "training": {
+    "num_envs_per_gpu": 4096,
+    "iterations": 10000,
+    "save_interval": 100,
+    "seed": 42,
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "env_spacing": 0.0,
+    "solver_tolerance": null,
+    "reward_profile": "tray_v1",
+    "reward_changes": [],
+    "min_rollout_frames": 100
+  },
+  "contact_regions": {
+    "left": {
+      "center": "FILL_ME_OBJECT_LOCAL_XYZ",
+      "radius": "FILL_ME_METERS"
+    },
+    "right": {
+      "center": "FILL_ME_OBJECT_LOCAL_XYZ",
+      "radius": "FILL_ME_METERS"
+    }
+  },
+  "model_review": "${HMH_DATA_ROOT}/tasks/wheelbarrow_example/model_review.json",
+  "evaluation": {
+    "require_release_for_success": true,
+    "position_tolerance_m": 0.06,
+    "linear_speed_tolerance_mps": 0.08,
+    "angular_speed_tolerance_radps": 0.3,
+    "hold_seconds": 0.5
+  },
+  "plugin_modules": []
+}

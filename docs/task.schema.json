@@ -1,0 +1,694 @@
+{
+  "$defs": {
+    "EnvironmentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "default": "table",
+          "enum": [
+            "table",
+            "box",
+            "xml"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "yaw": {
+          "default": 0,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "half_size": {
+          "default": [
+            0.15,
+            0.14,
+            0.025
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Half Size",
+          "type": "array"
+        },
+        "top_z": {
+          "default": 0.8,
+          "title": "Top Z",
+          "type": "number"
+        },
+        "leg_half_width": {
+          "default": 0.022,
+          "title": "Leg Half Width",
+          "type": "number"
+        },
+        "leg_edge_inset": {
+          "default": 0.055,
+          "title": "Leg Edge Inset",
+          "type": "number"
+        },
+        "xml": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Xml"
+        },
+        "friction": {
+          "default": [
+            0.8,
+            0.015,
+            0.001
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Friction",
+          "type": "array"
+        },
+        "protect_robot_body": {
+          "default": true,
+          "title": "Protect Robot Body",
+          "type": "boolean"
+        },
+        "body_contact_sensor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Contact Sensor"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "EnvironmentSpec",
+      "type": "object"
+    },
+    "Inputs": {
+      "additionalProperties": false,
+      "properties": {
+        "human_motion": {
+          "format": "path",
+          "title": "Human Motion",
+          "type": "string"
+        },
+        "human_mesh": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Mesh"
+        },
+        "object_motion": {
+          "format": "path",
+          "title": "Object Motion",
+          "type": "string"
+        },
+        "hand_trajectory": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hand Trajectory"
+        },
+        "hand_problem": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hand Problem"
+        },
+        "human_hands": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Hands"
+        },
+        "contact_targets": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Targets"
+        },
+        "wrist_targets": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wrist Targets"
+        },
+        "source_scene": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Scene"
+        },
+        "source_scene_motion": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Scene Motion"
+        },
+        "source_video": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Video"
+        }
+      },
+      "required": [
+        "human_motion",
+        "object_motion"
+      ],
+      "title": "Inputs",
+      "type": "object"
+    },
+    "ObjectSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "free_joint": {
+          "title": "Free Joint",
+          "type": "string"
+        },
+        "visual_mesh": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Mesh"
+        },
+        "collision_meshes": {
+          "items": {
+            "format": "path",
+            "type": "string"
+          },
+          "title": "Collision Meshes",
+          "type": "array"
+        },
+        "xml": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Xml"
+        },
+        "mass_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "friction": {
+          "default": [
+            0.9,
+            0.015,
+            0.001
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Friction",
+          "type": "array"
+        },
+        "articulated_joint_names": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Articulated Joint Names",
+          "type": "array"
+        },
+        "wheel_joint_names": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wheel Joint Names",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "body",
+        "free_joint",
+        "mass_kg"
+      ],
+      "title": "ObjectSpec",
+      "type": "object"
+    },
+    "OptimizationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "omni": {
+          "additionalProperties": true,
+          "title": "Omni",
+          "type": "object"
+        },
+        "additional_constraints": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Additional Constraints",
+          "type": "array"
+        },
+        "use_model_constraints": {
+          "default": false,
+          "title": "Use Model Constraints",
+          "type": "boolean"
+        },
+        "gait_iterations": {
+          "default": 35,
+          "minimum": 1,
+          "title": "Gait Iterations",
+          "type": "integer"
+        },
+        "gait_initial": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gait Initial"
+        },
+        "hand_repair": {
+          "default": true,
+          "title": "Hand Repair",
+          "type": "boolean"
+        },
+        "hand_repair_settings": {
+          "additionalProperties": true,
+          "title": "Hand Repair Settings",
+          "type": "object"
+        }
+      },
+      "title": "OptimizationSpec",
+      "type": "object"
+    },
+    "RobotSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "xml": {
+          "format": "path",
+          "title": "Xml",
+          "type": "string"
+        },
+        "omni_xml": {
+          "format": "path",
+          "title": "Omni Xml",
+          "type": "string"
+        },
+        "hand_package": {
+          "format": "path",
+          "title": "Hand Package",
+          "type": "string"
+        },
+        "hand_collision_manifest": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hand Collision Manifest"
+        },
+        "palm_bounds": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": "Palm Bounds",
+          "type": "object"
+        },
+        "root_body": {
+          "default": "pelvis",
+          "title": "Root Body",
+          "type": "string"
+        },
+        "protected_bodies": {
+          "default": [
+            "pelvis",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Protected Bodies",
+          "type": "array"
+        },
+        "soft_limit_factor": {
+          "default": 0.9,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Soft Limit Factor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "xml",
+        "omni_xml",
+        "hand_package"
+      ],
+      "title": "RobotSpec",
+      "type": "object"
+    },
+    "TrainingSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "num_envs_per_gpu": {
+          "default": 4096,
+          "minimum": 1,
+          "title": "Num Envs Per Gpu",
+          "type": "integer"
+        },
+        "iterations": {
+          "default": 10000,
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "save_interval": {
+          "default": 100,
+          "minimum": 1,
+          "title": "Save Interval",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "gpu_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Gpu Ids",
+          "type": "array"
+        },
+        "env_spacing": {
+          "default": 0,
+          "title": "Env Spacing",
+          "type": "number"
+        },
+        "solver_tolerance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Tolerance"
+        },
+        "reward_profile": {
+          "default": "tray_v1",
+          "title": "Reward Profile",
+          "type": "string"
+        },
+        "reward_changes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Reward Changes",
+          "type": "array"
+        },
+        "min_rollout_frames": {
+          "default": 100,
+          "title": "Min Rollout Frames",
+          "type": "integer"
+        }
+      },
+      "title": "TrainingSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "human2robot-task/v1",
+      "default": "human2robot-task/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "intent": {
+      "title": "Intent",
+      "type": "string"
+    },
+    "output_dir": {
+      "format": "path",
+      "title": "Output Dir",
+      "type": "string"
+    },
+    "inputs": {
+      "$ref": "#/$defs/Inputs"
+    },
+    "robot": {
+      "$ref": "#/$defs/RobotSpec"
+    },
+    "object": {
+      "$ref": "#/$defs/ObjectSpec"
+    },
+    "environment": {
+      "items": {
+        "$ref": "#/$defs/EnvironmentSpec"
+      },
+      "title": "Environment",
+      "type": "array"
+    },
+    "goal_support": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Goal Support"
+    },
+    "fps": {
+      "exclusiveMinimum": 0,
+      "title": "Fps",
+      "type": "number"
+    },
+    "optimization": {
+      "$ref": "#/$defs/OptimizationSpec"
+    },
+    "training": {
+      "$ref": "#/$defs/TrainingSpec"
+    },
+    "contact_regions": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Contact Regions",
+      "type": "object"
+    },
+    "model_review": {
+      "anyOf": [
+        {
+          "format": "path",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Review"
+    },
+    "evaluation": {
+      "additionalProperties": true,
+      "title": "Evaluation",
+      "type": "object"
+    },
+    "plugin_modules": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Plugin Modules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "intent",
+    "output_dir",
+    "inputs",
+    "robot",
+    "object",
+    "fps"
+  ],
+  "title": "Task",
+  "type": "object"
+}

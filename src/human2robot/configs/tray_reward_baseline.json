@@ -1,0 +1,376 @@
+{
+  "motion_global_root_pos": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_anchor_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.3
+    },
+    "weight": 0.5
+  },
+  "motion_global_root_ori": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_anchor_orientation_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.4
+    },
+    "weight": 0.5
+  },
+  "motion_body_pos": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.3
+    },
+    "weight": 1.0
+  },
+  "motion_body_ori": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_orientation_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.4
+    },
+    "weight": 1.0
+  },
+  "motion_body_lin_vel": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_body_linear_velocity_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 1.0
+    },
+    "weight": 1.0
+  },
+  "motion_body_ang_vel": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_body_angular_velocity_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 3.14
+    },
+    "weight": 1.0
+  },
+  "action_rate_l2": {
+    "func": "mjlab.envs.mdp.rewards.action_rate_l2",
+    "params": {},
+    "weight": -0.15
+  },
+  "joint_limit": {
+    "func": "mjlab.envs.mdp.rewards.joint_pos_limits",
+    "params": {
+      "asset_cfg": {
+        "name": "robot",
+        "joint_names": [
+          ".*_hip_pitch_joint",
+          ".*_hip_roll_joint",
+          ".*_hip_yaw_joint",
+          ".*_knee_joint",
+          ".*_ankle_pitch_joint",
+          ".*_ankle_roll_joint",
+          "waist_yaw_joint",
+          "waist_roll_joint",
+          "waist_pitch_joint",
+          ".*_shoulder_pitch_joint",
+          ".*_shoulder_roll_joint",
+          ".*_shoulder_yaw_joint",
+          ".*_elbow_joint",
+          ".*_wrist_roll_joint",
+          ".*_wrist_pitch_joint",
+          ".*_wrist_yaw_joint"
+        ],
+        "joint_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "body_names": null,
+        "body_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "geom_names": null,
+        "geom_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "site_names": null,
+        "site_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "actuator_names": null,
+        "actuator_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "preserve_order": false
+      }
+    },
+    "weight": -10.0
+  },
+  "self_collisions": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.self_collision_cost",
+    "params": {
+      "sensor_name": "self_collision"
+    },
+    "weight": -10.0
+  },
+  "object_position": {
+    "func": "mjlab.tasks.chair_tracking.mdp.rewards.object_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.18
+    },
+    "weight": 14.0
+  },
+  "object_position_coarse": {
+    "func": "mjlab.tasks.chair_tracking.mdp.rewards.object_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.8
+    },
+    "weight": 6.0
+  },
+  "object_orientation": {
+    "func": "mjlab.tasks.chair_tracking.mdp.rewards.object_orientation_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.24
+    },
+    "weight": 8.0
+  },
+  "object_linear_velocity": {
+    "func": "mjlab.tasks.chair_tracking.mdp.rewards.object_linear_velocity_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.5
+    },
+    "weight": 4.0
+  },
+  "object_angular_velocity": {
+    "func": "mjlab.tasks.chair_tracking.mdp.rewards.object_angular_velocity_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.9
+    },
+    "weight": 3.0
+  },
+  "arm_body_position": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.16,
+      "body_names": [
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ]
+    },
+    "weight": 5.0
+  },
+  "arm_body_orientation": {
+    "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_orientation_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.3,
+      "body_names": [
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ]
+    },
+    "weight": 3.0
+  },
+  "wrist_object_relative_position": {
+    "func": "mjlab.tasks.kettle_tracking.mdp.rewards.object_relative_body_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.12,
+      "body_names": [
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link"
+      ],
+      "active_only": true
+    },
+    "weight": 22.0
+  },
+  "wrist_object_relative_orientation": {
+    "func": "mjlab.tasks.kettle_tracking.mdp.rewards.object_relative_body_orientation_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.3,
+      "body_names": [
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link"
+      ],
+      "active_only": true
+    },
+    "weight": 10.0
+  },
+  "active_hand_object_relative_position": {
+    "func": "mjlab.tasks.kettle_tracking.mdp.rewards.active_hand_object_relative_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 0.12
+    },
+    "weight": 8.0
+  },
+  "active_hand_object_contact": {
+    "func": "mjlab.tasks.kettle_tracking.mdp.rewards.active_hand_object_contact",
+    "params": {
+      "command_name": "motion",
+      "sensor_name": "hand_tray_contact"
+    },
+    "weight": 10.0
+  },
+  "bimanual_wheelbarrow_contact": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_v10.mdp.rewards.bimanual_wheelbarrow_contact",
+    "params": {
+      "command_name": "motion",
+      "sensor_name": "hand_tray_contact"
+    },
+    "weight": 12.0
+  },
+  "wheelbarrow_handle_contact_topology": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_v10.mdp.rewards.wheelbarrow_handle_contact_topology",
+    "params": {
+      "command_name": "motion",
+      "sensor_name": "hand_tray_contact",
+      "left_handle_center_obj": [
+        0.215,
+        0,
+        0.02
+      ],
+      "right_handle_center_obj": [
+        -0.215,
+        0,
+        0.02
+      ],
+      "handle_radius_m": 0.12
+    },
+    "weight": 20.0
+  },
+  "wheel_angular_velocity": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_physical.mdp.rewards.wheel_angular_velocity_error_exp",
+    "params": {
+      "command_name": "motion",
+      "std": 2.5
+    },
+    "weight": 0.0
+  },
+  "foot_slip": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_physical.mdp.rewards.feet_slip",
+    "params": {
+      "sensor_name": "feet_ground_contact",
+      "asset_cfg": {
+        "name": "robot",
+        "joint_names": null,
+        "joint_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "body_names": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "body_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "geom_names": null,
+        "geom_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "site_names": null,
+        "site_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "actuator_names": null,
+        "actuator_ids": {
+          "slice": [
+            null,
+            null,
+            null
+          ]
+        },
+        "preserve_order": true
+      }
+    },
+    "weight": -1.0
+  },
+  "reference_feet_position": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_physical.mdp.rewards.reference_feet_position_error_exp",
+    "params": {
+      "command_name": "motion",
+      "horizontal_std": 0.12,
+      "vertical_std": 0.04,
+      "body_names": [
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ]
+    },
+    "weight": 8.0
+  },
+  "reference_feet_contact_state": {
+    "func": "mjlab.tasks.wheelbarrow_tracking_physical.mdp.rewards.reference_feet_contact_state_cost",
+    "params": {
+      "command_name": "motion",
+      "sensor_name": "feet_ground_contact",
+      "body_names": [
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ],
+      "floor_quantile": 0.05,
+      "enter_swing_clearance_m": 0.022,
+      "exit_swing_clearance_m": 0.018,
+      "debounce_frames": 2,
+      "minimum_air_time_s": 0.015,
+      "minimum_contact_time_s": 0.01,
+      "missed_swing_contact_cost": 4.0,
+      "false_stance_air_cost": 2.0,
+      "double_air_cost": 6.0
+    },
+    "weight": -8.0
+  },
+  "body_table_contact": {
+    "func": "mjlab.tasks.tray_transport.mdp.body_table_contact_cost",
+    "params": {
+      "sensor_names": [
+        "body_start_table_contact",
+        "body_end_table_contact"
+      ]
+    },
+    "weight": -10.0
+  }
+}

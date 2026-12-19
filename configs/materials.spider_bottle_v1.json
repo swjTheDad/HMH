@@ -1,0 +1,16 @@
+{
+  "schema_version": "a3-contact-materials/v1",
+  "sliding_friction": {
+    "foot_ground": 0.80,
+    "hand_object": 0.80,
+    "hard_shell_external": 0.30,
+    "object_support": 0.45
+  },
+  "hand_pad_solref": [0.016, 1.0],
+  "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+  "object_support_solref": [0.020, 0.65],
+  "object_support_solimp": [0.90, 0.98, 0.002, 0.5, 2.0],
+  "assumptions": [
+    "Pareto-optimal PET bottle contact parameters identified from real drop-and-bounce videos and 5 ms MuJoCo/Warp stability sweeps: crisp elastic hop on bin floor impact without chaotic 750 deg/s tumbling, 15/17 free_rest stability, 0.25 mm median CPU-GPU Warp parity, and priority=2 critically damped silicone OmniHand pads."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "task-scene/v1",
+  "description": "Synthetic two-table example only; no video has been inspected and these dimensions are not measurements.",
+  "coordinates": {
+    "world_frame": "example_z_up",
+    "units": "m",
+    "meters_per_unit": 1.0,
+    "scale_status": "assumed",
+    "calibration": "Illustrative dimensions for schema demonstration only.",
+    "up_axis": [
+      0,
+      0,
+      1
+    ]
+  },
+  "objects": [
+    {
+      "name": "source_table",
+      "role": "support_obstacle",
+      "kind": "table",
+      "position": [
+        -0.8,
+        0,
+        0
+      ],
+      "quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "geometry": {
+        "half_size": [
+          0.35,
+          0.3,
+          0.025
+        ],
+        "top_z": 0.8,
+        "leg_half_width": 0.025,
+        "leg_edge_inset": 0.055
+      },
+      "friction": [
+        0.8,
+        0.015,
+        0.001
+      ],
+      "provenance": {
+        "evidence": [],
+        "assumptions": [
+          "Synthetic placement and geometry for demonstrating the schema; replace after inspecting actual frames."
+        ]
+      }
+    },
+    {
+      "name": "destination_table",
+      "role": "support_obstacle",
+      "kind": "table",
+      "position": [
+        0.8,
+        0,
+        0
+      ],
+      "quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "geometry": {
+        "half_size": [
+          0.35,
+          0.3,
+          0.025
+        ],
+        "top_z": 0.8,
+        "leg_half_width": 0.025,
+        "leg_edge_inset": 0.055
+      },
+      "friction": [
+        0.8,
+        0.015,
+        0.001
+      ],
+      "provenance": {
+        "evidence": [],
+        "assumptions": [
+          "Synthetic placement and geometry for demonstrating the schema; replace after inspecting actual frames."
+        ]
+      }
+    }
+  ],
+  "goal_support": "destination_table",
+  "review": {
+    "status": "needs_scene_review"
+  }
+}

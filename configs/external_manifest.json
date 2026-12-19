@@ -1,0 +1,58 @@
+{
+  "schema": "hmh-external-manifest/v1",
+  "description": "External third-party repositories and non-redistributable model/robot assets required by HMH. Place external repos under ${HMH_EXTERNAL_ROOT} (default: video_recon/external) and weights/assets under ${HMH_DATA_ROOT} (default: ./data). No symlinks are committed in this repository.",
+  "external_repositories": {
+    "sam3": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/sam3",
+      "env_spec": "video_recon/environments/sam3",
+      "purpose": "Open-vocabulary segmentation masks (SAM 3)"
+    },
+    "da3": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/da3",
+      "env_spec": "video_recon/environments/da3",
+      "purpose": "Monocular depth and camera geometry (Depth Anything 3)"
+    },
+    "human3r": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/human3r",
+      "env_spec": "video_recon/environments/human3r",
+      "purpose": "3D human body & camera recovery (Human3R)"
+    },
+    "hunyuan2mv": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/hunyuan2mv",
+      "env_spec": "video_recon/environments/hunyuan2mv",
+      "purpose": "Multi-view 3D object mesh reconstruction (Hunyuan3D-2mv)"
+    },
+    "dinov2": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/dinov2",
+      "purpose": "Dense visual descriptors (DINOv2)"
+    },
+    "moge": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/moge",
+      "purpose": "Optional metric/affine depth estimation (MoGe)"
+    },
+    "hamer": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/hamer",
+      "env_var": "OBJ_RETARGET_HAMER_ROOT",
+      "purpose": "Optional 3D hand mesh estimation (HaMeR)"
+    },
+    "sapiens": {
+      "target_dir": "${HMH_EXTERNAL_ROOT}/sapiens",
+      "env_var": "OBJ_RETARGET_SAPIENS_ROOT",
+      "purpose": "Optional 2D whole-body keypoint estimation (Sapiens)"
+    }
+  },
+  "data_and_weights_layout": {
+    "smplx": "${HMH_DATA_ROOT}/models/smplx/SMPLX_MALE.pkl",
+    "sam3_checkpoint": "${HMH_DATA_ROOT}/models/sam3/sam3.pt",
+    "da3_model": "${HMH_DATA_ROOT}/models/da3",
+    "human3r_checkpoint": "${HMH_DATA_ROOT}/models/human3r/human3r_896L.pth",
+    "hunyuan2mv_model": "${HMH_DATA_ROOT}/models/hunyuan2mv",
+    "moge_checkpoint": "${HMH_DATA_ROOT}/models/moge3/model.pt",
+    "foundationpose_weights": "${HMH_DATA_ROOT}/models/foundationpose/{2023-10-28-18-33-37,2024-01-11-20-02-45}",
+    "anyhand_wilor_weights": "${HMH_DATA_ROOT}/models/anyhand_wilor/{weights,mano_data}",
+    "sapiens_checkpoint": "${HMH_DATA_ROOT}/models/sapiens/sapiens_0.3b_coco_best_coco_AP_796.pth",
+    "agibot_a3_vendor": "${HMH_DATA_ROOT}/assets/agibot_a3/vendor",
+    "agibot_a3_derived": "${HMH_DATA_ROOT}/assets/agibot_a3/derived_v1",
+    "g1_xhand_package": "${HMH_DATA_ROOT}/assets/g1_xhand"
+  }
+}

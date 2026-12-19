@@ -1,0 +1,43 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+outputs/
+*.mp4
+*.mjb
+*.npz
+*.npy
+
+# E2E runtime artifacts
+work/
+runs/
+clips/
+clusters/
+video_recon/runs/
+video_recon/execution/
+/data/
+/ckpt_data/
+*.pt
+*.pth
+*.lock
+
+# Sandbox compute bridge & local visual inspection artifacts
+.compute_queue/
+visual_inspect/
+
+# MuJoCo warning log written into the working directory
+MUJOCO_LOG.TXT
+
+# Locally cloned upstream perception repositories
+video_recon/external/FoundationPose/
+video_recon/external/AnyHand-WiLoR/
+video_recon/external/sam3/
+video_recon/external/da3/
+video_recon/external/human3r/
+video_recon/external/hunyuan2mv/
+video_recon/external/dinov2/
+video_recon/external/moge/
+video_recon/external/hamer/
+video_recon/external/sapiens/

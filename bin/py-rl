@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/../env.sh"
+export PYTHONPATH="${HMH_ROOT}/src:${HMH_ROOT}:${HMH_ROOT}/pipeline:${HMH_ROOT}/pipeline/stage_b_utils${PYTHONPATH:+:${PYTHONPATH}}"
+exec "$HMH_RL_PYTHON" "$@"

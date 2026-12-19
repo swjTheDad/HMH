@@ -1,0 +1,121 @@
+{
+  "cache_root": "${data_root}/cache",
+  "sam3": {
+    "python": "${project_root}/environments/sam3/.venv/bin/python",
+    "script": "${project_root}/obj_retarget/frontend/sam3_worker.py",
+    "checkpoint": "${data_root}/models/sam3/sam3.pt",
+    "cwd": "${project_root}/external/sam3",
+    "pythonpath": [
+      "${project_root}/external/sam3"
+    ],
+    "env": {
+      "HF_HOME": "${data_root}/cache/huggingface",
+      "TORCH_HOME": "${data_root}/cache/torch",
+      "XDG_CACHE_HOME": "${data_root}/cache/xdg"
+    }
+  },
+  "da3": {
+    "python": "${project_root}/environments/da3/.venv/bin/python",
+    "model": "${data_root}/models/da3",
+    "cwd": "${project_root}/external/da3",
+    "pythonpath": [
+      "${project_root}/external/da3/src"
+    ],
+    "env": {
+      "HF_HOME": "${data_root}/cache/huggingface",
+      "TORCH_HOME": "${data_root}/cache/torch",
+      "XDG_CACHE_HOME": "${data_root}/cache/xdg"
+    }
+  },
+  "human3r": {
+    "python": "${project_root}/environments/human3r/.venv/bin/python",
+    "script": "${project_root}/external/human3r/demo.py",
+    "checkpoint": "${data_root}/models/human3r/human3r_896L.pth",
+    "cwd": "${project_root}/external/human3r",
+    "pythonpath": [
+      "${project_root}/external/human3r",
+      "${project_root}/external/human3r/src",
+      "${project_root}/external/dinov2"
+    ],
+    "env": {
+      "OBJ_RETARGET_DINOV2_ROOT": "${project_root}/external/dinov2",
+      "HF_HOME": "${data_root}/cache/huggingface",
+      "TORCH_HOME": "${data_root}/cache/torch",
+      "XDG_CACHE_HOME": "${data_root}/cache/xdg"
+    }
+  },
+  "hunyuan2mv": {
+    "python": "${project_root}/environments/hunyuan2mv/.venv/bin/python",
+    "script": "${project_root}/scripts/run_hunyuan_multiview.py",
+    "model": "${data_root}/models/hunyuan2mv",
+    "cwd": "${project_root}/external/hunyuan2mv",
+    "pythonpath": [
+      "${project_root}/external/hunyuan2mv"
+    ],
+    "env": {
+      "HF_HOME": "${data_root}/cache/huggingface",
+      "TORCH_HOME": "${data_root}/cache/torch",
+      "XDG_CACHE_HOME": "${data_root}/cache/xdg"
+    }
+  },
+  "human": {
+    "smplx_model": "${data_root}/models/smplx/SMPLX_MALE.pkl",
+    "gender": "male",
+    "fit_smplx_model": null,
+    "fit_gender": null
+  },
+  "anyhand": {
+    "python": "${cari4d_python}",
+    "repository": "${project_root}/external/AnyHand-WiLoR",
+    "cwd": "${project_root}/external/AnyHand-WiLoR",
+    "pythonpath": [
+      "${project_root}/external/AnyHand-WiLoR"
+    ],
+    "checkpoint": "${data_root}/models/anyhand_wilor/weights/anyhand_wilor.ckpt",
+    "model_config": "${data_root}/models/anyhand_wilor/weights/model_config_wilor.yaml",
+    "mano_dir": "${data_root}/models/anyhand_wilor/mano_data",
+    "batch_size": 8,
+    "device": "cuda"
+  },
+  "hamer": {
+    "python": "${cari4d_python}",
+    "repository": "${external_root}/hamer",
+    "cwd": "${external_root}/hamer",
+    "pythonpath": ["${external_root}/hamer"],
+    "checkpoint": "${external_root}/hamer/_DATA/hamer_ckpts/checkpoints/hamer.ckpt",
+    "model_config": "${external_root}/hamer/_DATA/hamer_ckpts/model_config.yaml",
+    "mano_dir": "${data_root}/models/anyhand_wilor/mano_data",
+    "batch_size": 16,
+    "device": "cuda"
+  },
+  "foundationpose": {
+    "python": "${cari4d_python}",
+    "repository": "${project_root}/external/FoundationPose",
+    "cwd": "${project_root}/external/FoundationPose",
+    "pythonpath": [
+      "${project_root}/external/foundationpose_compat",
+      "${project_root}/external/FoundationPose"
+    ],
+    "register_iterations": 5,
+    "track_iterations": 2
+  },
+  "moge3": {
+    "python": "${project_root}/external/moge/.venv/bin/python",
+    "cwd": "${project_root}/external/moge",
+    "pythonpath": [
+      "${project_root}/external/moge"
+    ],
+    "checkpoint": "${data_root}/models/moge3/model.pt",
+    "num_tokens": 2400,
+    "refine_steps": 3,
+    "env": {
+      "XFORMERS_DISABLED": "1"
+    }
+  },
+  "sapiens": {
+    "python": "${external_root}/sapiens/.venv/bin/python",
+    "root": "${external_root}/sapiens",
+    "config": "${external_root}/sapiens/pose/configs/sapiens_pose/coco/sapiens_0.3b-210e_coco-1024x768.py",
+    "checkpoint": "${data_root}/models/sapiens/sapiens_0.3b_coco_best_coco_AP_796.pth"
+  }
+}

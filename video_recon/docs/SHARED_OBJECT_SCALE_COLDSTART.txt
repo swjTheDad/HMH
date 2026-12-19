@@ -1,0 +1,105 @@
+Cross-Video Shared Object Scale: Fixed Scene, Fixed Mesh, Single Shared Scalar
+
+CLI (run from `video_recon/` or via `M/run.sh` / `M/job.sh`):
+  python -B -m obj_retarget.shared_object_scale
+Abbreviated `SS` below. Example request: `examples/shared_object_scale/request.json`.
+
+Scope & Boundaries
+Applies to a single rigid object, one mesh, and one shared environment coordinate frame
+across arbitrary viewpoints. Distinct physical object sizes, deformable objects, or
+rearranged rooms must be split into separate groups. Complete and verify camera
+registration in `batch_environment` first; never mix raw per-video DA3/Human3R coordinates.
+This solver outputs a single shared scale `S` and temporary sample poses—it does not edit
+mesh vertices or perform full-clip tracking. A uniform scale cannot fix part-proportion
+errors; if both ends disagree or views demand conflicting scales, inspect mesh proportions,
+cameras, registration, and support assumptions rather than silently varying scale per video.
+
+1. Inputs (Prepared Once)
+Reuse existing RGB, object masks, cameras, and registrations without re-running perception.
+Create `<TASK_DIR>/scale_request_v001.json` (or generate via `asset_fit scale-request`
+using reviewed resting/held sets). Required fields:
+`schema="shared-object-scale-request/v1"`, `object_id`, `scene_group`, `units`, `mesh`,
+`scene`, `samples`. Label `units` honestly (use model units when uncalibrated).
+
+Camera specification (choose one):
+- `environment_manifest`: current `batch-environment/v1` manifest matching `scene_group`.
+  Every video must appear in `samples` or `registered_only`.
+- `videos`: `[{id, cameras, camera_size, registration, video?}]`. `cameras` is an NPZ
+  (`K[N,3,3]`, `c2w[N,4,4]`, `frame_ids[N]`). `registration` requires `status="accepted"`,
+  `source_to_task_scale = a > 0`, and rigid `source_to_task_rigid = T` such that
+  `X_shared = a * R * X_source + t` (verified against `cameras_sha256` when present).
+
+`initial_scale` (default `1.0`) multiplies the supplied mesh directly; do not double-apply
+historical asset calibration factors.
+
+Each sample entry:
+`{id, video, frame, role: "fit|validation", source?, mask?, pose_shared | pose_camera_source,
+ support | depth, features | silhouette, held?, occluder_mask?}`
+- `held=true`: object is held by the person (statics checks penetration only, not self-standing).
+- `occluder_mask`: foreground occluder (hand/body) mask; hidden parts are excluded from
+  silhouette error and truncated `mask_bounds`. Shown in blue on `source_board`.
+- `fit` and `validation` are video-disjoint. Choose clear, anchored, multi-view `fit` clips;
+  `validation` freezes `S` and fits per-sample poses only.
+- Videos with zero grounded frames go in `registered_only=[{video, why}]` and receive `S`
+  via their camera registration (`evidence="registration_only"`). Extend an existing export:
+    SS extend /abs/shared_scale.json /abs/extend_request.json <TASK_DIR>/scale_delivery_v002
+
+2. Universal Geometric Constraints
+Every sample requires a `support` plane or trusted shared `depth` anchor so translation
+cannot cancel scale.
+- `support`: `{scene_box, face_axis: 0|1|2, face_sign: -1|1, pixel?: [u,v]}` or explicit
+  `{normal, point, tangent_u?, bounds_uv?, pixel?}`. `pixel` initializes ray-plane
+  placement without pinning a single vertex permanently. Only use support on frames with
+  confirmed physical contact (resting or held against a surface).
+- `contacts`: additional wall/cabinet surfaces the object leans against:
+  `{scene_box, face_axis?, face_sign?, pixel: [u,v], sigma_shared?}` (drawn as cyan circles
+  on `source_board`). Pulls nearest mesh distance to 0 within bounded face `bounds_uv`
+  (`controls.bounds_weight`, default `10`). Essential for slender leaning objects where
+  scale and lean toward the camera are otherwise confounded (`scale-request` sets
+  `rotation_deg=70` when contacts are present).
+- `depth`: `{value_shared, sigma_shared}` constrains median camera-Z of sampled vertices
+  in shared units (never feed uncalibrated raw MoGe depth directly).
+- `features`: explicit local-mesh correspondences (`point`, `extent`, `axis` using `groups`),
+  plus optional `mask_bounds`, `mask_edge` (fits a line to trimmed outer mask pixels to
+  constrain edge orientation), and `silhouette` (approximate projection distance—disable
+  under heavy occlusion or missing mask segments).
+- `axis_prior`: optional, off by default (`{local, world, soft_deg, sigma_deg, hard_deg}`).
+- `controls`: `{log_scale_bound: 0.18, rotation_deg: 35, translation_shared, vertex_samples: 1500}`.
+  Hitting bounds triggers `needs_revision` and reports `rejected_candidates` / `at_bounds`.
+
+3. Solving, Profiling, Validation, and Automated Audit
+  SS prepare <TASK_DIR>/scale_request_v001.json <TASK_DIR>/scale_prepared_v001
+  SS fit     <TASK_DIR>/scale_prepared_v001/inputs.json <TASK_DIR>/scale_fit_v001
+  SS profile <TASK_DIR>/scale_fit_v001/result.json <TASK_DIR>/scale_profile_v001 --workers 4
+  SS validate <TASK_DIR>/scale_fit_v001/result.json <TASK_DIR>/scale_validation_v001 --workers 4
+  SS audit   <TASK_DIR>/scale_validation_v001/result.json <TASK_DIR>/scale_audit_v001 [--workers 8] [--no-stability]
+
+Inspect `source_board_*.jpg` (magenta: support, cyan circle: contact, cyan dots: `mask_edge`,
+red cross: `point`). `audit` checks five quantitative dimensions before rendering:
+- `alignment`: per-sample image residual vs. cluster median (runs ±45/±90/±135/180°
+  multistart around the long axis on outliers, emitting `multistart_seeds.json`).
+- `statics`: physical resting stability under gravity along `up_axis` (`statics.jpg`).
+- `lean`: mirrored lean ambiguity test along the camera ray.
+- `evidence`: scale implied by each declared/inferred contact closure vs. fitted `S`.
+- `stability`: leave-one-evidence-out and ±5% initial-scale sensitivity (`stability.jpg`).
+
+Resolve findings by updating requests into a fresh directory until `status=clean` (or
+document irreducible limitations explicitly in `asset_fit audit --limitations`).
+
+4. Visual Review and Export
+  SS render <TASK_DIR>/scale_validation_v001/result.json <TASK_DIR>/scale_render_v001
+  SS review <TASK_DIR>/scale_render_v001/render.json <TASK_DIR>/scale_answer_v001.json <TASK_DIR>/scale_review_v001
+  SS export <TASK_DIR>/scale_validation_v001/result.json <TASK_DIR>/scale_review_v001/review.json <TASK_DIR>/scale_delivery_v001
+
+Compare source / overlay / pure-mesh panels at identical camera, crop, and scale.
+Every sample must have all checks=`pass` for accepted export (otherwise pass `--draft`).
+`shared_scale.json` and `per_video_scales.csv` (`source_mesh_scale_i = S / a_i`) provide
+the locked scale for downstream FP tracking and refinement.
+
+5. Task-Local Extensions & Testing
+Copy `examples/shared_object_scale/feature_priority.py` to `<TASK_DIR>/extensions/`,
+subclass `ScaleCorrection`, override `residual()`, and reference it via `plugin: {path, class}`
+without modifying core solvers.
+
+CPU synthetic tests:
+  ../bin/py-recon -B -m pytest tests/workflow/test_shared_object_scale.py -q

@@ -1,0 +1,53 @@
+[
+  {
+    "name": "left_cabinet",
+    "kind": "xml",
+    "xml": "left_cabinet.xml",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0,
+    "friction": [
+      0.8,
+      0.015,
+      0.001
+    ],
+    "protect_robot_body": true
+  },
+  {
+    "name": "right_cabinet",
+    "kind": "xml",
+    "xml": "right_cabinet.xml",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0,
+    "friction": [
+      0.8,
+      0.015,
+      0.001
+    ],
+    "protect_robot_body": true
+  },
+  {
+    "name": "door",
+    "kind": "xml",
+    "xml": "door.xml",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0,
+    "friction": [
+      0.8,
+      0.015,
+      0.001
+    ],
+    "protect_robot_body": true
+  }
+]

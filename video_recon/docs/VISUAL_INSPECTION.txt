@@ -1,0 +1,50 @@
+Universal Visual Inspection Protocol: Coarse Shape First, Details Second
+
+Applies to reconstructed object meshes, digital humans, hands, and video overlays.
+This is an inspection methodology: it does not assume a specific error exists, nor
+does it authorize mutating inputs or restoring historical runs.
+
+1. Establish the Ground-Truth Visual Reference
+   Original video frames / photographs are the authoritative reference for visual
+   agreement. Enhanced crops, older meshes, prior approvals, and numeric metrics
+   are auxiliary only. Confirm file version, frame index, camera, and units; two
+   models agreeing with each other does not prove agreement with the source image.
+
+2. First Pass: Coarse Geometry Only ("match / mismatch / unclear")
+   - Overall bounds: length, width, height, silhouette, position, and orientation.
+   - Both ends and extrema: inspect along every primary axis, not only the center.
+   - Major structure: junctions, bends, part boundaries, segment ratios, missing or
+     spurious parts, global or local stretching.
+   - Global relations: relative placement, physical support, and occlusion against
+     the human, other objects, and floor.
+   Do not substitute fine holes, material appearance, or local wall thickness for
+   overall geometric judgment until coarse shape is verified.
+
+3. Inspect Using Informative Comparisons
+   Select a small set of sharp, minimally occluded frames spanning diverse views.
+   Compare "source / overlay / mesh-only" side-by-side under the exact same camera,
+   crop window, and display scale with margin around both ends. Never independently
+   rescale panels before comparing size. Use contact sheets only to locate frames;
+   inspect full-resolution images for unclear endpoints. Enlarging a blurry image
+   adds no real detail—record blur or occlusion honestly as "unclear".
+
+4. Describe Observations Before Diagnosing Causes
+   State "which frame, which location, relative to which visible landmark, shifted
+   in which direction" before analyzing whether the cause is local shape, scale,
+   pose, camera focal length, or occlusion. Single-frame projection mismatch rarely
+   identifies a unique 3D cause; cross-check multiple views and note uneliminated
+   hypotheses. High aggregate IoU can still hide slender-part or endpoint errors.
+
+5. Preserve Concise, Auditable Evidence
+   Record version, frame indices, actually viewed image paths + SHA-256 hashes,
+   visible discrepancies, confidence, and minimal next verification step. Never mark
+   `actually_viewed: true` unless the image was genuinely inspected (rendering or
+   computing metrics does not count as viewing). Report findings in descending order
+   of impact; never invent flaws.
+
+6. Memory-Isolated Independent Inspection
+   Read only general rules, required interface code, and explicitly authorized task
+   inputs. Prior chat history, case diagnostics, filled review ledgers, annotated
+   answer sheets, and historical repair recipes are not independent observations.
+   Write evidence and reports to a fresh task subdirectory under ${HMH_WORK_ROOT};
+   inspection never mutates meshes, trajectories, scales, or cameras.

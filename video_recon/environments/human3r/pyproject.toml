@@ -1,0 +1,60 @@
+[project]
+name = "obj-retarget-worker-human3r"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==1.26.4",
+  "opencv-python==4.11.0.86",
+  "pillow>=10.3",
+  "setuptools<81",
+  "wheel",
+  "ninja",
+  "packaging",
+  "PyYAML==6.0.2",
+  "h5py==3.14.0",
+  "scipy==1.15.3",
+  "trimesh==4.7.0",
+  "torch==2.7.1",
+  "torchvision==0.22.1",
+  "roma",
+  "gradio",
+  "matplotlib",
+  "tqdm",
+  "einops",
+  "tensorboard",
+  "pyglet<2",
+  "huggingface-hub>=0.30,<1",
+  "viser",
+  "lpips",
+  "hydra-core",
+  "accelerate",
+  "transformers==4.57.6",
+  "scikit-learn",
+  "scikit-image",
+  "OpenEXR",
+  "pyrender==0.1.45",
+  "smplx==0.1.28",
+  "pyvista==0.42.3",
+  "spaces==0.19.4",
+  "imageio",
+  "evo",
+  "open3d==0.19.0", "ipywidgets>=8.0.4",
+  "chumpy==0.70",
+  "gsplat==1.5.3"
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+
+[tool.uv.extra-build-dependencies]
+chumpy = ["pip", "setuptools<81"]

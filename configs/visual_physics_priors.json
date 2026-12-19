@@ -1,0 +1,101 @@
+{
+  "schema_version": "spider-visual-physics-priors/v2",
+  "description": "Explicit per-asset physical metadata supplied once per asset name (zero per-clip tuning and zero runtime shape heuristics).",
+  "families": {
+    "box": {
+      "visual_description": "Lightweight corrugated kraft cardboard shipping carton (~16 x 11 x 66 cm), empty/light indoor parcel.",
+      "object_mass_kg": 0.85,
+      "hand_object_friction": 0.80,
+      "object_support_friction": 0.55,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 12.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "part_mass_fractions": [],
+      "soft_parts": [],
+      "materials_file": "configs/materials.spider_box_v1.json"
+    },
+    "mop": {
+      "visual_description": "Household hollow aluminium-handle PVA sponge mop (~0.65 kg, explicit per-part mass fractions and compliant sponge head).",
+      "object_mass_kg": 0.65,
+      "hand_object_friction": 0.85,
+      "object_support_friction": 0.45,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 12.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "part_mass_fractions": [0.55, 0.25, 0.20],
+      "soft_parts": [0],
+      "materials_file": "configs/materials.spider_mop_v1.json"
+    },
+    "chair": {
+      "visual_description": "Lightweight solid light-wood spindle-back dining chair (~44 x 45 x 84 cm, 4 splayed legs with H-frame stretchers, flat wooden seat, curved top rail and vertical backrest spindles), slid/tucked on smooth indoor ceramic tile floor.",
+      "object_mass_kg": 3.20,
+      "hand_object_friction": 0.85,
+      "object_support_friction": 0.28,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 14.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "part_mass_fractions": [],
+      "soft_parts": [],
+      "materials_file": "configs/materials.spider_chair_v1.json"
+    },
+    "closet": {
+      "visual_description": "Single vertical-hinged white melamine/MDF dormitory wardrobe/closet door panel (~49 x 2 x 128 cm, bottom ~5 cm above floor, recessed vertical pull handle on free edge) mounted to a built-in corridor closet frame, pivoting open 0..105 deg around a fixed vertical hinge axis.",
+      "object_mass_kg": 3.00,
+      "hand_object_friction": 0.95,
+      "object_support_friction": 0.35,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 12.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "part_mass_fractions": [],
+      "soft_parts": [],
+      "materials_file": "configs/materials.spider_closet_v1.json",
+      "articulation": {
+        "joint_type": "hinge",
+        "axis": "vertical",
+        "damping": 0.15,
+        "frictionloss": 0.05,
+        "armature": 0.01,
+        "range_margin_rad": 0.35,
+        "closed_margin_rad": 0.005
+      }
+    },
+    "bottle": {
+      "visual_description": "Lightweight 500 mL rigid PET plastic drinking water bottle (~8.4 cm diameter, ~23 cm tall, ~0.15 kg, narrow neck waist and threaded cap lip) manipulated by compliant silicone OmniHand pads; Pareto-optimal elastic drop-and-bounce contact parameters identified from real bin-drop rebound kinematics and 5 ms MuJoCo/Warp parity.",
+      "object_mass_kg": 0.15,
+      "hand_object_friction": 0.80,
+      "object_support_friction": 0.45,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 12.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "object_support_solref": [0.020, 0.65],
+      "object_support_solimp": [0.90, 0.98, 0.002, 0.5, 2.0],
+      "part_mass_fractions": [],
+      "soft_parts": [],
+      "materials_file": "configs/materials.spider_bottle_v1.json"
+    },
+    "default": {
+      "visual_description": "Generic household rigid manipulation object fallback.",
+      "object_mass_kg": 0.80,
+      "hand_object_friction": 0.80,
+      "object_support_friction": 0.55,
+      "foot_ground_friction": 0.80,
+      "hard_shell_external_friction": 0.30,
+      "target_grip_force_n": 12.0,
+      "hand_pad_solref": [0.016, 1.0],
+      "hand_pad_solimp": [0.75, 0.98, 0.004, 0.5, 2.0],
+      "part_mass_fractions": [],
+      "soft_parts": [],
+      "materials_file": "configs/materials.spider_box_v1.json"
+    }
+  }
+}

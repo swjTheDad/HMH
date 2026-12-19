@@ -1,0 +1,148 @@
+Object trajectory with fixed-environment priors (opt-in experiment)
+
+This extends obj_retarget.workflow.object_motion.refine. It does not replace
+FoundationPose/SAM initialization, the source silhouette/depth objective, bounded
+local SE(3) search, temporal cleanup, or actual visual review. It does not fit
+human motion, alter mesh vertices, refit cameras, or change the chosen scale.
+
+Inputs
+- Existing prepared handoff: asset.mesh, observations.path, object_seed.path.
+- Source-registered object seed, per-frame intrinsics/cameras and observations.
+- One immutable task-scene/v1 environment in that video's source-world gauge.
+  For a shared environment use its exported per-video source scene and the
+  shared mesh scale divided by source_to_shared registration scale.
+- Explicit object-environment-priors/v1 JSON, options.environment_priors path.
+  Surfaces (points, bounds) are in source-world coordinates, copied from the scene's
+  faces by the template. Tolerances are never scene units: with "lengths":
+  "object_length" (the template writes it) every minimum, maximum, sigma and the
+  penetration tolerance is a share of the object's length (its longest extent), so
+  .01 is one percent of the object in any scene.
+- For object-only experiments set options.grasp_depth.enabled=false and omit
+  the human field. Cached people masks may still occlude the object image.
+
+Semantics are task data, not object-category assumptions
+Actually inspect source overview and state-transition crops. Author supported
+contact intervals, clearly separated intervals, and leave uncertain transitions
+without attraction. Evidence paths/sha256 and actually_viewed/reviewer are
+required; the tool cannot verify that a person/model really saw the evidence.
+Do not infer continuous floor contact merely from an action/category label.
+Use a small positive clearance lower bound for definite separation, not an
+invented exact height. Wall proximity alone does not prove wall contact.
+
+Spec fields
+schema: object-environment-priors/v1
+units: motion_world
+lengths: object_length (shares of the object's length; write this, the template does).
+  Priors without the field are read as before, in scene units: sessions frozen earlier
+  keep their numbers. Do not write new priors that way.
+scene, scene_sha256: path and full-file sha256 of the frozen source scene
+mesh, mesh_sha256: optional binding for explicit mesh vertex groups
+evidence: [{path,sha256}], actually_viewed:true, reviewer: nonempty string
+groups: {name:[original mesh vertex indices]}; implicit group 'all'
+relations: list of
+  name, kind ('barrier', 'gap' or 'patch'), basis, intervals [[start,end],...], group,
+  surface {normal,point,tangent_u?,bounds_uv?}, minimum, maximum (nullable),
+  hard (default true), sigma (default 1.5 % of the object's length), weight (default 1),
+  motion (optional: 'pinned', 'rolling' or 'sliding').
+A contact band: minimum 0, maximum .01 holds the nearest point of the group within one
+percent of the object's length of the surface. A barrier needs no numbers: its bound is
+the penetration tolerance.
+motion says how the object moves on a contact while it moves, from what the source
+shows: pinned (it turns on a touching point that stays where it is: a box tipped up on
+one edge), rolling (it rolls without slipping), sliding (it is dragged or pushed along
+the surface). The solve holds the touching point in place only where you declared pinned
+or rolling. Unsaid, it assumes nothing, and the audit reports the travel for you to
+decide (slide:a-b): a drag the source shows is a fact to record, not an error to solve.
+bounds_uv uses [u_min,v_min,u_max,v_max] in the plane's tangent frame.
+Finite support contact outside its boundary is invalid. A side barrier applies
+only within its finite face. Use barriers to prohibit crossing a thin wall or
+floor entirely: a box SDF alone cannot distinguish the other exterior side.
+penetration_tolerance defaults to .5 % of the object's length; collision_samples defaults 1200.
+Every interval and group is explicit. No task-specific names enter common code.
+`gap` constrains the closest point and supports deliberate point/edge contact.
+`patch` declares a contact surface: use a named group of at least three
+noncollinear mesh vertices spread over the actually observed contact area,
+plus a finite maximum gap. Every selected point must lie within the finite
+support boundary and distance band. Choose the contact subset explicitly;
+the entire mesh is not a contact patch. Uncertain contact remains unassigned.
+
+Numerical integration
+The same local_search now optionally projects candidate translations to hard
+gap/side bands, retaining orientation and the original image/depth search bounds.
+Conflicting constraints or excessive corrections remain failures; a projection
+cannot silently escape the original search bounds. Exact finite-box SDF adds a
+collision loss. Explicit contact/side planes inspect all group vertices; the
+search samples whole-mesh collision vertices, and final audit checks every
+original vertex. Gap relations constrain the nearest point of a group.
+Patch relations also constrain the farthest point, exposing tilted faces even
+when one corner touches. The joint object_refinement solver includes this
+orientation residual; translation seats the nearest point. Final checks use
+the full declared patch and reject out-of-bound support points.
+Parallel hard bands share one translation interval, in both exact projection
+and the joint solver. If their intervals do not intersect, translation seats
+the lower support bound and leaves the remaining error for rotation. It must
+not alternate different contact rays to chase incompatible end constraints:
+that can drift the pose even when every individual projection appears valid.
+Temporal and visual revision guards reject invalid physical trials. Source loss
+is tracked separately so improved collision loss cannot hide degraded images.
+The legacy path is unchanged when environment_priors is absent.
+
+Outputs
+object_motion.npz: same fixed scale, cameras, frame ids; updated rigid poses only.
+diagnostics.json: source/physical terms, temporal checks, unreviewed status.
+environment_audit.json: every frame, original-vertex collisions, contact gaps,
+failed frames; physical_passed is numerical only, never visual acceptance.
+Use existing BlenderMCPRenderer to inspect matching source/overlay/object+scene
+views and encode the complete timeline with the existing video_writer. Record
+actual opened images and unresolved mismatches before accepting any candidate.
+Keep old results, frozen-file hashes and per-run timings.
+
+Limits
+This is geometric contact/nonpenetration, not force dynamics or a guarantee of
+continuous triangle-time collision detection. Sparse vertices can miss narrow
+edge intersections. Scene proxies and observed contact intervals have error.
+Unresolved source/geometry conflict is a diagnostic for the later mesh phase,
+not permission to deform the mesh, move the environment, or loosen thresholds.
+
+Tests
+python -m pytest tests/workflow -q
+Task experiment and evidence live outside the repository under /data.
+
+Projection and missing-image refinements
+A relation can opt into projection:'contact_ray'. Its trial translation preserves
+the closest contact vertex's source-image ray; a normal-direction projection is
+also offered. The existing image/depth/temporal score chooses among admissible
+trials, under the same original rotation, pixel and depth bounds. No automatic
+bound relaxation. Near-tangent contact rays fall back to the normal direction.
+Repeated identical pose measurements are cached within one frame; this changes
+computation cost, not the objective. Temporal cleanup reseats its smoothed trials
+before source/motion/physics guards. Missing object masks invoke projection only
+(passes=0), keeping the old orientation rather than optimizing absent pixels.
+
+Sequence consistency and supported static intervals
+Anomaly cleanup alone does not guarantee a quiet trajectory. The opt-in helper
+object_continuity.regularize(world_poses, fps, extent, weights=..., fixed=...,
+options=...) jointly penalizes translation/angular acceleration and jerk.
+It does not penalize constant speed, average Euler angles, or smooth in a moving
+camera frame. Strengths are normalized by object extent and frame rate. Default
+object_motion behavior is unchanged; call this proposal helper explicitly from
+the task extension, with reviewed interval settings outside the repository.
+Call it separately on either side of actual source cuts; a missing mask alone
+is not a source cut, and can instead have zero observation weight.
+
+Each fixed entry is {start,end,pose}, where pose is one rigid world transform for
+the entire source-reviewed stationary interval. Determine that transform from
+clear source frames, excluding heavily occluded pose estimates. Bind the source
+review to image hashes in task data. A quiet estimated trajectory alone is not
+evidence that the source object is static. Use zero observation weight for absent
+images without turning off contact/collision constraints. Fixed camera inputs
+remain fixed; report camera-induced screen movement separately.
+
+After the numerical proposal, reseat contact/clearance using existing environment
+projection; audit all vertices and remeasure source silhouette/depth on every
+frame. Inspect static-to-moving joins, real turns, contact transitions and any
+large source-fit regression. Do not individually paste back rejected noisy
+frames: resolve a supported interval to avoid introducing fresh seams. Retain
+source fit and event timing; acceleration reduction is not visual acceptance or
+a calibrated force/friction simulation. Preserve old trajectories and deliver a
+new complete Blender MCP comparison video and before/after motion statistics.

@@ -1,0 +1,278 @@
+diff --git a/demo.py b/demo.py
+index 8109e2d..c2ff428 100644
+--- a/demo.py
++++ b/demo.py
+@@ -16,6 +16,8 @@ Example:
+ """
+ 
+ import os
++import json
++import hashlib
+ import numpy as np
+ import torch
+ import time
+@@ -143,6 +145,15 @@ def parse_args():
+         default=10,
+         help="Mask morphology for the viewer",
+     )
++    parser.add_argument(
++        "--no_viewer",
++        action="store_true",
++        help="Exit after saving outputs instead of starting the interactive viser viewer.",
++    )
++    parser.add_argument("--smplx_model", required=True,
++                        help="Explicit licensed SMPL-X body model file; never relabel its gender.")
++    parser.add_argument("--smplx_gender", choices=["male", "female", "neutral"], default="male",
++                        help="SMPL-X body template gender matching --smplx_model.")
+     return parser.parse_args()
+ 
+ 
+@@ -277,9 +288,31 @@ def prepare_input(
+ 
+     return views
+ 
++def body_model_provenance(smpl_layer):
++    digest = hashlib.sha256()
++    with open(smpl_layer.model_path, "rb") as stream:
++        for block in iter(lambda: stream.read(1024 * 1024), b""):
++            digest.update(block)
++    provenance = {
++        "schema": "obj-retarget/human3r-body-model/v1",
++        "model_type": "smplx", "gender": smpl_layer.gender,
++        "model_path": os.path.realpath(smpl_layer.model_path),
++        "model_sha256": digest.hexdigest(),
++        "num_betas": smpl_layer.num_betas, "use_pca": False,
++        "flat_hand_mean": True, "translation_center": "head",
++        "translation_center_joint": smpl_layer.person_center_idx,
++        "root_rotation": "applied after SMPL-X articulation and head centering",
++        "pose_layout": "root[0], body[1:22], left_hand[22:37], right_hand[37:52], jaw[52]",
++        "eyes": "zero", "expression": "predicted or zero when unavailable",
++        "selection": f"Explicit {smpl_layer.gender} SMPL-X body template; prediction checkpoint unchanged",
++    }
++    return provenance
++
++
+ def prepare_output(
+         outputs, outdir, revisit=1, use_pose=True, 
+-        save=False, render=False, render_video=False, img_res=None, subsample=1):
++        save=False, render=False, render_video=False, img_res=None, subsample=1,
++        source_fps=30.0, smplx_model=None, smplx_gender="male"):
+     """
+     Process inference outputs to generate point clouds and camera parameters for visualization.
+ 
+@@ -415,7 +448,7 @@ def prepare_output(
+ 
+     # SMPL layer
+     smpl_layer = SMPL_Layer(type='smplx', 
+-                            gender='neutral', 
++                            gender=smplx_gender, model_path=smplx_model,
+                             num_betas=smpl_shape[0].shape[-1], 
+                             kid=False, 
+                             person_center='head')
+@@ -428,6 +461,9 @@ def prepare_output(
+         os.makedirs(os.path.join(outdir, "color"), exist_ok=True)
+         os.makedirs(os.path.join(outdir, "camera"), exist_ok=True)
+         os.makedirs(os.path.join(outdir, "smpl"), exist_ok=True)
++        with open(os.path.join(outdir, "human3r_provenance.json"), "w") as stream:
++            json.dump(body_model_provenance(smpl_layer), stream, indent=2)
++            stream.write("\n")
+ 
+     all_verts = []
+     for f_id in range(B):
+@@ -498,7 +534,7 @@ def prepare_output(
+                 shape=smpl_shape[f_id].numpy(),
+                 rotvec=smpl_rotvec[f_id].numpy(),
+                 transl=smpl_transl[f_id].numpy(),
+-                expression=smpl_expression[f_id].numpy() if smpl_expression[f_id] is not None else None
++                expression=smpl_expression[f_id].numpy() if smpl_expression[f_id] is not None else np.zeros((n_humans_i, 10), dtype=np.float32)
+             )
+ 
+         # Save smpl projection
+@@ -513,7 +549,7 @@ def prepare_output(
+         print(f"Saving smpl mesh projection to {outdir}...")
+         frames_dir = os.path.join(outdir, "color_smpl")
+         video_path = os.path.join(outdir, "output_video.mp4")
+-        output_fps = 30 // subsample
++        output_fps = source_fps / subsample
+         os.system(f'/usr/bin/ffmpeg -y -framerate {output_fps} -i "{frames_dir}/%06d.png" '
+                 f'-vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" '
+                 f'-vcodec h264 -preset fast -profile:v baseline -pix_fmt yuv420p '
+@@ -531,6 +567,7 @@ def prepare_output(
+     )
+ 
+ def parse_seq_path(p):
++    video_fps = 30.0  # fallback for image directories without timing metadata
+     if os.path.isdir(p):
+         img_paths = sorted(glob.glob(f"{p}/*"))
+         tmpdirname = None
+@@ -550,16 +587,21 @@ def parse_seq_path(p):
+         )
+         img_paths = []
+         tmpdirname = tempfile.mkdtemp()
+-        for i in frame_indices:
+-            cap.set(cv2.CAP_PROP_POS_FRAMES, i)
++        # Sequential decoding is required for long-GOP H.264 videos. Random
++        # CAP_PROP_POS_FRAMES seeks can return duplicate decoded frames.
++        wanted = set(frame_indices)
++        i = 0
++        while True:
+             ret, frame = cap.read()
+             if not ret:
+                 break
+-            frame_path = os.path.join(tmpdirname, f"frame_{i}.jpg")
+-            cv2.imwrite(frame_path, frame)
+-            img_paths.append(frame_path)
++            if i in wanted:
++                frame_path = os.path.join(tmpdirname, f"frame_{i}.jpg")
++                cv2.imwrite(frame_path, frame)
++                img_paths.append(frame_path)
++            i += 1
+         cap.release()
+-    return img_paths, tmpdirname
++    return img_paths, tmpdirname, video_fps
+ 
+ 
+ def run_inference(args):
+@@ -569,6 +611,8 @@ def run_inference(args):
+     Args:
+         args: Parsed command-line arguments.
+     """
++    if not os.path.isfile(args.smplx_model):
++        raise FileNotFoundError(args.smplx_model)
+     # Set up the computation device.
+     device = args.device
+     if device == "cuda" and not torch.cuda.is_available():
+@@ -584,7 +628,7 @@ def run_inference(args):
+     from viser_utils import SceneHumanViewer
+ 
+     # Prepare image file paths.
+-    img_paths, tmpdirname = parse_seq_path(args.seq_path)
++    img_paths, tmpdirname, source_fps = parse_seq_path(args.seq_path)
+     if not img_paths:
+         print(f"No images found in {args.seq_path}. Please verify the path.")
+         return
+@@ -641,7 +685,9 @@ def run_inference(args):
+         msks,
+         ) = prepare_output(
+         outputs, args.output_dir, 1, True, 
+-        args.save, args.render, args.render_video, img_res, args.subsample
++        args.save, args.render, args.render_video, img_res, args.subsample,
++        source_fps=source_fps, smplx_model=args.smplx_model,
++        smplx_gender=args.smplx_gender
+     )
+ 
+     # Convert tensors to numpy arrays for visualization.
+@@ -653,6 +699,9 @@ def run_inference(args):
+     verts_to_vis = [p.cpu().numpy() for p in all_smpl_verts]
+ 
+     # Create and run the point cloud viewer.
++    if args.no_viewer:
++        print("Skipping interactive viewer (--no_viewer).")
++        return
+     print("Launching Human3R viewer...")
+     viewer = SceneHumanViewer(
+         pts3ds_to_vis,
+diff --git a/src/croco/models/curope/kernels.cu b/src/croco/models/curope/kernels.cu
+index 7156cd1..2f4168e 100644
+--- a/src/croco/models/curope/kernels.cu
++++ b/src/croco/models/curope/kernels.cu
+@@ -98,7 +98,9 @@ void rope_2d_cuda( torch::Tensor tokens, const torch::Tensor pos, const float ba
+     const int N_BLOCKS = B * N; // each block takes care of H*D values
+     const int SHARED_MEM = sizeof(float) * (D + D/4);
+ 
+-    AT_DISPATCH_FLOATING_TYPES_AND_HALF(tokens.type(), "rope_2d_cuda", ([&] {
++    // `Tensor::type()` returns the deprecated TypeProperties wrapper on
++    // recent PyTorch releases; dispatch macros now require ScalarType.
++    AT_DISPATCH_FLOATING_TYPES_AND_HALF(tokens.scalar_type(), "rope_2d_cuda", ([&] {
+         rope_2d_cuda_kernel<scalar_t> <<<N_BLOCKS, THREADS_PER_BLOCK, SHARED_MEM>>> (
+             //tokens.data_ptr<scalar_t>(), 
+             tokens.packed_accessor32<scalar_t,4,torch::RestrictPtrTraits>(),
+diff --git a/src/croco/models/curope/setup.py b/src/croco/models/curope/setup.py
+index 02ddb09..4eb227f 100644
+--- a/src/croco/models/curope/setup.py
++++ b/src/croco/models/curope/setup.py
+@@ -6,7 +6,7 @@ from torch import cuda
+ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ 
+ # compile for all possible CUDA architectures
+-all_cuda_archs = cuda.get_gencode_flags().replace("compute=", "arch=").split()
++all_cuda_archs = []  # BuildExtension uses the explicit TORCH_CUDA_ARCH_LIST from setup.
+ # alternatively, you can list cuda archs that you want, eg:
+ # all_cuda_archs = [
+ # '-gencode', 'arch=compute_70,code=sm_70',
+diff --git a/src/dust3r/model.py b/src/dust3r/model.py
+index acf00e2..c43fe2a 100644
+--- a/src/dust3r/model.py
++++ b/src/dust3r/model.py
+@@ -100,7 +100,10 @@ def strip_module_mhmr(state_dict):
+ def load_model(model_path, device, verbose=True):
+     if verbose:
+         print("... loading model from", model_path)
+-    ckpt = torch.load(model_path, map_location="cpu")
++    # Human3R checkpoints contain the OmegaConf training configuration in
++    # addition to tensor weights. PyTorch 2.6+ defaults to weights_only=True,
++    # which rejects that trusted config object.
++    ckpt = torch.load(model_path, map_location="cpu", weights_only=False)
+     args = ckpt["args"].model.replace(
+         "ManyAR_PatchEmbed", "PatchEmbedDust3R"
+     )  # ManyAR only for aspect ratio not consistent
+diff --git a/src/dust3r/utils/smpl_layer.py b/src/dust3r/utils/smpl_layer.py
+index 9a72b3d..6f14ee8 100644
+--- a/src/dust3r/utils/smpl_layer.py
++++ b/src/dust3r/utils/smpl_layer.py
+@@ -2,6 +2,7 @@
+ # Copyright (c) 2024-present NAVER Corp.
+ # CC BY-NC-SA 4.0 license
+ 
++import os
+ import torch
+ from torch import nn
+ import smplx
+@@ -17,10 +18,11 @@ class SMPL_Layer(nn.Module):
+     """
+     def __init__(self, 
+                  type='smplx', 
+-                 gender='neutral', 
++                 gender='male',
+                  num_betas=10,
+                  kid=False,
+                  person_center=None,
++                 model_path=None,
+                  *args, 
+                  **kwargs,
+                  ):
+@@ -31,7 +33,12 @@ class SMPL_Layer(nn.Module):
+         self.type = type
+         self.kid = kid
+         self.num_betas = num_betas
+-        self.bm_x = smplx.create(SMPLX_DIR, 'smplx', gender=gender, use_pca=False, flat_hand_mean=True, num_betas=num_betas)
++        self.gender = gender
++        self.model_path = os.path.abspath(model_path or os.path.join(
++            SMPLX_DIR, 'smplx', 'SMPLX_' + gender.upper() + '.pkl'))
++        extension = os.path.splitext(self.model_path)[1].lstrip('.')
++        self.bm_x = smplx.create(self.model_path, 'smplx', gender=gender, ext=extension,
++                                 use_pca=False, flat_hand_mean=True, num_betas=num_betas)
+ 
+         # Primary keypoint - root
+         self.joint_names = JOINT_NAMES[:127]
+diff --git a/src/mhmr/blocks/dinov2.py b/src/mhmr/blocks/dinov2.py
+index f5b06fa..711e1dc 100644
+--- a/src/mhmr/blocks/dinov2.py
++++ b/src/mhmr/blocks/dinov2.py
+@@ -2,6 +2,7 @@
+ # Copyright (c) 2024-present NAVER Corp.
+ # CC BY-NC-SA 4.0 license
+ 
++import os
+ import torch
+ from torch import nn
+ 
+@@ -9,7 +10,7 @@ class Dinov2Backbone(nn.Module):
+     def __init__(self, name='dinov2_vitb14', pretrained=False, *args, **kwargs):
+         super().__init__()
+         self.name = name
+-        self.encoder = torch.hub.load('facebookresearch/dinov2', self.name, pretrained=pretrained)
++        self.encoder = torch.hub.load(os.environ['OBJ_RETARGET_DINOV2_ROOT'], self.name, pretrained=pretrained, source='local')
+         self.patch_size = self.encoder.patch_size
+         self.embed_dim = self.encoder.embed_dim
+ 

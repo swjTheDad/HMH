@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/../env.sh"
+# Put video_recon first and omit HMH_ROOT top-level so video_recon/tests is not shadowed by HMH_ROOT/tests.
+export PYTHONPATH="${HMH_ROOT}/video_recon:${HMH_ROOT}/src"
+exec "$HMH_RECON_PYTHON" "$@"

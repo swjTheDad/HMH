@@ -1,0 +1,2483 @@
+{
+  "schema": "a3-room-aesthetics/v1",
+  "room_id": "t3_room_pkg",
+  "description": "T3 apartment mop room. The six-episode human occupancy, active wrists and mop paths in t3_context/blueprint_topdown.png locate the task relative to the fitted wall. The white and oak leaves sit 45 and 94 mm behind that plane. t3_context/clean_plates/t3_04_clean.png registers the wall finishes, microwave controls and broom footprint. t3_context/sample_frames/t3_01_mid.png shows the wardrobe pull, lined bin and sponge mop. The clipped appliance is reconstructed in enamel and smoked glass. One continuous light-oak finish covers the terrain.",
+  "floor_material": "light_oak_floor",
+  "object_material": "sponge_mop_baked",
+  "sky_top_rgb": [
+    0.79,
+    0.78,
+    0.76
+  ],
+  "sky_bottom_rgb": [
+    0.69,
+    0.676,
+    0.654
+  ],
+  "headlight": {
+    "ambient": [
+      0.486,
+      0.485,
+      0.485
+    ],
+    "diffuse": [
+      0.116,
+      0.114,
+      0.112
+    ],
+    "specular": [
+      0.035,
+      0.034,
+      0.033
+    ]
+  },
+  "lights": [
+    {
+      "name": "ceiling_key",
+      "pos": [
+        -0.62,
+        -1.12,
+        2.3
+      ],
+      "dir": [
+        -0.2,
+        -0.04,
+        -0.979
+      ],
+      "directional": false,
+      "castshadow": true,
+      "diffuse": [
+        0.116,
+        0.11,
+        0.103
+      ],
+      "specular": [
+        0.163,
+        0.155,
+        0.146
+      ],
+      "ambient": [
+        0.064,
+        0.061,
+        0.057
+      ]
+    },
+    {
+      "name": "window_fill",
+      "pos": [
+        -0.009719763,
+        0.249133806,
+        1.68
+      ],
+      "dir": [
+        -0.602864706,
+        -0.635809835,
+        -0.48
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.203,
+        0.207,
+        0.219
+      ],
+      "specular": [
+        0.038,
+        0.039,
+        0.04
+      ],
+      "ambient": [
+        0.044,
+        0.047,
+        0.054
+      ]
+    },
+    {
+      "name": "opposite_wall_bounce",
+      "pos": [
+        0.274357846,
+        -2.891837367,
+        1.65
+      ],
+      "dir": [
+        -0.062844869,
+        0.924092269,
+        -0.377
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.365,
+        0.367,
+        0.375
+      ],
+      "specular": [
+        0.02,
+        0.021,
+        0.022
+      ],
+      "ambient": [
+        0.008,
+        0.008,
+        0.008
+      ]
+    },
+    {
+      "name": "floor_pool",
+      "pos": [
+        0.2,
+        -1.84,
+        2.25
+      ],
+      "dir": [
+        -0.55,
+        0.06,
+        -0.833
+      ],
+      "directional": false,
+      "castshadow": false,
+      "diffuse": [
+        0.048,
+        0.046,
+        0.043
+      ],
+      "specular": [
+        0.13,
+        0.125,
+        0.118
+      ],
+      "ambient": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "diffuse_ceiling_fill",
+      "pos": [
+        -0.434590281,
+        -1.578866479,
+        2.31
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.038,
+        0.034,
+        0.029
+      ],
+      "specular": [
+        0.009,
+        0.009,
+        0.009
+      ],
+      "ambient": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ceiling_bounce",
+      "pos": [
+        0.355237363,
+        -1.935198196,
+        1.17
+      ],
+      "dir": [
+        -0.584101581,
+        0.407093777,
+        0.7
+      ],
+      "directional": true,
+      "castshadow": false,
+      "diffuse": [
+        0.095,
+        0.088,
+        0.08
+      ],
+      "specular": [
+        0.007,
+        0.007,
+        0.007
+      ],
+      "ambient": [
+        0.02,
+        0.02,
+        0.021
+      ]
+    }
+  ],
+  "materials": {
+    "warm_painted_plaster": {
+      "name": "warm_painted_plaster",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.785,
+        0.765,
+        0.738,
+        1.0
+      ],
+      "specular": 0.02,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "flat_ceiling_paint": {
+      "name": "flat_ceiling_paint",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.83,
+        0.804,
+        0.774,
+        1.0
+      ],
+      "specular": 0.012,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "ivory_crown_enamel": {
+      "name": "ivory_crown_enamel",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.85,
+        0.825,
+        0.796,
+        1.0
+      ],
+      "specular": 0.045,
+      "shininess": 0.24,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "putty_skirting": {
+      "name": "putty_skirting",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.72,
+        0.688,
+        0.637,
+        1.0
+      ],
+      "specular": 0.06,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_door_enamel": {
+      "name": "white_door_enamel",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.81,
+        0.79,
+        0.775,
+        1.0
+      ],
+      "specular": 0.07,
+      "shininess": 0.3,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_rebate": {
+      "name": "white_rebate",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.7,
+        0.674,
+        0.663,
+        1.0
+      ],
+      "specular": 0.035,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "honey_oak_casing": {
+      "name": "honey_oak_casing",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.42,
+        0.238,
+        0.13,
+        1.0
+      ],
+      "specular": 0.08,
+      "shininess": 0.29,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "dark_oak_rebate": {
+      "name": "dark_oak_rebate",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.305,
+        0.171,
+        0.094,
+        1.0
+      ],
+      "specular": 0.04,
+      "shininess": 0.2,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "warm_white_melamine": {
+      "name": "warm_white_melamine",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.83,
+        0.81,
+        0.789,
+        1.0
+      ],
+      "specular": 0.075,
+      "shininess": 0.28,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wardrobe_end_grain": {
+      "name": "wardrobe_end_grain",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.805,
+        0.786,
+        0.757,
+        1.0
+      ],
+      "specular": 0.06,
+      "shininess": 0.28,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "kraft_board": {
+      "name": "kraft_board",
+      "kind": "procedural_cardboard",
+      "texture_png": "textures/kraft_board.png",
+      "rgba": [
+        0.555,
+        0.401,
+        0.26,
+        1.0
+      ],
+      "specular": 0.025,
+      "shininess": 0.17,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "satin_nickel": {
+      "name": "satin_nickel",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.55,
+        0.535,
+        0.51,
+        1.0
+      ],
+      "specular": 0.27,
+      "shininess": 0.41,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "window_aluminium": {
+      "name": "window_aluminium",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.64,
+        0.624,
+        0.59,
+        1.0
+      ],
+      "specular": 0.125,
+      "shininess": 0.32,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "lock_graphite": {
+      "name": "lock_graphite",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.102,
+        0.094,
+        0.091,
+        1.0
+      ],
+      "specular": 0.14,
+      "shininess": 0.34,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "painted_utility_table": {
+      "name": "painted_utility_table",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.73,
+        0.72,
+        0.679,
+        1.0
+      ],
+      "specular": 0.06,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "light_oak_floor": {
+      "name": "light_oak_floor",
+      "kind": "procedural_wood_floor",
+      "texture_png": "textures/light_oak_floor.png",
+      "rgba": [
+        0.772,
+        0.709,
+        0.625,
+        1.0
+      ],
+      "specular": 0.12,
+      "shininess": 0.3,
+      "reflectance": 0.025,
+      "texrepeat": [
+        1.48,
+        1.1
+      ],
+      "texuniform": true
+    },
+    "sponge_mop_finish": {
+      "name": "sponge_mop_finish",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.674,
+        0.713,
+        0.582,
+        1.0
+      ],
+      "specular": 0.12,
+      "shininess": 0.33,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "left_plaster_plate": {
+      "name": "left_plaster_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/left_plaster_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_door_leaf_plate": {
+      "name": "white_door_leaf_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_door_leaf_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_door_head_plate": {
+      "name": "white_door_head_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_door_head_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "central_plaster_pillar_plate": {
+      "name": "central_plaster_pillar_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/central_plaster_pillar_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "pillar_splayed_reveal_plate": {
+      "name": "pillar_splayed_reveal_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/pillar_splayed_reveal_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_opening_left_rebate_plate": {
+      "name": "brown_opening_left_rebate_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_opening_left_rebate_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_door_leaf_plate": {
+      "name": "brown_door_leaf_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_door_leaf_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_door_head_plate": {
+      "name": "brown_door_head_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_door_head_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "right_plaster_pier_plate": {
+      "name": "right_plaster_pier_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/right_plaster_pier_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "continuous_plaster_lintel_plate": {
+      "name": "continuous_plaster_lintel_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/continuous_plaster_lintel_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_left_architrave_plate": {
+      "name": "white_left_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_left_architrave_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_right_architrave_plate": {
+      "name": "white_right_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_right_architrave_plate.png",
+      "rgba": [
+        0.752,
+        0.715,
+        0.707,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_head_architrave_plate": {
+      "name": "white_head_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_head_architrave_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "white_upper_stop_plate": {
+      "name": "white_upper_stop_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/white_upper_stop_plate.png",
+      "rgba": [
+        0.507,
+        0.455,
+        0.45,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_left_architrave_plate": {
+      "name": "brown_left_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_left_architrave_plate.png",
+      "rgba": [
+        0.464,
+        0.281,
+        0.176,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_right_architrave_plate": {
+      "name": "brown_right_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_right_architrave_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_head_architrave_plate": {
+      "name": "brown_head_architrave_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_head_architrave_plate.png",
+      "rgba": [
+        0.448,
+        0.276,
+        0.162,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brown_upper_stop_plate": {
+      "name": "brown_upper_stop_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/brown_upper_stop_plate.png",
+      "rgba": [
+        0.245,
+        0.093,
+        0.035,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "crown_ogee_plate": {
+      "name": "crown_ogee_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/crown_ogee_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "right_return_wall_plate": {
+      "name": "right_return_wall_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/right_return_wall_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "plaster_behind_table": {
+      "name": "plaster_behind_table",
+      "kind": "video_homography",
+      "texture_png": "textures/plaster_behind_table.png",
+      "rgba": [
+        0.83,
+        0.8,
+        0.76,
+        1.0
+      ],
+      "specular": 0.012,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "calendar_backboard_plate": {
+      "name": "calendar_backboard_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/calendar_backboard_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "calendar_shelf_lip_plate": {
+      "name": "calendar_shelf_lip_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/calendar_shelf_lip_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wall_carton_print_plate": {
+      "name": "wall_carton_print_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/wall_carton_print_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wardrobe_lacquer": {
+      "name": "wardrobe_lacquer",
+      "kind": "video_homography",
+      "texture_png": "textures/wardrobe_lacquer.png",
+      "rgba": [
+        0.83,
+        0.8,
+        0.76,
+        1.0
+      ],
+      "specular": 0.012,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wardrobe_mirror_reflection": {
+      "name": "wardrobe_mirror_reflection",
+      "kind": "video_homography",
+      "texture_png": "textures/wardrobe_mirror_reflection.png",
+      "rgba": [
+        0.83,
+        0.8,
+        0.76,
+        1.0
+      ],
+      "specular": 0.012,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wardrobe_carton_print_plate": {
+      "name": "wardrobe_carton_print_plate",
+      "kind": "video_homography",
+      "texture_png": "textures/wardrobe_carton_print_plate.png",
+      "rgba": [
+        0.84,
+        0.82,
+        0.79,
+        1.0
+      ],
+      "specular": 0.015,
+      "shininess": 0.14,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "broom_bristles": {
+      "name": "broom_bristles",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.205,
+        0.094,
+        0.078,
+        1.0
+      ],
+      "specular": 0.055,
+      "shininess": 0.28,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "plaster_behind_broom": {
+      "name": "plaster_behind_broom",
+      "kind": "video_homography",
+      "texture_png": "textures/plaster_behind_broom.png",
+      "rgba": [
+        0.83,
+        0.8,
+        0.76,
+        1.0
+      ],
+      "specular": 0.012,
+      "shininess": 0.12,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wastebasket_dusty_rose": {
+      "name": "wastebasket_dusty_rose",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.61,
+        0.495,
+        0.472,
+        1.0
+      ],
+      "specular": 0.145,
+      "shininess": 0.35,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "bin_liner": {
+      "name": "bin_liner",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.138,
+        0.092,
+        0.088,
+        1.0
+      ],
+      "specular": 0.32,
+      "shininess": 0.45,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "blue_cleaning_pad": {
+      "name": "blue_cleaning_pad",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.17,
+        0.228,
+        0.327,
+        1.0
+      ],
+      "specular": 0.045,
+      "shininess": 0.2,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "warm_white_enamel": {
+      "name": "warm_white_enamel",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.862,
+        0.85,
+        0.821,
+        1.0
+      ],
+      "specular": 0.285,
+      "shininess": 0.54,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "appliance_bezel": {
+      "name": "appliance_bezel",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.739,
+        0.725,
+        0.696,
+        1.0
+      ],
+      "specular": 0.21,
+      "shininess": 0.44,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "smoked_door_glass": {
+      "name": "smoked_door_glass",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.08,
+        0.09,
+        0.11,
+        1.0
+      ],
+      "specular": 0.38,
+      "shininess": 0.62,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "appliance_charcoal": {
+      "name": "appliance_charcoal",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.068,
+        0.067,
+        0.071,
+        1.0
+      ],
+      "specular": 0.13,
+      "shininess": 0.34,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "recess_shadow": {
+      "name": "recess_shadow",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.045,
+        0.046,
+        0.048,
+        1.0
+      ],
+      "specular": 0.075,
+      "shininess": 0.24,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "soft_black_rubber": {
+      "name": "soft_black_rubber",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.078,
+        0.073,
+        0.073,
+        1.0
+      ],
+      "specular": 0.055,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "dial_porcelain": {
+      "name": "dial_porcelain",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.89,
+        0.878,
+        0.843,
+        1.0
+      ],
+      "specular": 0.28,
+      "shininess": 0.56,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "dial_mark": {
+      "name": "dial_mark",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.32,
+        0.318,
+        0.304,
+        1.0
+      ],
+      "specular": 0.09,
+      "shininess": 0.33,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "brushed_chrome": {
+      "name": "brushed_chrome",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.625,
+        0.647,
+        0.65,
+        1.0
+      ],
+      "specular": 0.4,
+      "shininess": 0.56,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "broom_head_putty": {
+      "name": "broom_head_putty",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.526,
+        0.441,
+        0.389,
+        1.0
+      ],
+      "specular": 0.14,
+      "shininess": 0.34,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "broom_burgundy_grip": {
+      "name": "broom_burgundy_grip",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.295,
+        0.145,
+        0.143,
+        1.0
+      ],
+      "specular": 0.17,
+      "shininess": 0.35,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "liner_inner_base": {
+      "name": "liner_inner_base",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.083,
+        0.058,
+        0.058,
+        1.0
+      ],
+      "specular": 0.09,
+      "shininess": 0.26,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "tinted_window_glass": {
+      "name": "tinted_window_glass",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.203,
+        0.176,
+        0.183,
+        1.0
+      ],
+      "specular": 0.33,
+      "shininess": 0.53,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "packing_tape": {
+      "name": "packing_tape",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.568,
+        0.42,
+        0.302,
+        1.0
+      ],
+      "specular": 0.29,
+      "shininess": 0.45,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "wardrobe_kraft": {
+      "name": "wardrobe_kraft",
+      "kind": "procedural_cardboard",
+      "texture_png": "textures/wardrobe_kraft.png",
+      "rgba": [
+        0.628,
+        0.495,
+        0.39,
+        1.0
+      ],
+      "specular": 0.07,
+      "shininess": 0.22,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "warm_bristle_fiber": {
+      "name": "warm_bristle_fiber",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.267,
+        0.136,
+        0.105,
+        1.0
+      ],
+      "specular": 0.07,
+      "shininess": 0.27,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "dark_bristle_fiber": {
+      "name": "dark_bristle_fiber",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.16,
+        0.074,
+        0.068,
+        1.0
+      ],
+      "specular": 0.045,
+      "shininess": 0.23,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "broom_binding": {
+      "name": "broom_binding",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.397,
+        0.313,
+        0.273,
+        1.0
+      ],
+      "specular": 0.14,
+      "shininess": 0.38,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "oven_inner_screen": {
+      "name": "oven_inner_screen",
+      "kind": "procedural_metal",
+      "texture_png": "textures/oven_inner_screen.png",
+      "rgba": [
+        0.123,
+        0.134,
+        0.148,
+        1.0
+      ],
+      "specular": 0.27,
+      "shininess": 0.56,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "folded_polyethylene_edge": {
+      "name": "folded_polyethylene_edge",
+      "kind": "solid_pbr",
+      "texture_png": null,
+      "rgba": [
+        0.205,
+        0.145,
+        0.135,
+        1.0
+      ],
+      "specular": 0.34,
+      "shininess": 0.49,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    },
+    "sponge_mop_baked": {
+      "name": "sponge_mop_baked",
+      "kind": "video_calibrated_tool_atlas",
+      "texture_png": "textures/object_baked.png",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "specular": 0.16,
+      "shininess": 0.34,
+      "reflectance": 0.0,
+      "texrepeat": [
+        1.0,
+        1.0
+      ],
+      "texuniform": false
+    }
+  },
+  "geom_materials": {
+    "wall/wall_left_plaster_vis": "left_plaster_plate",
+    "wall_left_plaster_vis": "left_plaster_plate",
+    "wall/wall_white_door_leaf_vis": "white_door_leaf_plate",
+    "wall_white_door_leaf_vis": "white_door_leaf_plate",
+    "wall/wall_white_door_head_vis": "white_door_head_plate",
+    "wall_white_door_head_vis": "white_door_head_plate",
+    "wall/wall_central_plaster_pillar_vis": "central_plaster_pillar_plate",
+    "wall_central_plaster_pillar_vis": "central_plaster_pillar_plate",
+    "wall/wall_pillar_splayed_reveal_vis": "pillar_splayed_reveal_plate",
+    "wall_pillar_splayed_reveal_vis": "pillar_splayed_reveal_plate",
+    "wall/wall_brown_opening_left_rebate_vis": "brown_opening_left_rebate_plate",
+    "wall_brown_opening_left_rebate_vis": "brown_opening_left_rebate_plate",
+    "wall/wall_brown_door_leaf_vis": "brown_door_leaf_plate",
+    "wall_brown_door_leaf_vis": "brown_door_leaf_plate",
+    "wall/wall_brown_door_head_vis": "brown_door_head_plate",
+    "wall_brown_door_head_vis": "brown_door_head_plate",
+    "wall/wall_right_plaster_pier_vis": "right_plaster_pier_plate",
+    "wall_right_plaster_pier_vis": "right_plaster_pier_plate",
+    "wall/wall_continuous_plaster_lintel_vis": "continuous_plaster_lintel_plate",
+    "wall_continuous_plaster_lintel_vis": "continuous_plaster_lintel_plate",
+    "wall/wall_white_left_architrave_vis": "white_left_architrave_plate",
+    "wall_white_left_architrave_vis": "white_left_architrave_plate",
+    "wall/wall_white_right_architrave_vis": "white_right_architrave_plate",
+    "wall_white_right_architrave_vis": "white_right_architrave_plate",
+    "wall/wall_white_head_architrave_vis": "white_head_architrave_plate",
+    "wall_white_head_architrave_vis": "white_head_architrave_plate",
+    "wall/wall_white_left_jamb_vis": "white_rebate",
+    "wall_white_left_jamb_vis": "white_rebate",
+    "wall/wall_white_right_jamb_vis": "white_door_enamel",
+    "wall_white_right_jamb_vis": "white_door_enamel",
+    "wall/wall_white_head_jamb_vis": "white_rebate",
+    "wall_white_head_jamb_vis": "white_rebate",
+    "wall/wall_white_upper_stop_vis": "white_upper_stop_plate",
+    "wall_white_upper_stop_vis": "white_upper_stop_plate",
+    "wall/wall_brown_left_architrave_vis": "brown_left_architrave_plate",
+    "wall_brown_left_architrave_vis": "brown_left_architrave_plate",
+    "wall/wall_brown_right_architrave_vis": "brown_right_architrave_plate",
+    "wall_brown_right_architrave_vis": "brown_right_architrave_plate",
+    "wall/wall_brown_head_architrave_vis": "brown_head_architrave_plate",
+    "wall_brown_head_architrave_vis": "brown_head_architrave_plate",
+    "wall/wall_brown_left_jamb_vis": "honey_oak_casing",
+    "wall_brown_left_jamb_vis": "honey_oak_casing",
+    "wall/wall_brown_right_jamb_vis": "honey_oak_casing",
+    "wall_brown_right_jamb_vis": "honey_oak_casing",
+    "wall/wall_brown_head_jamb_vis": "dark_oak_rebate",
+    "wall_brown_head_jamb_vis": "dark_oak_rebate",
+    "wall/wall_brown_upper_stop_vis": "brown_upper_stop_plate",
+    "wall_brown_upper_stop_vis": "brown_upper_stop_plate",
+    "wall/wall_brown_door_bottom_seal_vis": "white_door_enamel",
+    "wall_brown_door_bottom_seal_vis": "white_door_enamel",
+    "wall/wall_white_lock_escutcheon_vis": "satin_nickel",
+    "wall_white_lock_escutcheon_vis": "satin_nickel",
+    "wall/wall_brown_lock_escutcheon_vis": "satin_nickel",
+    "wall_brown_lock_escutcheon_vis": "satin_nickel",
+    "wall/wall_left_wall_skirting_vis": "putty_skirting",
+    "wall_left_wall_skirting_vis": "putty_skirting",
+    "wall/wall_pillar_skirting_vis": "putty_skirting",
+    "wall_pillar_skirting_vis": "putty_skirting",
+    "wall/wall_angled_pillar_skirting_vis": "putty_skirting",
+    "wall_angled_pillar_skirting_vis": "putty_skirting",
+    "wall/wall_pillar_rebate_skirting_vis": "putty_skirting",
+    "wall_pillar_rebate_skirting_vis": "putty_skirting",
+    "wall/wall_right_wall_skirting_vis": "putty_skirting",
+    "wall_right_wall_skirting_vis": "putty_skirting",
+    "wall/wall_beam_underside_vis": "warm_painted_plaster",
+    "wall_beam_underside_vis": "warm_painted_plaster",
+    "wall/wall_crown_lower_bead_vis": "ivory_crown_enamel",
+    "wall_crown_lower_bead_vis": "ivory_crown_enamel",
+    "wall/wall_crown_ogee_vis": "crown_ogee_plate",
+    "wall_crown_ogee_vis": "crown_ogee_plate",
+    "wall/wall_crown_ceiling_fillet_vis": "ivory_crown_enamel",
+    "wall_crown_ceiling_fillet_vis": "ivory_crown_enamel",
+    "wall/wall_left_return_wall_vis": "warm_painted_plaster",
+    "wall_left_return_wall_vis": "warm_painted_plaster",
+    "wall/wall_right_return_wall_vis": "right_return_wall_plate",
+    "wall_right_return_wall_vis": "right_return_wall_plate",
+    "wall/wall_right_window_wall_vis": "warm_painted_plaster",
+    "wall_right_window_wall_vis": "warm_painted_plaster",
+    "wall/wall_window_sill_cheek_vis": "warm_painted_plaster",
+    "wall_window_sill_cheek_vis": "warm_painted_plaster",
+    "wall/wall_wardrobe_alcove_wall_vis": "warm_painted_plaster",
+    "wall_wardrobe_alcove_wall_vis": "warm_painted_plaster",
+    "wall/wall_alcove_rear_return_vis": "warm_painted_plaster",
+    "wall_alcove_rear_return_vis": "warm_painted_plaster",
+    "wall/wall_alcove_upper_return_vis": "warm_painted_plaster",
+    "wall_alcove_upper_return_vis": "warm_painted_plaster",
+    "wall/wall_ceiling_vis": "flat_ceiling_paint",
+    "wall_ceiling_vis": "flat_ceiling_paint",
+    "wall/wall_left_return_skirting_vis": "putty_skirting",
+    "wall_left_return_skirting_vis": "putty_skirting",
+    "wall/wall_left_return_crown_bead_vis": "ivory_crown_enamel",
+    "wall_left_return_crown_bead_vis": "ivory_crown_enamel",
+    "wall/wall_left_return_crown_vis": "ivory_crown_enamel",
+    "wall_left_return_crown_vis": "ivory_crown_enamel",
+    "wall/wall_left_return_crown_fillet_vis": "ivory_crown_enamel",
+    "wall_left_return_crown_fillet_vis": "ivory_crown_enamel",
+    "wall/wall_right_return_skirting_vis": "putty_skirting",
+    "wall_right_return_skirting_vis": "putty_skirting",
+    "wall/wall_right_return_crown_bead_vis": "ivory_crown_enamel",
+    "wall_right_return_crown_bead_vis": "ivory_crown_enamel",
+    "wall/wall_right_return_crown_vis": "ivory_crown_enamel",
+    "wall_right_return_crown_vis": "ivory_crown_enamel",
+    "wall/wall_right_return_crown_fillet_vis": "ivory_crown_enamel",
+    "wall_right_return_crown_fillet_vis": "ivory_crown_enamel",
+    "wall/wall_left_plaster_lower_vis": "plaster_behind_table",
+    "wall_left_plaster_lower_vis": "plaster_behind_table",
+    "wall/wall_calendar_backboard_vis": "calendar_backboard_plate",
+    "wall_calendar_backboard_vis": "calendar_backboard_plate",
+    "wall/wall_calendar_shelf_lip_vis": "calendar_shelf_lip_plate",
+    "wall_calendar_shelf_lip_vis": "calendar_shelf_lip_plate",
+    "wall/wall_wardrobe_alcove_crown_vis": "ivory_crown_enamel",
+    "wall_wardrobe_alcove_crown_vis": "ivory_crown_enamel",
+    "wall/wall_wardrobe_alcove_skirting_vis": "putty_skirting",
+    "wall_wardrobe_alcove_skirting_vis": "putty_skirting",
+    "wall/wall_window_outer_frame_vis": "window_aluminium",
+    "wall_window_outer_frame_vis": "window_aluminium",
+    "wall/wall_window_glazing_vis": "tinted_window_glass",
+    "wall_window_glazing_vis": "tinted_window_glass",
+    "wall/wall_window_near_sash_vis": "window_aluminium",
+    "wall_window_near_sash_vis": "window_aluminium",
+    "wall/wall_window_lower_sash_vis": "window_aluminium",
+    "wall_window_lower_sash_vis": "window_aluminium",
+    "wall/wall_window_centre_mullion_vis": "window_aluminium",
+    "wall_window_centre_mullion_vis": "window_aluminium",
+    "wall/wall_window_sill_vis": "warm_white_melamine",
+    "wall_window_sill_vis": "warm_white_melamine",
+    "wall/wall_wall_carton_print_vis": "wall_carton_print_plate",
+    "wall_wall_carton_print_vis": "wall_carton_print_plate",
+    "wall/wall_wardrobe_white_door_vis": "wardrobe_lacquer",
+    "wall_wardrobe_white_door_vis": "wardrobe_lacquer",
+    "wall/wall_wardrobe_mirror_edge_vis": "window_aluminium",
+    "wall_wardrobe_mirror_edge_vis": "window_aluminium",
+    "wall/wall_wardrobe_mirror_vis": "wardrobe_mirror_reflection",
+    "wall_wardrobe_mirror_vis": "wardrobe_mirror_reflection",
+    "wall/wall_wardrobe_near_end_vis": "wardrobe_end_grain",
+    "wall_wardrobe_near_end_vis": "wardrobe_end_grain",
+    "wall/wall_wardrobe_near_edge_lipping_vis": "warm_white_melamine",
+    "wall_wardrobe_near_edge_lipping_vis": "warm_white_melamine",
+    "wall/wall_wardrobe_carton_print_vis": "wardrobe_carton_print_plate",
+    "wall_wardrobe_carton_print_vis": "wardrobe_carton_print_plate",
+    "wall/wall_utility_table_top_vis": "painted_utility_table",
+    "wall_utility_table_top_vis": "painted_utility_table",
+    "wall/wall_table_side_apron_vis": "painted_utility_table",
+    "wall_table_side_apron_vis": "painted_utility_table",
+    "wall/wall_right_plaster_lower_vis": "plaster_behind_broom",
+    "wall_right_plaster_lower_vis": "plaster_behind_broom",
+    "wall/wall_wardrobe_carton_left_packing_tape_vis": "packing_tape",
+    "wall_wardrobe_carton_left_packing_tape_vis": "packing_tape",
+    "wall/wall_wardrobe_carton_right_packing_tape_vis": "packing_tape",
+    "wall_wardrobe_carton_right_packing_tape_vis": "packing_tape",
+    "wall/wall_white_lock_reader_vis": "lock_graphite",
+    "wall_white_lock_reader_vis": "lock_graphite",
+    "wall/wall_brown_lock_reader_vis": "lock_graphite",
+    "wall_brown_lock_reader_vis": "lock_graphite",
+    "wall/wall_wall_carton_body_vis": "kraft_board",
+    "wall_wall_carton_body_vis": "kraft_board",
+    "wall/wall_wardrobe_plinth_vis": "putty_skirting",
+    "wall_wardrobe_plinth_vis": "putty_skirting",
+    "wall/wall_wardrobe_carcass_vis": "wardrobe_end_grain",
+    "wall_wardrobe_carcass_vis": "wardrobe_end_grain",
+    "wall/wall_wardrobe_top_edge_vis": "warm_white_melamine",
+    "wall_wardrobe_top_edge_vis": "warm_white_melamine",
+    "wall/wall_wardrobe_carton_body_vis": "wardrobe_kraft",
+    "wall_wardrobe_carton_body_vis": "wardrobe_kraft",
+    "wall/wall_table_leg_back_left_vis": "painted_utility_table",
+    "wall_table_leg_back_left_vis": "painted_utility_table",
+    "wall/wall_table_leg_back_right_vis": "painted_utility_table",
+    "wall_table_leg_back_right_vis": "painted_utility_table",
+    "wall/wall_table_leg_front_left_vis": "painted_utility_table",
+    "wall_table_leg_front_left_vis": "painted_utility_table",
+    "wall/wall_table_leg_front_right_vis": "painted_utility_table",
+    "wall_table_leg_front_right_vis": "painted_utility_table",
+    "wall/wall_table_end_apron_vis": "painted_utility_table",
+    "wall_table_end_apron_vis": "painted_utility_table",
+    "wall/wall_microwave_door_seal_vis": "appliance_charcoal",
+    "wall_microwave_door_seal_vis": "appliance_charcoal",
+    "wall/wall_microwave_door_frame_left_vis": "warm_white_enamel",
+    "wall_microwave_door_frame_left_vis": "warm_white_enamel",
+    "wall/wall_microwave_door_frame_right_vis": "warm_white_enamel",
+    "wall_microwave_door_frame_right_vis": "warm_white_enamel",
+    "wall/wall_microwave_door_frame_lower_vis": "warm_white_enamel",
+    "wall_microwave_door_frame_lower_vis": "warm_white_enamel",
+    "wall/wall_microwave_door_frame_upper_vis": "warm_white_enamel",
+    "wall_microwave_door_frame_upper_vis": "warm_white_enamel",
+    "wall/wall_microwave_controls_bezel_vis": "appliance_bezel",
+    "wall_microwave_controls_bezel_vis": "appliance_bezel",
+    "wall/wall_microwave_controls_fascia_vis": "warm_white_enamel",
+    "wall_microwave_controls_fascia_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_vis": "warm_white_enamel",
+    "wall_microwave_shell_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_left_vis": "warm_white_enamel",
+    "wall_microwave_shell_left_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_right_vis": "warm_white_enamel",
+    "wall_microwave_shell_right_vis": "warm_white_enamel",
+    "wall/wall_microwave_door_recess_back_vis": "warm_white_enamel",
+    "wall_microwave_door_recess_back_vis": "warm_white_enamel",
+    "wall/wall_microwave_window_cavity_vis": "recess_shadow",
+    "wall_microwave_window_cavity_vis": "recess_shadow",
+    "wall/wall_microwave_window_cavity_left_vis": "recess_shadow",
+    "wall_microwave_window_cavity_left_vis": "recess_shadow",
+    "wall/wall_microwave_window_cavity_right_vis": "recess_shadow",
+    "wall_microwave_window_cavity_right_vis": "recess_shadow",
+    "wall/wall_microwave_smoked_window_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_vis": "smoked_door_glass",
+    "wall/wall_microwave_smoked_window_left_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_left_vis": "smoked_door_glass",
+    "wall/wall_microwave_smoked_window_right_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_right_vis": "smoked_door_glass",
+    "wall/wall_microwave_screen_inside_glazing_vis": "oven_inner_screen",
+    "wall_microwave_screen_inside_glazing_vis": "oven_inner_screen",
+    "wall/wall_microwave_release_recess_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_vis": "appliance_charcoal",
+    "wall/wall_microwave_release_recess_left_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_left_vis": "appliance_charcoal",
+    "wall/wall_microwave_release_recess_right_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_right_vis": "appliance_charcoal",
+    "wall/wall_microwave_door_release_vis": "dial_porcelain",
+    "wall_microwave_door_release_vis": "dial_porcelain",
+    "wall/wall_microwave_door_release_left_vis": "dial_porcelain",
+    "wall_microwave_door_release_left_vis": "dial_porcelain",
+    "wall/wall_microwave_door_release_right_vis": "dial_porcelain",
+    "wall_microwave_door_release_right_vis": "dial_porcelain",
+    "wall/wall_white_lock_spindle_vis": "brushed_chrome",
+    "wall_white_lock_spindle_vis": "brushed_chrome",
+    "wall/wall_white_lock_lever_vis": "satin_nickel",
+    "wall_white_lock_lever_vis": "satin_nickel",
+    "wall/wall_brown_lock_spindle_vis": "brushed_chrome",
+    "wall_brown_lock_spindle_vis": "brushed_chrome",
+    "wall/wall_brown_lock_lever_vis": "satin_nickel",
+    "wall_brown_lock_lever_vis": "satin_nickel",
+    "wall/wall_wardrobe_pull_lower_mount_vis": "brushed_chrome",
+    "wall_wardrobe_pull_lower_mount_vis": "brushed_chrome",
+    "wall/wall_wardrobe_pull_upper_mount_vis": "brushed_chrome",
+    "wall_wardrobe_pull_upper_mount_vis": "brushed_chrome",
+    "wall/wall_wardrobe_pull_vis": "satin_nickel",
+    "wall_wardrobe_pull_vis": "satin_nickel",
+    "wall/wall_microwave_foot_rear_left_vis": "soft_black_rubber",
+    "wall_microwave_foot_rear_left_vis": "soft_black_rubber",
+    "wall/wall_microwave_foot_front_left_vis": "soft_black_rubber",
+    "wall_microwave_foot_front_left_vis": "soft_black_rubber",
+    "wall/wall_microwave_foot_rear_right_vis": "soft_black_rubber",
+    "wall_microwave_foot_rear_right_vis": "soft_black_rubber",
+    "wall/wall_microwave_foot_front_right_vis": "soft_black_rubber",
+    "wall_microwave_foot_front_right_vis": "soft_black_rubber",
+    "wall/wall_microwave_handle_lower_standoff_vis": "appliance_bezel",
+    "wall_microwave_handle_lower_standoff_vis": "appliance_bezel",
+    "wall/wall_microwave_handle_upper_standoff_vis": "appliance_bezel",
+    "wall_microwave_handle_upper_standoff_vis": "appliance_bezel",
+    "wall/wall_microwave_door_handle_vis": "brushed_chrome",
+    "wall_microwave_door_handle_vis": "brushed_chrome",
+    "wall/wall_microwave_power_dial_seat_vis": "appliance_charcoal",
+    "wall_microwave_power_dial_seat_vis": "appliance_charcoal",
+    "wall/wall_microwave_power_dial_vis": "dial_porcelain",
+    "wall_microwave_power_dial_vis": "dial_porcelain",
+    "wall/wall_microwave_power_grip_ridge_vis": "appliance_bezel",
+    "wall_microwave_power_grip_ridge_vis": "appliance_bezel",
+    "wall/wall_microwave_power_tick_1_vis": "dial_mark",
+    "wall_microwave_power_tick_1_vis": "dial_mark",
+    "wall/wall_microwave_power_tick_2_vis": "dial_mark",
+    "wall_microwave_power_tick_2_vis": "dial_mark",
+    "wall/wall_microwave_power_tick_3_vis": "dial_mark",
+    "wall_microwave_power_tick_3_vis": "dial_mark",
+    "wall/wall_microwave_power_tick_4_vis": "dial_mark",
+    "wall_microwave_power_tick_4_vis": "dial_mark",
+    "wall/wall_microwave_power_tick_5_vis": "dial_mark",
+    "wall_microwave_power_tick_5_vis": "dial_mark",
+    "wall/wall_microwave_timer_dial_seat_vis": "appliance_charcoal",
+    "wall_microwave_timer_dial_seat_vis": "appliance_charcoal",
+    "wall/wall_microwave_timer_dial_vis": "dial_porcelain",
+    "wall_microwave_timer_dial_vis": "dial_porcelain",
+    "wall/wall_microwave_timer_grip_ridge_vis": "appliance_bezel",
+    "wall_microwave_timer_grip_ridge_vis": "appliance_bezel",
+    "wall/wall_microwave_timer_tick_1_vis": "dial_mark",
+    "wall_microwave_timer_tick_1_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_2_vis": "dial_mark",
+    "wall_microwave_timer_tick_2_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_3_vis": "dial_mark",
+    "wall_microwave_timer_tick_3_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_4_vis": "dial_mark",
+    "wall_microwave_timer_tick_4_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_5_vis": "dial_mark",
+    "wall_microwave_timer_tick_5_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_6_vis": "dial_mark",
+    "wall_microwave_timer_tick_6_vis": "dial_mark",
+    "wall/wall_microwave_timer_tick_7_vis": "dial_mark",
+    "wall_microwave_timer_tick_7_vis": "dial_mark",
+    "wall/wall_microwave_side_vent_1_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_1_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_2_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_2_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_3_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_3_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_4_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_4_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_5_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_5_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_6_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_6_vis": "appliance_charcoal",
+    "wall/wall_microwave_side_vent_7_vis": "appliance_charcoal",
+    "wall_microwave_side_vent_7_vis": "appliance_charcoal",
+    "wall/wall_microwave_cord_strain_relief_vis": "soft_black_rubber",
+    "wall_microwave_cord_strain_relief_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_01_vis": "soft_black_rubber",
+    "wall_microwave_cord_01_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_02_vis": "soft_black_rubber",
+    "wall_microwave_cord_02_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_03_vis": "soft_black_rubber",
+    "wall_microwave_cord_03_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_04_vis": "soft_black_rubber",
+    "wall_microwave_cord_04_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_05_vis": "soft_black_rubber",
+    "wall_microwave_cord_05_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_06_vis": "soft_black_rubber",
+    "wall_microwave_cord_06_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_07_vis": "soft_black_rubber",
+    "wall_microwave_cord_07_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_08_vis": "soft_black_rubber",
+    "wall_microwave_cord_08_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_09_vis": "soft_black_rubber",
+    "wall_microwave_cord_09_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_10_vis": "soft_black_rubber",
+    "wall_microwave_cord_10_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_11_vis": "soft_black_rubber",
+    "wall_microwave_cord_11_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_12_vis": "soft_black_rubber",
+    "wall_microwave_cord_12_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_13_vis": "soft_black_rubber",
+    "wall_microwave_cord_13_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_14_vis": "soft_black_rubber",
+    "wall_microwave_cord_14_vis": "soft_black_rubber",
+    "wall/wall_microwave_cord_15_vis": "soft_black_rubber",
+    "wall_microwave_cord_15_vis": "soft_black_rubber",
+    "wall/wall_microwave_plug_vis": "appliance_charcoal",
+    "wall_microwave_plug_vis": "appliance_charcoal",
+    "wall/wall_microwave_plug_pin_1_vis": "satin_nickel",
+    "wall_microwave_plug_pin_1_vis": "satin_nickel",
+    "wall/wall_microwave_plug_pin_2_vis": "satin_nickel",
+    "wall_microwave_plug_pin_2_vis": "satin_nickel",
+    "wall/wall_broom_ferrule_socket_vis": "broom_head_putty",
+    "wall_broom_ferrule_socket_vis": "broom_head_putty",
+    "wall/wall_broom_handle_shaft_vis": "satin_nickel",
+    "wall_broom_handle_shaft_vis": "satin_nickel",
+    "wall/wall_broom_hanging_grip_vis": "broom_burgundy_grip",
+    "wall_broom_hanging_grip_vis": "broom_burgundy_grip",
+    "wall/wall_wastebasket_interior_bottom_vis": "liner_inner_base",
+    "wall_wastebasket_interior_bottom_vis": "liner_inner_base",
+    "wall/wall_broom_bristle_bundle_01_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_01_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_02_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_02_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_03_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_03_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_04_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_04_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_05_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_05_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_06_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_06_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_07_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_07_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_08_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_08_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_09_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_09_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_10_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_10_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_11_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_11_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_12_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_12_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_13_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_13_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_14_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_14_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_15_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_15_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_16_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_16_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_17_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_17_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_18_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_18_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_19_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_19_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_20_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_20_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_21_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_21_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_22_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_22_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_23_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_23_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_24_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_24_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_25_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_25_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_26_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_26_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_27_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_27_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_28_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_28_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_29_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_29_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_30_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_30_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_31_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_31_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_32_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_32_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_33_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_33_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_34_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_34_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_35_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_35_vis": "dark_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_36_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_36_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_37_vis": "warm_bristle_fiber",
+    "wall_broom_bristle_bundle_37_vis": "warm_bristle_fiber",
+    "wall/wall_broom_bristle_bundle_38_vis": "dark_bristle_fiber",
+    "wall_broom_bristle_bundle_38_vis": "dark_bristle_fiber",
+    "wall/wall_microwave_shell_lower_left_vis": "warm_white_enamel",
+    "wall_microwave_shell_lower_left_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_upper_left_vis": "warm_white_enamel",
+    "wall_microwave_shell_upper_left_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_lower_right_vis": "warm_white_enamel",
+    "wall_microwave_shell_lower_right_vis": "warm_white_enamel",
+    "wall/wall_microwave_shell_upper_right_vis": "warm_white_enamel",
+    "wall_microwave_shell_upper_right_vis": "warm_white_enamel",
+    "wall/wall_microwave_window_cavity_lower_left_vis": "recess_shadow",
+    "wall_microwave_window_cavity_lower_left_vis": "recess_shadow",
+    "wall/wall_microwave_window_cavity_upper_left_vis": "recess_shadow",
+    "wall_microwave_window_cavity_upper_left_vis": "recess_shadow",
+    "wall/wall_microwave_window_cavity_lower_right_vis": "recess_shadow",
+    "wall_microwave_window_cavity_lower_right_vis": "recess_shadow",
+    "wall/wall_microwave_window_cavity_upper_right_vis": "recess_shadow",
+    "wall_microwave_window_cavity_upper_right_vis": "recess_shadow",
+    "wall/wall_microwave_smoked_window_lower_left_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_lower_left_vis": "smoked_door_glass",
+    "wall/wall_microwave_smoked_window_upper_left_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_upper_left_vis": "smoked_door_glass",
+    "wall/wall_microwave_smoked_window_lower_right_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_lower_right_vis": "smoked_door_glass",
+    "wall/wall_microwave_smoked_window_upper_right_vis": "smoked_door_glass",
+    "wall_microwave_smoked_window_upper_right_vis": "smoked_door_glass",
+    "wall/wall_microwave_release_recess_lower_left_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_lower_left_vis": "appliance_charcoal",
+    "wall/wall_microwave_release_recess_upper_left_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_upper_left_vis": "appliance_charcoal",
+    "wall/wall_microwave_release_recess_lower_right_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_lower_right_vis": "appliance_charcoal",
+    "wall/wall_microwave_release_recess_upper_right_vis": "appliance_charcoal",
+    "wall_microwave_release_recess_upper_right_vis": "appliance_charcoal",
+    "wall/wall_microwave_door_release_lower_left_vis": "dial_porcelain",
+    "wall_microwave_door_release_lower_left_vis": "dial_porcelain",
+    "wall/wall_microwave_door_release_upper_left_vis": "dial_porcelain",
+    "wall_microwave_door_release_upper_left_vis": "dial_porcelain",
+    "wall/wall_microwave_door_release_lower_right_vis": "dial_porcelain",
+    "wall_microwave_door_release_lower_right_vis": "dial_porcelain",
+    "wall/wall_microwave_door_release_upper_right_vis": "dial_porcelain",
+    "wall_microwave_door_release_upper_right_vis": "dial_porcelain",
+    "wall/wall_folded_cleaning_pad_vis": "blue_cleaning_pad",
+    "wall_folded_cleaning_pad_vis": "blue_cleaning_pad",
+    "wall/wall_cleaning_pad_fold_vis": "blue_cleaning_pad",
+    "wall_cleaning_pad_fold_vis": "blue_cleaning_pad",
+    "wall/wall_broom_bristle_skirt_vis": "broom_bristles",
+    "wall_broom_bristle_skirt_vis": "broom_bristles",
+    "wall/wall_broom_head_shroud_vis": "broom_head_putty",
+    "wall_broom_head_shroud_vis": "broom_head_putty",
+    "wall/wall_wastebasket_shell_vis": "wastebasket_dusty_rose",
+    "wall_wastebasket_shell_vis": "wastebasket_dusty_rose",
+    "wall/wall_wastebasket_folded_liner_cuff_vis": "bin_liner",
+    "wall_wastebasket_folded_liner_cuff_vis": "bin_liner",
+    "wall/wall_broom_head_binding_vis": "broom_binding",
+    "wall_broom_head_binding_vis": "broom_binding",
+    "wall/wall_microwave_power_dial_bevel_vis": "brushed_chrome",
+    "wall_microwave_power_dial_bevel_vis": "brushed_chrome",
+    "wall/wall_microwave_timer_dial_bevel_vis": "brushed_chrome",
+    "wall_microwave_timer_dial_bevel_vis": "brushed_chrome",
+    "wall/wall_wastebasket_rolled_lip_vis": "folded_polyethylene_edge",
+    "wall_wastebasket_rolled_lip_vis": "folded_polyethylene_edge"
+  },
+  "collision_boxes": [
+    {
+      "entity": "wall",
+      "geom": "wall_left_plaster_col",
+      "center": [
+        -1.560868989624493,
+        -2.519058559738736,
+        1.3614090384624593
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.655,
+        0.6435,
+        0.0375
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_white_door_leaf_col",
+      "center": [
+        -1.4878513904764097,
+        -1.5195174976276264,
+        0.9179235859809793
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.352,
+        0.92,
+        0.019
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_white_door_head_col",
+      "center": [
+        -1.4656703792661256,
+        -1.5099008633213187,
+        1.9327952639599564
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.352,
+        0.0605,
+        0.04
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_central_plaster_pillar_col",
+      "center": [
+        -1.4290607579227788,
+        -1.0828278633543518,
+        0.9843112699589553
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.0875,
+        1.004,
+        0.041
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_pillar_splayed_reveal_col",
+      "center": [
+        -1.4453156938009986,
+        -0.9001848846231413,
+        0.982342458419954
+      ],
+      "rot": [
+        [
+          -0.2959071507687863,
+          0.004198872918928181,
+          0.9552074788181412
+        ],
+        [
+          0.9551703494720226,
+          0.011152488463604237,
+          0.2958466249436747
+        ],
+        [
+          -0.009410718006235507,
+          0.999928993212658,
+          -0.007310739998608131
+        ]
+      ],
+      "half_size": [
+        0.1143077,
+        1.004,
+        0.033
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_brown_opening_left_rebate_col",
+      "center": [
+        -1.4673540060729817,
+        -0.7140742078588572,
+        0.9803592569739717
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.065,
+        1.004,
+        0.026
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_brown_door_leaf_col",
+      "center": [
+        -1.4233301894613895,
+        -0.3055773201771758,
+        0.8762112544794777
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.347,
+        0.906,
+        0.0205
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_brown_door_head_col",
+      "center": [
+        -1.4094600494572591,
+        -0.28799222477490266,
+        1.8999295887039478
+      ],
+      "rot": [
+        [
+          0.21905502349132883,
+          0.004198872486883648,
+          0.9757034724510578
+        ],
+        [
+          0.9756411340675665,
+          0.011152488890241296,
+          -0.21908902187673793
+        ],
+        [
+          -0.011801449002816761,
+          0.9999289932097138,
+          -0.0016535839990696743
+        ]
+      ],
+      "half_size": [
+        0.3497785,
+        0.0795,
+        0.056
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_right_plaster_pier_col",
+      "center": [
+        -1.2876249642661257,
+        0.38153482367868136,
+        1.3824143789599563
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.344,
+        0.589,
+        0.04
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_continuous_plaster_lintel_col",
+      "center": [
+        -1.4177700765923327,
+        -1.2159021544444397,
+        2.2103350269259194
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        1.956,
+        0.2205,
+        0.074
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_white_upper_stop_col",
+      "center": [
+        -1.4734642064613894,
+        -1.5100611151771757,
+        1.8548242404794777
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.352,
+        0.0175,
+        0.0205
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_brown_upper_stop_col",
+      "center": [
+        -1.4094936644613896,
+        -0.2962141491771758,
+        1.8005143654794777
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.347,
+        0.02,
+        0.0205
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_left_plaster_lower_col",
+      "center": [
+        -1.5651014526244929,
+        -2.530300267738736,
+        0.3534806134624591
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.655,
+        0.3645,
+        0.0375
+      ],
+      "load_bearing_or_lean": false
+    },
+    {
+      "entity": "wall",
+      "geom": "wall_right_plaster_lower_col",
+      "center": [
+        -1.2918406322661258,
+        0.37033772567868134,
+        0.37848566995995647
+      ],
+      "rot": [
+        [
+          0.09457739686214583,
+          0.004198872638198517,
+          0.9955086566531445
+        ],
+        [
+          0.9954510902533754,
+          0.011152488666568082,
+          -0.09461896696703281
+        ],
+        [
+          -0.011499692002247094,
+          0.9999289932115731,
+          -0.0031249989989111863
+        ]
+      ],
+      "half_size": [
+        0.344,
+        0.415,
+        0.04
+      ],
+      "load_bearing_or_lean": false
+    }
+  ],
+  "object_uv_mode": "elongated_tool_atlas"
+}

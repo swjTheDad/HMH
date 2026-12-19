@@ -1,0 +1,38 @@
+{
+  "schema": "shared-object-scale-request/v1",
+  "object_id": "one_physical_rigid_object",
+  "scene_group": "same_as_environment_manifest",
+  "units": "shared reconstruction units; not measured metres",
+  "mesh": "${HMH_TASK_DIR}/assets/original_mesh.obj",
+  "scene": "${HMH_TASK_DIR}/environment/shared_scene.json",
+  "environment_manifest": "${HMH_TASK_DIR}/environment/manifest.json",
+  "initial_scale": 1.0,
+  "controls": {"log_scale_bound": 0.18, "rotation_deg": 35, "translation_shared": 0.1},
+  "solver": {"max_evaluations": 2400, "max_steps": 28},
+  "samples": [
+    {
+      "id": "view_a_sample",
+      "video": "view_a",
+      "frame": 0,
+      "role": "fit",
+      "source": "${HMH_TASK_DIR}/evidence/view_a.png",
+      "mask": "${HMH_TASK_DIR}/evidence/view_a_mask.png",
+      "pose_shared": [[1,0,0,0],[0,1,0,0],[0,0,1,1],[0,0,0,1]],
+      "support": {"scene_box": "support_surface", "face_axis": 2, "face_sign": 1, "pixel": [320,360]},
+      "mask_bounds": true,
+      "silhouette": {"sigma_px": 2, "weight": 1, "symmetric": true}
+    },
+    {
+      "id": "view_b_sample",
+      "video": "view_b",
+      "frame": 0,
+      "role": "validation",
+      "source": "${HMH_TASK_DIR}/evidence/view_b.png",
+      "mask": "${HMH_TASK_DIR}/evidence/view_b_mask.png",
+      "pose_shared": [[1,0,0,0],[0,1,0,0],[0,0,1,1],[0,0,0,1]],
+      "depth": {"value_shared": 1, "sigma_shared": 0.05},
+      "mask_bounds": true,
+      "silhouette": {"sigma_px": 2, "weight": 1, "symmetric": true}
+    }
+  ]
+}

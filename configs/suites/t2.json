@@ -1,0 +1,12 @@
+{
+  "schema": "supermimic-objwm-a3-suite/v1",
+  "suite": "t2",
+  "clips": [
+    "../../clips/t2_01/clip.json",
+    "../../clips/t2_02/clip.json",
+    "../../clips/t2_03/clip.json",
+    "../../clips/t2_04/clip.json",
+    "../../clips/t2_05/clip.json",
+    "../../clips/t2_06/clip.json"
+  ]
+}

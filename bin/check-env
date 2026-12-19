@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/../env.sh"
+
+echo "=== 1. Host GPUs & CPUs ==="
+if command -v nvidia-smi >/dev/null 2>&1; then
+  nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv
+else
+  echo "nvidia-smi not found (CPU-only host)"
+fi
+echo "Host CPUs: $(nproc)"
+echo "HMH_ROOT: ${HMH_ROOT}"
+echo "HMH_DATA_ROOT: ${HMH_DATA_ROOT}"
+echo "HMH_WORK_ROOT: ${HMH_WORK_ROOT}"
+
+echo ""
+echo "=== 2. py-retarget import origin ==="
+"$DIR/py-retarget" -c '
+import os, human2robot, human2robot.metrics.stage_a as m
+root = os.environ["HMH_ROOT"]
+print("human2robot:", human2robot.__file__)
+print("metrics:", m.__file__)
+assert root in human2robot.__file__, f"Import leak: {human2robot.__file__}"
+assert root in m.__file__, f"Import leak: {m.__file__}"
+'
+
+echo ""
+echo "=== 3. py-supermimic import origin & CUDA ==="
+"$DIR/py-supermimic" -c '
+import os, torch, supermimic
+root = os.environ["HMH_ROOT"]
+print("supermimic:", supermimic.__file__)
+print("torch:", torch.__version__, "cuda:", torch.cuda.is_available(), "gpus:", torch.cuda.device_count())
+assert root in supermimic.__file__, f"Import leak: {supermimic.__file__}"
+'
+
+echo ""
+echo "=== 4. py-recon (Stage 0 video_recon) import origin ==="
+"$DIR/py-recon" -c '
+import os, obj_retarget
+root = os.environ["HMH_ROOT"]
+print("obj_retarget:", obj_retarget.__file__)
+assert root in obj_retarget.__file__, f"Import leak: {obj_retarget.__file__}"
+'
+
+echo ""
+echo "ALL HMH ENVIRONMENT CHECKS PASSED."

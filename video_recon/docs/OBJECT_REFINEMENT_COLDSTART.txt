@@ -1,0 +1,882 @@
+Fixed object trajectory: original solve, then local visual polish
+===============================================================
+
+Entry (from `video_recon/` or via `V/run.sh`):
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    python -B -m obj_retarget.object_refinement ...
+
+Run the numerical pipeline on the FP+SAM3 seed first. Inspect its source,
+mesh and environment comparisons. Refine visible local defects with signed
+pose controls after this baseline. Preserve mesh, scale, camera and scene.
+
+Guided execution (new tasks; existing tools and legacy sessions stay available):
+  Add "workflow":"guided_v2" to init. video_task object_init defaults to this.
+  solve ONCE; compare; actually view; select decision:"adopt" to freeze baseline;
+  audit it (see Audit below) and work through its findings, then refine it to the source
+  frame by frame (Fine refinement, at the end of this file: the method to follow).
+  Experimental `incremental:true` initialization preserves moving poses, selects
+  source-supported static poses,
+  and run up to two contact/source/temporal outer passes. Keep source associations
+  before seating; the joint solver enforces contact during its residual evaluation.
+  The default remains full legacy initialization (`incremental:false`): a fast
+  start can retain axial flips despite similar mean source overlap. Do not
+  promote it based on time or IoU alone. `options.outer_iterations` can request
+  further bounded passes. This is an initialization budget, never acceptance.
+  Optional `tracking_diagnostics` in init binds the numeric FP diagnostic file.
+  next shows compact missing-observation, poor-fit and recovery intervals;
+  tracked status does not establish visual correctness.
+  next SESSION returns best and at most four unresolved issues, not run history.
+  compare SESSION {"run":"...","frames":[A,M,B],"frames_per_board":3}
+    Shows SOURCE / BEST / RESULT at one camera,
+    shared crop and scale, with 3 consecutive/selected times per image.
+    Identical trajectory columns are merged with their provenance labels.
+    `show_authored:true` adds the authored intermediate when diagnosing cleanup.
+    "environment":true and "raw":true add evidence only when needed.
+    This focused packet is separate from the mandatory final detail review.
+    Local cleanup reuses cached source/geometry results and refreshes source
+    associations only inside the edit window. New temporal defects trigger
+    constrained local connection of the current edited path, preserving viewed
+    keys and distant edits. Repeated connection passes increase the local
+    acceleration/jerk penalty while retaining the same audit thresholds and
+    exact viewed keys; repeating an already converged objective is not a repair.
+    This does not return to the old erroneous rotation branch. Failed numerical proposals
+    skip expensive subframe/source checks and retain the selected parent.
+  select SESSION <filled compare answer>
+    Explicit adopt/reject; reason and preservation_check are mandatory.
+    "issues":["id"],"resolved":["id"] links a trial to observations. Resolving
+    requires viewed interval boundaries plus an interior frame. Source warnings
+    require source_tradeoff; IoU does not make the visual decision.
+  observe SESSION {"packet":"...","packet_sha256":"...", "actually_viewed":true,
+    "reviewer":"...", "viewed_images":["..."], "issues":[
+    {"id":"short_name","interval":[A,B],"observation":"visible discrepancy",
+     "hypothesis":"possible cause, not established fact","next_action":"one test",
+     "preserve":"what must remain good","priority":1,"status":"open"}]}
+    Other statuses: uncertain or asset_limit (explicit observed asset limitation).
+    Every status except resolved blocks completion, including asset_limit.
+    Only select can resolve. Rejected trials preserve best; after two ineffective
+    trials next requests new evidence. There is no automatic overall round cap.
+  candidates SESSION {"run":"<best>","range":[A,B],"frames":[F1,F2,F3],
+    "compact":true,"control":{"name":"rotation","axis":2,"amount":15,
+    "rotation_frame":"object"},"views":["overlay"]}
+    name may also be dx, dy or depth_fraction. Current / minus / plus uses the
+    original signed controls. Custom variants and orientation references remain.
+    First test direction, then magnitude. More than four compact alternatives
+    requires an explicit expansion_reason. geometry/environment are opt-in;
+    the environment audit still checks all frames regardless of displayed views.
+  compare -> select after every applied proposal. No numerical tool selects best.
+  For a clear visible displacement use `adjust` instead of testing unrelated
+  signed axes. Supply a viewed comparison packet of the selected best, `range`,
+  `goal`, `preserve`, and `moves`:
+    {"frame":F,"from_xy":[u,v],"to_xy":[target_u,target_v],"confidence":1.0}
+  Pixels use the ORIGINAL video resolution, not board/crop coordinates.
+  Shared static poses receive one pose-reference tether, independent of the
+  interval duration. If anchor_fit reports an exhausted evaluation budget,
+  inspect targets/visibility/constraints first; fit_options may then request
+  bounded inner_evaluations (1-128) and iterations (1-8). Defaults stay 16/2;
+  pose bounds, continuous cleanup and all acceptance audits remain unchanged.
+  Compact repair defaults: adjust uses mode:"position", cleanup:"audit".
+  Position mode removes rotational variables from the solver and keeps every
+  rotation exactly unchanged, including during seam repair. Set mode:"pose"
+  only when viewed evidence requires a turn. Audit cleanup propagates the
+  bounded local correction and checks it; it does not refit the whole window
+  to silhouettes. The older joint cleanup is explicitly cleanup:"joint" with
+  mode:"pose". A failure calls for diagnosing that failure, not reopening all
+  pose coordinates or expanding the range to the entire video.
+  For approximate model landmarks, adjust may explicitly use
+  mode:"pose", cleanup:"joint", anchor_policy:"image_regions". It retains
+  the viewed image boxes/lines/points during continuous fitting instead of
+  freezing each independently fitted six-dimensional pose. This also supports
+  dense source feature observations through the same moves interface. Inspect
+  their source correspondence and uncertainty first; do not treat automatic
+  proposals or guessed hidden features as verified measurements. Default
+  fixed_pose behaviour and final full-motion review remain unchanged.
+  Several unrelated defects can use windows:[[A,B],[C,D]] instead of range.
+  Windows are disjoint, each has its own viewed targets and fixed boundaries;
+  all samples outside their union remain exactly unchanged. Choose boundaries
+  where the parent is visibly good. Include a key where the error changes sign:
+  a correction should not be interpolated through an opposite-direction error.
+  Both the RESULT and labelled BEST column in an immutable comparison packet
+  may bind a target to the corresponding motion, avoiding redundant previews.
+  For coarse visual identity, compare accepts region_colors:true. Six fixed
+  local-coordinate regions use the existing native Blender renderer and their
+  own cache. This changes diagnostic materials only. No object category or
+  task-specific geometry enters the region assignment.
+  For direct part correspondence, compare also accepts mesh_colors:"<TASK_DIR>/materials.json".
+  Author coarse source-like part colours once on the fixed mesh. The manifest
+  contains mesh_sha256, face_ids (an integer NPY index per mesh face, relative to
+  the manifest or absolute), and palette (RGB triples in [0,1]). Keep semantic
+  labels, authored face assignments and colour values in task data; the shared
+  module has no object-specific segmentation rules. It binds the exact mesh
+  and caches the material contents, so colours follow the same faces over time.
+  Do not project source colours through an unverified pose and treat the
+  resulting appearance as alignment evidence. These are approximate diagnostic
+  colours, not measured hidden textures. Authored-colour comparisons default to
+  source / pure geometry / unmasked overlay. Explicit geometry:true and
+  unmasked:true also enable those views for other comparison appearances.
+  Supplying mesh_colors at init freezes both the manifest and face indices.
+  All later candidate, preview and delivery views reuse that appearance. The
+  four-panel delivery becomes source / current geometry / unmasked current /
+  environment; its exact crop includes the complete projected mesh and source
+  evidence. Saved-video detail sheets retain geometry and unmasked current.
+  Treat mesh shape as approximate: use admissible regions for uncertain
+  landmark positions and visible line directions for partly hidden straight
+  features. Inspect handover before interpreting a hand as an object endpoint.
+  Enlarged source target overlays should verify authored pixel locations
+  before fitting; solver target error cannot validate a mistaken annotation.
+  Keep part identity tied to the viewed source sequence and fixed local mesh,
+  including across temporary occlusion. Do not reorder endpoint targets by
+  whichever direction the current estimated pose projects: a wrong pose can
+  otherwise silently exchange the endpoints and preserve an axial flip.
+  Check support extent as well as minimum clearance. One `gap` on the entire
+  mesh permits a single touching corner while the opposite end floats.
+  If separated regions visibly share support, author separate local groups
+  and gap bands for those regions during the observed intervals. Rounded or
+  approximate geometry need not have a flat `patch`; uncertain/lift intervals
+  receive no invented support attraction. These groups remain task data.
+  Key fitting scopes contact active sets to the selected frames; full-motion
+  audits after propagation are unchanged.
+  Key fitting uses an interior margin and bounded final seating before the
+  candidate image is rendered. Thus a selected key already includes its small
+  feasible contact correction. Continuous contour placement also rejects new
+  temporal anomalies beside protected keys; it must not create seams for a
+  later cleanup loop to undo merely to improve silhouette overlap.
+  from_xy must hit the fixed mesh in the current source camera; there is no
+  silent snapping. Include unmoved points with identical from/to coordinates
+  to express preservation. Do not mark invisible features as measured targets.
+  Reuse the comparison answer's packet/hash/viewer/viewed_images binding.
+  The existing rigid solver fits these surface reprojections together with
+  contact constraints, then propagates a relative correction inside each window.
+  The default audit path checks source, geometry and continuity; seam repair
+  protects authored keys. Explicit joint cleanup additionally refits the window.
+  `image_targets.json` reports before/authored/
+  result pixel errors; compare and explicitly select the resulting motion.
+  Numeric cleanup tests edit bounds and temporal regressions before expensive
+  geometry audits, trying bounded smaller steps when necessary. It never
+  silently accepts a failed window or selects an unviewed result.
+  Candidates of different findings that change different frames (an audit's
+  lean or branch windows, say) are taken together with compose (request: run, the
+  candidate runs; id optional): each candidate's changed frames go into the
+  run, and those windows are solved once more together (the seams; each
+  window's inside kept near its candidate). Candidates changing
+  the same frames are refused. Compare the result and select it or not.
+  Independent adapter: object_adjust. It edits the selected best; name run
+  (a candidate, such as an unselected mirror) to edit that run instead: the
+  decision packet must show it.
+  Persistent features and ambiguous large orientation errors:
+    A move can specify reference_frame to bind from_xy once on a clear reference
+    pose. All later targets then use that same mesh face/barycentric point.
+    View both reference and target frames. Verify the actual material identity:
+    a visible silhouette extremum can move over the surface as the object turns.
+    An explicitly identified interior model landmark may instead supply
+    local_point:[x,y,z] in the scaled mesh's local/source units. This is exclusive
+    with from_xy and must lie within the mesh bounds. Its reference and target
+    still require visual evidence; a model landmark is not a ray-picked visible
+    surface point. Do not substitute an extremum for a persistent material point.
+    A featureless edge may use to_segment:[[u0,v0],[u1,v1]] instead of to_xy.
+    This constrains distance to that finite edge, not an invented along-edge
+    material correspondence. An edge supplies fewer pose constraints; use
+    identifiable structural points to resolve remaining depth/orientation.
+    A known model landmark hidden behind a viewed occluder may use
+    to_box:[x0,y0,x1,y1] for an explicitly inspected admissible image region.
+    Its residual is zero anywhere inside the box: this is an occlusion/region
+    constraint, not a measured hidden endpoint or a target at the box centre.
+    Record the inference and preserve reliable visible features alongside it.
+    When visibility hides an unknown part of a straight model edge, use
+    to_line:[[u0,v0],[u1,v1]]: these two observed pixels define its supporting
+    line, without clamping a model point to the visible portion. Use this only
+    for a genuinely straight feature; keep identifiable endpoints as to_xy.
+    Check the source edge and model feature together. A silhouette boundary,
+    surface marker and interior axis are different geometric measurements.
+    Treat mask-derived targets as proposals: inspect the original pixels before
+    using them. Occluding hands, attachments and motion blur can bias a fitted
+    edge even inside the object mask. Restrict it to a visibly straight portion,
+    or author a corrected line from the source-coordinate grid. Never infer
+    an object's feature layout from its category.
+    A supporting line leaves motion along that line unobserved. If extent
+    remains wrong while line error is small, inspect another identifiable
+    structural point or a visible endpoint; do not invent an occluded endpoint.
+    Validate the whole object and intervening frames after any target fit.
+    Compact candidates can take fit_targets:{<viewed comparison binding>,
+      moves:[...],iterations:3}. This reuses the existing rigid solver, first
+    image fitting then contact fitting and whole visible contour fitting. An
+    explicit orientation_seed:{axis:2,
+    degrees:180} in a variant tests another initialization; no category, axis,
+    symmetry or sign is inferred by the tool. fit_source is a separate optional
+    contour initialization; neither initialization silently selects a pose.
+    Inspect complete extent and visible structure, not just target pixel error.
+    If a viewed rigid span and an orthogonal straight axis share a known
+    support plane, a variant can explicitly supply support_seed with scaled
+    local_points (two ordered material landmarks), local_axis, a named frozen
+    relation, explicit support groups, and samples keyed by displayed frame.
+    Each sample supplies span_pixels, axis_line and its positive axis_direction.
+    This constructs one rigid depth hypothesis against the existing plane;
+    it neither resizes the mesh nor selects a result. Use only frames where
+    that support is actually observed. fit_targets and all native audits remain
+    required, and the resulting source comparisons must still be viewed.
+    Ordinary local key fits retain a fixed pose reference through all fitting
+    stages, preventing weakly observed rotation/depth from accumulating drift.
+    For selected fitted keys, apply preserves all six pose coordinates through
+    window cleanup. Ordinary local fits default to relative corrections over
+    the parent, retaining its intervening turns and reversals. Fitting sparse
+    keys alone does not authorize replacing the measured motion between them.
+    A selected orientation reference/seed defaults to reconstruction; the
+    viewed selection may explicitly set propagation:"relative" or "reconstruct".
+    Reconstruction rebuilds orientation/depth while retaining intervening image
+    motion. After a rotation edit, translation is initialized against each
+    frame's visible source contours before tight cleanup tethers are applied:
+    the old model-origin projection is not a rotation-invariant measurement.
+    Static intervals stay world-fixed.
+    Constant static samples also constrain the rotation curve at pickup/release.
+    Declared contact_ray projection is honored inside the simultaneous solver.
+    Support corrections are connected through unlabelled intervals before local
+    cleanup; those intervals acquire no new contact label. Correction bounds
+    apply to that physically conditioned seed, while the full trajectory retains
+    independent image, contact, temporal and subframe checks.
+    Inspect intermediate frames: sparse keys can still miss a short rotation.
+    Add evidence at the observed failure and rebuild only the relevant window.
+    For precise visible-region targets, candidates/compare accept
+    coordinate_grid:true and crop_xyxy in original video pixels. Grid labels
+    retain those coordinates after panel resizing. Use a current-frame visible
+    surface for a local displacement; reserve cross-frame material markers for
+    identifiable correspondences. An occluding hand is not the object's tip.
+  Final preview/review/export/timeline-review still checks the complete motion.
+    New detail packets group three times per image and retain frame membership.
+    Every unresolved issue blocks pass, including uncertain and asset_limit.
+    All solves/polishes report cumulative_source_checks against immutable raw FP
+    and the first selected baseline, even after changing parent initialization.
+    Selection also rechecks temporal anomalies against that fixed baseline;
+    reinitializing a solver from a rejected proposal cannot erase that failure.
+    A rejected comparison explicitly shows its proposed motion and the retained
+    parent separately. Useful authored work remains available for scoped repair;
+    it never becomes selected just because a later solve completed.
+    To inspect a full movie before final detail review, export SESSION RUN
+    --candidate-only renders the explicitly selected best into candidate_delivery.
+    It remains accepted:false and cannot pass timeline acceptance or feed hands.
+    Normal final export stays separate and reuses these same render caches.
+  Independent adapters: object_compare/object_next/object_observe/object_select.
+  Use versioned request/answer files under <TASK_DIR>. Never edit packet templates
+  in place (their hashes are immutable). Keep the ledger, not conversation memory,
+  as the resumption source. Tools never fill actual viewing or visual decisions.
+  `next` keeps complete:false and continue_required:true until the selected
+  current trajectory has no unresolved issues and a valid current full timeline
+  review. An empty queue, successful solver, or truthful failure report is not
+  completion. For several explicitly requested videos use:
+    batch-next <TASK_DIR>/batch.json
+    batch-finalize <TASK_DIR>/batch.json <TASK_DIR>/completion.json
+  Manifest: {"schema":"object-refinement-batch/v1","items":[
+    {"id":"video_id","session":"<TASK_DIR>/video/session"}]}.
+  Finalization requires every listed trajectory to satisfy the same completion
+  condition. Preserve failed trials as evidence and continue repair.
+
+Inputs (JSON paths are absolute):
+  {"handoff":".../handoff.json", "motion":".../object_motion.npz",
+   "environment_priors":".../environment_priors.json",
+   "states":".../states.json", "registration":".../registration.json",
+   "static_poses":".../static_poses.json"}
+registration is optional, for shared-world export only.
+static_poses is optional (asset_fit rebase writes it for an asset with a shared size): the
+shared-size stage's pose of a frame and every scene face it touches there. The static
+interval holding that frame starts from that pose instead of the best tracker pose, and the
+session priors (SESSION/environment_priors.json: the authored ones plus a gap relation per
+touched face during that interval, band 1 % of the object extent) keep those contacts.
+The size was measured in that pose: a pole standing free beside the wall it leans on is
+not it. The solve also holds the interval near that pose (a pull spread over the interval):
+its few support frames would otherwise give way to a smooth join with the moving frames next
+to it (a turn of tens of degrees about a pole's axis, the outline much worse). A mesh drawn the same after a
+turn (a half turn about its long axis, say) has as many poses for that pose. Each solve takes
+the one nearest its own starting motion over the interval's support frames (init reports the
+tracker's as static_seeds[].turn); on another branch the solve would join the interval to the
+moving frames with a spurious turn (a half turn right after its static
+interval). Which branch is right is for the object's print to say (Surface identity below),
+not the tracker: a tracker can end with a face on the side opposite to where the video
+shows it. So each contact relation holds its vertices and their images under
+the mesh's turns, one feature of the shape on every alike pose; a session initialised before
+this (its contacts on one branch only) needs a new init to take another branch at rest.
+A pose in no declared static interval is unused.
+handoff: asset.mesh, observations.path, scene.path, video.path.
+motion: poses_camera, camera_to_world, intrinsics, scale, frame_ids, fps.
+observations: masks, people, depth, reliable, K, c2w, frame_ids.
+They must use exactly the same timeline and camera gauge. Scale is immutable.
+Poses and scene coordinates are in source model units, not metres or millimetres; no
+tolerance is: bands, sigmas and the penetration tolerance are shares of the object's length
+(environment priors with "lengths": "object_length", which the template writes) and every
+duration is in seconds (obj_retarget/object_units.py).
+
+First understand source activity once, from multiple actual source frames.
+Use `inspect HANDOFF.json <TASK_DIR>/source_v001 [--frames F ...]` to extract
+native source images and an empty, hash-bound states template before init.
+The default is 12 time samples. Use another version with boundary neighbours
+where state transitions are unclear. The command never supplies state answers.
+Use docs/VISUAL_INSPECTION.txt and docs/OBJECT_ENVIRONMENT_PRIORS.txt. Record
+contact, lift and uncertain transition intervals as authored finite-face priors;
+uncertain proximity is not contact. Keep states separate from contact relations:
+  {"actually_viewed":true,"reviewer":"<actual viewer>",
+   "evidence":[{"path":".../source_board.jpg","sha256":"<full SHA256>"}],
+   "static_intervals":[[start,end]], "static_pose_support":[clear_frame,...],
+   "cuts":[],"note":"What was actually visible"}
+Intervals are inclusive zero-based timeline indices. Supply only clear source
+frames as static_pose_support; fully occluded frames do not constrain that pose.
+Static means fixed in WORLD, not fixed in the camera. Do not label the whole
+interval static merely because the object moves slowly. Cuts sever temporal
+penalties; lift/contact transitions do not, by themselves, mean camera cuts.
+Empty static_intervals is valid; do not infer one automatically.
+
+Commands:
+  inspect HANDOFF.json <TASK_DIR>/source_v001 [--frames F ...]
+  init INPUT.json <TASK_DIR>/session
+  solve SESSION REQUEST.json
+  candidates SESSION REQUEST.json
+  apply SESSION ANSWERS.json
+  adjust SESSION REQUEST.json
+  preview SESSION /abs/SESSION/runs/<id> [--frames F ...]
+  review SESSION <TASK_DIR>/filled_answer_v001.json
+  export SESSION /abs/SESSION/runs/<id>
+  timeline-review DEFINITION.json [ANSWER.json]
+  status SESSION
+
+Local visual loop (existing Blender MCP, immutable outputs):
+  candidates: {"run":"<completed SESSION/runs/id>","range":[start,end],
+               "frames":[F,...],"rotation_frame":"object","degrees":15,"pixels":4}
+  Select a window bounded by good neighboring frames. Inspect source/context,
+  overlays, pure geometry and environment boards. Signed controls use original video pixels and
+  camera/object axes. Explicit variants: [{"id":"turn","steps":[{"axis":2,
+  "degrees":15,"rotation_frame":"object"}]}]. Current is always shown.
+  The module permits at most 45 degrees and 0.1 object extent per revision.
+  Small normal translations retain declared support/clearance after a turn;
+  their full-geometry environment measurements are stored beside each candidate.
+
+  For a visually diagnosed wrong orientation branch, a variant may add
+  orientation_reference: {"frame": F, "axis": A}, where A is an explicitly
+  trusted object-local axis (0/1/2). It transports an orientation from the SAME
+  parent run while preserving the target frame's axis direction. Inspect the
+  resulting source overlays; this is a hypothesis, never automatic selection.
+  Selecting such a variant reconstructs absolute orientation inside the window,
+  retaining reliable axis motion and two original pose samples at each seam.
+  A common displayed reference is transported along that axis; only its signed
+  twist is interpolated, so nonplanar axis motion cannot invent another twist
+  between identical branch choices. Different reference choices retain explicit
+  anchor twists. The displayed anchors and exterior seam samples remain exact.
+  The existing image/contact/temporal solver then fits the whole window around
+  that selected branch. Static variables receive one prior per shared pose,
+  independent of interval duration. The final seated poses enter temporal terms.
+  Full-frame and adaptive subframe geometry audits accompany the proposal.
+  Physical, temporal and edit-bound gates remain active. Silhouette regressions
+  remain measured warnings for actual visual review. A feasible candidate stays
+  in object_motion.npz for native preview/review/export even when its IoU drops.
+
+  Fill the returned answer only after viewing: actually_viewed, reviewer,
+  viewed_images and decisions [{frame,choice,reason}]. Hashes bind the parent,
+  context and every candidate board. An inner range end (not the clip's first
+  or last frame) keeps its parent pose so the edit joins the untouched motion:
+  current there is accepted as a check, any other choice is refused; to change
+  that frame, widen the range.
+  Fitted keys default to anchor_policy:"fixed_pose". When approximate geometry
+  or occlusion leaves depth/tilt uncertain, explicitly choose
+  anchor_policy:"image_regions" with viewed fit_targets instead. The selected
+  branch initializes the curve, while its original point/box/line constraints
+  remain in the joint solve. Bounded support conditioning may adjust the keys;
+  the final authored/result comparison must be inspected again. The same
+  geometry, edit bounds and temporal audits still apply. The report records
+  image_guidance errors in observation pixels. Do not claim that an admissible
+  source region measured one exact 3D pose.
+  apply SESSION {"answers":["<filled answer.json>"]} returns a completed run.
+  Rotation AND translation corrections vary smoothly inside the local window;
+  the underlying parent trajectory remains. Outside frames and seam controls
+  stay exact. Static phases retain one world pose.
+
+  Apply audits the complete trajectory with the same source and environment
+  models. New/worse barrier or box penetration, lost valid contact/clearance,
+  worse total contact error or new jumps reject the edit.
+  The proposed file and reasons remain available; object_motion then retains
+  the parent exactly. Existing physical failures stay explicit in the report.
+  Inspect the resulting run through preview/review/export directly. Large pose
+  defects require upstream initialization, rather than widening polish bounds.
+  Independent adapters: object_solve, object_candidates, object_apply.
+
+Example solve request:
+  {"id":"base_v001"}
+Outer passes run until one improves the total score by less than options.converged
+(default .003) or none improves; options.outer_iterations (default 12) is only a cap,
+and the report's "outer" says how many passes ran and why they stopped. Do not pin
+3 passes: one development clip needed about 10, and after 3 a fast near-camera reversal was still
+12-17 px off its mask.
+The normal solve needs no hand-written correction script. Use a new request id
+for an intentional retry of an incomplete failed run; never erase its artifacts.
+An identical completed request returns a verified cache hit.
+Export permits a reviewed candidate with unresolved findings so its complete
+motion can be inspected. It remains unaccepted; downstream use still requires
+both detail and timeline passes. A post-polish comparison movie uses its
+numerically refined parent; the first solve compares against raw FP+SAM3.
+Local revision:
+  {"id":"local_v002","motion":".../runs/<parent>/object_motion.npz",
+   "intervals":[[start,end]]}
+The interval is solved with a halo of free frames on either side: halo_seconds (.36 s, the
+time the continuity check looks at, at least 4 frames), or options {"halo": frames}; the
+correction eases into the fixed neighbours across it. Outside interval+halo the NPZ camera
+poses are bitwise unchanged. A touched
+static interval expands to the entire shared interval; being one pose, it counts as one frame
+of the ease and takes one share, so it stays continuous with both neighbours; the report lists actual
+active_frames. Cuts stop the halo at shot boundaries. Final numerical audit
+still covers the full sequence. Do not create new sessions for each revision.
+
+What changed in the algorithm:
+1. Confidence is derived from observed mask visibility/area and reliable depth,
+   never from the current fit's IoU. Current IoU remains an acceptance metric.
+2. Calibrated object ROI includes BOTH source mask and projected mesh extremes.
+   Numerical raster is 384x384; intrinsics change for this crop only. Silhouette
+   measurements are mapped back to original observation coordinates. Masks are
+   not claimed to gain new detail by scaling; existing high-resolution evidence
+   is retained. Semantic review always uses actual source-camera images.
+3. The first raw-FP solve reuses existing SE3 temporal initialization. Each
+   static phase starts from its static pose (static_poses) or else its best
+   source-supported tracker pose, then shares one world pose. Declared contact-ray projection is preserved. Initialization
+   and final outputs are source/environment checked; revisions preserve their
+   accepted parent. This replaces task-local bootstrap scripts.
+   If translation cannot seat separated support regions, full initialization
+   reuses the joint support conditioner with original raw-seed image
+   associations. Its bounded initialization steps can turn the unaccepted seed;
+   local edit bounds still protect reviewed revisions. Original physical bands
+   and the complete geometry audit remain unchanged. Its result is taken variable
+   by variable: a frame or static interval it did not make physical, or a static
+   interval it made physical only by losing more than max_outline_drop of outline,
+   keeps the pose it had (report.json bootstrap.support_conditioning_not_taken).
+   A static pose whose declared contacts cannot be met stays as it was given and
+   is reported in physical_failures, rather than turned until it fits them.
+4. Once per outer iteration, visible silhouette correspondences are refreshed
+   bidirectionally, including image extrema. Person-occluded edges are excluded.
+5. Sparse inner solve jointly adjusts SE(3), source reprojection, weak reliable
+   depth, acceleration, jerk and nearby collision residuals. Each static phase
+   has ONE optimizable pose. Contact plane projection occurs inside every
+   residual evaluation, so temporal/source terms see the seated pose.
+6. Contact support uses convex-hull extrema of the current finite-face membership
+   set. Box residuals use nearby active points. Every outer candidate is checked
+   against ALL original mesh vertices/finite faces/boxes before acceptance.
+   An outer step is judged variable by variable (a moving frame, a static interval
+   whole), not as one block:
+   - physics: a variable that is not physical at the step keeps its pose and the
+     others take the step. A frame that was not physical to begin with keeps the
+     pose it started from until a step makes it physical; when a pass has made none
+     of them so they are held fixed, the rest of the clip is solved around them, and
+     report.json physical_failures lists them: one row per stretch with its
+     frames, the relation or scene box that fails (worst amount in % of the object's
+     length) and where to go from there. A solve that accepts no step keeps whichever
+     of its parent and its initialization has fewer unphysical frames.
+   - outline: the mean outline cost (1 - IoU) of the solved frames, and of each static
+     interval's own frames, may rise at most max_outline_drop (.025) above what it was
+     after initialization; a static interval that would lose more keeps its pose and
+     a step that loses more over the clip is refused. No other term (support, held
+     points, smoothness) buys more outline than this. report.json outline_held lists
+     the static intervals the bound held in the last step: a rest that does not stand
+     and is listed there cannot be stood flat without losing that much outline, which
+     is for you to look at (the mesh's base, the rest's pose), not for another solve.
+   Among steps that leave as many frames unphysical, the first that lowers the total
+   objective is taken. Per-frame and mean thresholds still identify mandatory
+   visual-review targets. Local visual polish measures both its parent and the
+   original source seed, so cumulative drift stays visible. Every step is fully
+   audited; a static group remains indivisible.
+7. Candidate limits are local. If all steps fail, report that fact and examine
+   source/contact conflict or bad initialization; do not equate zero changes
+   with a solved task. A fixed wrong mesh cannot be corrected by pose alone.
+
+Cache and review:
+- Frozen inputs use full content SHA256. Editing a frozen file is an error.
+- Runs include code/request/parent identity. Source and Blender caches are
+  separately keyed by the dependencies relevant to those products.
+- Full physical audits also cache world pose plus the active relation set,
+  fixed mesh/scale/scene/prior/code identities. The cached measurement came from
+  ALL vertices, never a coarse collision sample. Changed frames are recomputed;
+  the final report covers every frame, including exact-input reused audits.
+- Local window fitting uses that same audit cache. Source measurements reuse
+  immutable rows in memory within a command, and local correspondence refresh
+  only visits active frames while preserving their global timeline indices.
+- Source cache keys round transform roundoff to 12 decimal places. This avoids
+  rerendering an algebraically identical camera/world transform, not real motion.
+- Blender images reuse exact pose/camera/mesh/scene identities across revisions.
+  New images are batched (up to 32), with static geometry serialized once per
+  renderer. The existing Blender MCP performs all review geometry rendering.
+- Numerical diagnostics measure occupied regions separately from whole-mask IoU
+  and find rapid relative rotations. They request viewing; they cannot determine
+  object semantics or prove an error. Source nonregression means the candidate
+  did not degrade the input score; a poor input still needs visual correction.
+- preview selects static boundaries, contact/lift endpoints, worst source frames
+  and time samples, plus representatives and ends of diagnosed windows. Required
+  windows survive explicit frame lists and the usual packet budget. Inspect the
+  window continuously; add detail images where an event or occlusion is unclear.
+  Each frame shows source / parent / candidate / object+environment using the
+  same camera, crop and display size. Start with overall extent and BOTH ends.
+- Once the current run has a candidate_delivery, preview without --frames
+  reuses that saved native comparison MP4. It produces eight consecutive
+  source/current/environment comparisons per sheet, covering every frame.
+  The delivery manifest, selected motion and video hashes are checked before
+  reuse. This avoids rendering the same poses again. Explicit --frames keeps
+  the focused detail path. Neither decoding nor generating sheets counts as
+  viewing: open each sheet and expand unclear regions before answering.
+- Answer templates are actually_viewed:false. Open the images, then explicitly
+  enter viewer, viewed paths, check notes and pass/needs_work/uncertain. The tool
+  verifies content hashes and coverage; it never supplies visual answers.
+- A silhouette warning adds silhouette_reviews to the same answer, one entry
+  per interval: {interval:[start,end],cause:"uncertain",decision:"uncertain",note:""}.
+  After viewing source/overlay sequences, explain whether it is mesh_mismatch,
+  mask_or_occlusion, acceptable_alignment, pose_error, or uncertain. A pass
+  requires one of the first three causes and a concrete visual note. Pose errors
+  and uncertainty remain needs_work/uncertain. Keep source_passed:false in the
+  numerical report when measured IoU regressed; visual acceptance does not
+  rewrite that measurement. Physical/temporal/bound failures still block pass.
+  The full-timeline review rechecks this same evidence before downstream use.
+- After detail review, export renders missing frames and encodes one comparison
+  MP4, with timeline_review.template.json. View the complete video, expanding
+  diagnosed windows at source resolution. Fill viewed_ranges (inclusive frame
+  intervals), five checks, notes and issues; submit with timeline-review. It
+  binds current motion/video/detail evidence and returns record_request only
+  after a passing review. With no ANSWER argument it emits a blank template,
+  also for older exports. Existing exports remain intact and reusable.
+- When the observed orientation is far from every local proposal, return to
+  source-supported pose initialization for that window through the existing
+  object tools, then run the joint refiner. Increasing repeated small-step
+  iterations does not supply a missing orientation hypothesis. Distinguish
+  pose ambiguity, weak observations and mesh-shape mismatch in the review.
+- Downstream visual review records a remaining object defect as upstream_issues
+  with stage, interval and problem. Revise that stage and affected descendants
+  before delivery. Mesh, scale, camera and environment retain their task locks.
+- Observed depth: the solve also fits the observation depth map on the visible
+  object interior (options surface_depth=.25, depth_sigma=.03 on the log ratio,
+  depth_score, depth_mode), with samples spread along the object's image axis and
+  weighted by depth confidence. Contours alone leave a thin part's tilt toward the
+  camera open; depth decides it. depth_mode 'relative' (default) compares only the
+  depth profile along the object in each frame: monocular depth can shift a small
+  object as a whole, by an amount that changes from frame to frame (the depth of a
+  resting object next to its support shows it). 'absolute' also fits the distance.
+  A solve can return absolute_depth_review with measured frames, counts and a
+  representative frame in each direction. At these frames the middle half of
+  usable interior source depths lies beyond the entire posed mesh's depth bounds
+  by more than depth_sigma in log depth. Check the examples against the source
+  image, occluding hand and size basis. The map, pose and shared scale each
+  contribute uncertainty. report.json retains all conflicting frame IDs.
+  measurements.json reports surface_depth_error per frame (median relative error,
+  offset included). A large error that remains while contours fit means the mesh
+  cannot match both or the depth of a thin part is unreliable: record it, do not
+  raise the weight until contours give way. surface_depth 0 restores contour-only
+  behavior. Prefer observations whose depth is per-frame MoGe scaled onto the
+  fixed scene (python -B -m obj_retarget.scene_depth; docs in that module) over
+  the original DA3 depth on small objects.
+
+Request hold (a weight, with intervals): the inside of each interval, two frames from its ends,
+is pulled toward the request's motion, as a static tether. A revision whose seed is right inside
+keeps it while its seams join the neighbours.
+
+Request held_points (an npz path: frame (m,), point_world (m, 3), gap, sigma, weight (m,), world
+units): where an independent estimate puts the hands that hold the object, e.g. humanfit's
+body-only pass (python -B -m obj_retarget.humanfit body OUT --session S --depth OBS, which writes
+OUT/held_points.npz). The object's surface should pass within each point's gap. Beyond the gap,
+the excess over the point's sigma costs (robust; options held = 1, its weight, and held_score =
+.01, its share of the outer acceptance score). The person pins what the object's own evidence
+leaves open: a thin part's lean toward the camera, its distance. The report's held_points gives
+the excess before and after. The points' file is part of the run identity. A file with no point (the
+body-only pass trusted no holding hand) is no held evidence: the term and its report are left out.
+A video task solves a palm-in hold twice, with and without them, and the agent compares the two
+runs against the source and side views (VIDEO_TASK object step 3). Held points are palm centres:
+they are not evidence for a fingertip touch, a slide or a soft strap. Once the object is recorded
+it stays, and the person adapts to it.
+
+Audit (before the final review, and after the baseline is selected):
+  audit SESSION /abs/SESSION/runs/<id> [--limitations LIMITS.json] [--no-candidates] [--held HELD.npz]
+Source-camera boards show where the object projects, not how far each part of it is.
+The audit measures that, frame by frame, and writes SESSION/audits/<id>/audit.json
+and boards. In a guided session next, the detail review and timeline-review need a
+passing audit (clean or clean_with_limitations) of the selected best's current motion.
+- lean: an elongated object leaning toward the camera and one leaning away project
+  almost alike; the depth profile along the object (observed depth on its visible
+  interior, about its mean) tells them apart. Each moving frame's mirrored lean is
+  measured. A stretch of at least .25 s where the mirror fits the profile clearly
+  better (at most .6 of the error, and the error at least 1.5x the video's typical
+  frame) is a finding. So is one where the whole object mirrored (the other lean with
+  its facing turned too, nearly the same outline) fits both the profile (no worse) and
+  the outline (IoU .02 higher): at small leans the depth alone is not decisive, but
+  under perspective the right one also fits the outline better. The window, widened to
+  where the lean crosses the image plane, is mirrored (with the mirror whose outline
+  fits it better) and solved again as a candidate run (a local revision, its inside held
+  near the mirrored seed with request hold, free two frames from each end). Its board
+  shows the source and side/top views with the observed points of the person and the
+  object. Compare the candidate with the best (compare_request in the result), select
+  it if the source agrees, audit again. The depth chooses the lean and the outline is
+  fitted within it: where the candidate's outline is off in some frames, fit those
+  frames starting from the candidate (candidates/adjust on the candidate run, keeping
+  its lean) rather than going back to the other lean. A limitation is depth that cannot
+  be trusted there, or no pose with that lean matching the outline.
+- depth: a stretch of at least .3 s whose profile fits 3x worse than the typical frame
+  while the mirror is no better: a wrong placement or turn, a mesh mismatch, or depth
+  not to be trusted there (blur, occlusion): fix it, or record why.
+- alignment: a stretch of at least .3 s whose IoU lies far below the video's typical frame
+  (.1, and 3 median deviations), static frames included. A video's own typical frame says
+  nothing when every frame is off, so: alignment:overall when the median IoU of the whole
+  video is below .5.
+- seed: a stretch of at least .3 s whose IoU lies .1 below what the raw seed had on the
+  same frames: the solve gave up outline it started with, which needs a reason (a seed
+  that only draws the outline from a pose that cannot be, a mesh that cannot draw it) or a
+  fix (start those frames from the seed).
+  Each alignment and seed finding also gives contact_iou and rest_iou: the IoU in the image
+  around the object's contact part (the vertex groups of its contact relations, what
+  reaches a contact surface, where held points lie) and away from it; the audit's `parts`
+  has both over the video. "The base fits, the top does not" is then a pair of numbers.
+- occlusion: where a person hides the object in the image (a hand around the grip), the
+  model must lie behind that person; 20 % of its depth in front over .25 s is a finding
+  (smaller offsets are within the person's monocular depth error, some 10 %). Each frame's
+  value is in the audit's frames.occlusion_front.
+- branch: a mesh drawn the same after a turn (a half turn about its long axis, say) has
+  several poses for one outline. The tracker keeps to one of them (its own jumps between
+  them are smoothed out first); a run that changes to another within a shot, settled
+  within 30 deg of the tracker on both sides, has turned the object where nothing in the
+  image asks for it. The frames on the side without a static interval are turned onto the
+  other branch (the same outline), seated on what they touch, and the seam is solved again
+  as a candidate run. A static pose on the other branch than the tracker causes this;
+  a session initialised before init chose the branch needs a new init.
+- statics: each static interval's pose among the scene boxes (what it touches, can it
+  rest), and against the shared-size pose of a frame inside it (static_poses, else the
+  asset's shared export): the long axis within 5 deg, the centre within 3 % of the
+  extent, touching what that pose touches, its IoU not .05 worse. Its board shows both
+  poses from the side.
+- held (with --held, the body-only pass's held points): a stretch of at least .25 s where
+  the object stays more than 2 sigma beyond a held point's gap (per frame, the farther hand)
+  is recorded as a limitation, with a board showing both from the side and no candidate. The
+  object keeps what its own evidence shows and the person adapts to it: humanfit puts the
+  hands on the object, and its held_depth and pulled checks show what that costs the body.
+- support: a static interval that does not stand on its surface (a corner up, afloat, or
+  sunk below it), and slide: the point under a horizontal contact travelling faster than
+  60 % of the object's length a second for .1 s. A contact declared pinned or rolling that
+  slides is a pose error (high); one whose motion nobody declared is a question for you
+  (medium): if the source shows the object dragged or pushed there, record it as a fact;
+  if it shows it turning or rolling on that point, declare it and solve again.
+- physical: a stretch of frames that breaks a declared relation or enters a scene box
+  (every vertex), named with the relation and by how much in % of the object's length.
+  What the statics and support angles see of the same static interval is listed inside
+  that finding (parts), not as findings of their own.
+- coverage: audit.json `checks` says of every check whether it ran, had nothing to look at
+  (not_applicable) or could not run and why (skipped: no depth on the object, a rest on an
+  object with no flat face, no surface declared under a rest). What was skipped is one
+  finding: look at what the check would have measured and record it as a limitation.
+  clean means every check that had something to look at ran.
+Every finding has a unique id, frames, numbers and a route; one cause is one finding (a
+static interval compared with several shared-size samples lists them inside it, each with
+its own board). One that cannot be fixed is recorded in LIMITS.json as {finding id: reason
+and evidence}; the status is then clean_with_limitations. Tolerances are in
+obj_retarget/object_refinement/audit.py.
+
+Default material-branch check:
+  FP seeds, object init and solve now score mesh-derived discrete alternatives.
+  Surface-normal frames supply rotations without a fixed angle list, alongside
+  the existing surface symmetries. A few partial-shape alternatives also expose
+  ambiguity caused by occlusion. P9 pose rows retain material-distinct alternatives;
+  whole-group static fitting competes additional starts on fit views only.
+  Pose snapshots compare hypotheses after bounded local fitting. Recovery expands
+  the mesh-normal proposals and ranks extra ordinary orientation starts by visible
+  mask coverage. Every eligible pose stays within the original contour objective's
+  near-tie envelope, at the original scale. Nearby continuous fits compete within
+  one local-search region; exact material symmetries remain separate alternatives.
+  Snapshot adequacy uses that existing contour envelope because a generated shape
+  need not meet a tracker's absolute IoU recovery threshold. The measured IoU,
+  objective, envelope, rejected trials and original pose remain in the pose row.
+  A snapshot does not assert scene support or hand contact without those inputs;
+  ordinary pose review and later scene/physical checks still apply.
+  An unresolved snapshot can additionally use positive surface-flow correspondences
+  from the nearest independently resolved images before and after it. The ordinary
+  forward/backward flow tolerances, object/person masks and first-surface ray casts
+  supply these measurements. Each reference votes separately; disagreement retains
+  the input. Neither a hidden point nor the passage of time supplies a vote, and
+  no angular-motion penalty suppresses real turns. Transported choices never become
+  references during that pass. Pose rows keep the reference poses, pixels, cast
+  points, missing coverage and per-reference scores as automatic image evidence,
+  separately from reviewed static poses and registered marks.
+  Init writes branch_init/branches.json and branches.jpg. Solve writes the same
+  files under RUN/branch_identity; report.json and next expose their findings.
+  Scores separate colour, observed normals, positive registered marks, reviewed
+  static references and independent held points. Missing or hidden evidence costs
+  nothing. Unreviewed static fits do not assert material identity. Continuity only
+  charges a change of correction label; it never charges the input object's turn.
+  Each run reports the best/next cost margin, decision_margin, per-channel evidence
+  and split stability. Temporal partitions alternate actual informative observations,
+  avoiding sampling-stride bias. A single image uses disjoint pixel subsets for
+  image-score stability; it does not manufacture a second temporal observation.
+  A conflicting channel, unstable split, inadequate visible
+  fit, or truncated hypothesis set makes the decision ambiguous. Exact ties with
+  no distinguishing evidence are unidentifiable. Both retain the input shot and
+  emit findings; these reports introduce no delivery gate. Clear coherent shots
+  can initialize a new solve, and final changes must pass its source/physical checks.
+  Geometrically equivalent static alternatives may export their current geometry
+  with orientation=unidentifiable; spatially different ambiguous fits still need review.
+  Painted colour is still only evidence: an incorrectly painted asset can remain
+  consistently wrong. The comparison board and independent mark tools remain useful.
+
+  branches SESSION REQUEST.json:
+    {"action":"check", "motion":"/abs/object_motion.npz"}
+  rechecks a saved motion without modifying it. To materialize a viewed alternative:
+    {"action":"choose", "motion":"/abs/object_motion.npz",
+     "report":"/abs/branches.json", "choices":[{"interval":[A,B],"branch":K}],
+     "actually_viewed":true, "reviewer":"agent", "evidence":[{"path":"/abs/board.jpg","sha256":"..."}]}
+  returns a candidate seed and solve_request. Use ordinary solve, compare and select
+  afterwards. Reports bind the input poses and evidence; choices preserve cuts and
+  whole static intervals. The mesh, scale and cameras stay fixed.
+  FP configuration fp_alike_turns defaults to auto; propose retains the input while
+  reporting alternatives, apply is also accepted. All modes use the same checks.
+
+Surface identity (an object whose alike poses draw one outline: a box, a case, a bag):
+  identity SESSION REQUEST.json, REQUEST {"action": "propose" | "register" | "remove" | "observe", ...}
+  repair SESSION {"id": "...", "run": "/abs/SESSION/runs/<id>"}
+The outline, depth, held and branch checks cannot tell a box from the box turned half
+round; its print can (a label, a logo, letters, tape). A box can turn the wrong way part
+way through with every check passing; its label shows where it really went.
+- propose {"frame": F (optional), "options": {"close": 3, "delta_e": 15}}: patches whose
+  colour stands apart from the object's, numbered on SESSION/surface_identity/proposals.jpg
+  (at F, else over the clearest frames). Solid print (a label) with the defaults; line art
+  (a drawn logo, letters) with "close" (strokes that near are one patch) and a lower delta_e.
+- register {"name", "run", "frame", "proposal": id at that frame | "corners": 4 source
+  pixels, "options": as proposed, "note"}: the feature cast onto the mesh at the run's pose
+  there. The first feature is a convention (any clear frame). Each later one only where a
+  registered feature is seen where the run puts it, or within 4 frames of such a frame with
+  the run turning under 30 deg: a wrongly turned pose cannot carry it onto the wrong face.
+- observe {}: every feature found in the image alone (no pose), as it was found at its
+  registration, followed from its registration frame: present / not_detected /
+  not_assessable per frame with the reason (SESSION/surface_observations.json; boards
+  surface_identity/observed_NAME.jpg). Open the boards: a feature taken on the wrong patch
+  is wrong evidence; remove {"name"} it (small faint line art is the usual case: a logo of
+  a few tens of pixels jumps to other dark marks) and observe again. A print that
+  shows again long after it was lost may be its twin on an alike face (a box can carry the
+  same logo on two opposite faces): register it as another feature where a registered one
+  agrees.
+Once observed, every solve, compose, polish and audit candidate of the session uses the
+observations (solver options marks, marks_score: a seen feature pulled to where it shows,
+its face toward the camera); runs bind them (re-observe after registering). report.json
+surface.before/after lists, per feature, frames where the run shows it elsewhere, turned
+away, or plainly where it is not seen (unseen: weaker, it may be covered or lost).
+repair takes each stretch the observations contradict, from where a feature last agrees
+to where one agrees again (or the end of the rest that closes it), fits keys at the frames
+that show a feature from every coarse orientation, chains the keys that turn least (each
+alike pose of a closing rest a separate end), and solves the window again from those seeds
+and from the run. SESSION/repairs/<id>.json keeps every candidate with its contradictions,
+physics and score; status repaired (the best contradicts no seen feature and is physical)
+or unresolved (view the candidates; register another feature at a frame the best agrees
+on, observe, repair again from the best; or route upstream). Compare the best with the run
+on every window, mesh against video, before selecting it.
+Where the print says too little (a small faint logo the observation cannot follow, a rest
+the person hides), choose keys by eye:
+  repair SESSION {"action": "boards", "run": RUN, "frames": [F, ...], "degrees": [...]}
+draws each frame's pose turned about the mesh's long axis (or "axis") by each angle, its
+outline on the source and the mesh with its six faces coloured (the legend says which face
+carries each registered feature). Judge which face shows, where its print sits on the
+silhouette (a print moving from one side of the outline to its centre is its face
+turning in), and the silhouette's width (a corner view is wider than a face).
+  repair SESSION {"action": "keys", "run": RUN, "window": [a, b], "reviewer": "...",
+                  "keys": {F: {"degrees": D, "why": "what the source shows"}}}
+refines each chosen pose a few degrees on the outline, seats it, and solves the window
+holding the keys exactly, with every audit (physics, new temporal jumps, contradicted
+observations). Key only where the run is wrong: keys where it already agrees, or turned a
+little too far, make the window jump or contradict the print. A rejected
+proposal stays in its run (proposal.npz) with the reasons.
+
+Outputs:
+  runs/<id>/object_motion.npz, report.json, environment_audit.json,
+  measurements.json, previews/<id>/packet.json, reviews/<id>.json,
+  delivery/{object_motion_source.npz,object_motion_shared.npz,
+            source_parent_joint_environment.mp4,definition.json,
+            timeline_review.template.json}, timeline_reviews/<id>.json.
+Inputs, original results and legacy experiments are not overwritten.
+
+Testing:
+  ../bin/py-recon -m pytest tests/workflow -q
+Synthetic tests require no Blender, GPU or body model. Real validation is
+documented separately with actual runtimes and actual viewed frames. This is
+geometric and kinematic refinement, not force/friction or rigid-body simulation.
+
+Fine refinement (the method; every object, every video)
+=======================================================
+A trajectory is finished when, in every frame, the mesh drawn from the camera lies on the
+object in the source: its outline on the object's outline, its faces where the object's
+faces are (print, edges, which side shows), its motion with the object's motion, resting
+where the object rests. The numbers help find frames; viewing decides. No evidence is
+trusted alone: the outline is weak on alike faces, depth is noisy, print can be lost,
+flow needs texture, the eye can misread a blurred frame. Use them together.
+
+1. Evidence, once per session (all from the video, none from a pose):
+   identity SESSION {"action": "flow"}            the surface flow (flow.py): corners of the
+       object's texture followed to the next frame. Every solve then asks the model's surface
+       to move as the texture does (solver option flow, report.json flow, per frame flow_px in
+       measurements.json). It refines; it does not turn a wrong branch round: on plain
+       cardboard (a few tens of corners a frame) a baseline keeps a wrong turn with the flow on,
+       and the flow's misfit hardly tells the wrong turn from the right one. A thin or plain
+       object gives few corners; print and your own keys carry the turn.
+   identity SESSION {"action": "propose"|"register"|"observe"}  the print (Surface identity
+       above), when the object carries any and has alike poses (a box, a case). A small or
+       faint print is followed by its look too (the registered patch matched where the flow
+       takes it), so register small labels and tags: lost after their registration frame by
+       colour alone, they are found through most of the clip by their look.
+   Read source frames only through the repository's sequential decoder
+   (obj_retarget.video_frames.read_frames / SourceVideo). OpenCV seeking (CAP_PROP_POS_FRAMES)
+   returns a neighbouring frame in variable-frame-rate video: two agents marked targets on
+   wrong frames that way.
+2. solve SESSION {} : the baseline with every term (outline, depth, physics, smoothness,
+   flow, print).
+3. Look at all of it: an MP4 of the mesh against the source over the whole clip (the
+   session's export or a mesh/source side-by-side), the audit, report.json surface (print
+   contradictions) and after.flow (the flow's misfit). Write down every stretch that is off
+   and how: a wrong face showing, a turn the wrong way, a lag, a lean, a shift, a hand not
+   on the object.
+4. Wrong faces or turns where print shows: repair (above). Where it does not:
+   repair SESSION {"action": "boards", ...}  for a first look across turns, then
+   repair SESSION {"action": "view", "run": RUN, "frames": {F: [controls], ...}}
+   with controls [{"axis": 0|1|2, "degrees": D} (about the object's own axes;
+   "rotation_frame": "camera" for the camera's), {"dx": px, "dy": px} (source pixels),
+   {"depth_fraction": f}]: the run's pose and the adjusted one side by side, close up, with
+   the outline's IoU and each seen feature's error. Adjust by eye, view again, until the
+   outline and the print match; you are not choosing from a list, turn it as the source
+   shows. Read the cues: which face shows, where its print sits on the silhouette (it moves
+   across as the object turns), how wide the silhouette is (a corner view is wider than a
+   face), what the object touches.
+5. repair SESSION {"action": "keys", "run": RUN, "window": [a, b], "reviewer": "...",
+   "keys": {F: {"controls": [...], "why": "what the source shows"}}}: the keys held exactly,
+   refined a few degrees on the outline unless "refine": false, seated, and the window solved
+   again with every term and audit. Key only frames that are wrong; a key every 4-8 frames
+   through a fast turn, at its start and end, and where the motion changes. A rejection
+   names its frames: a new temporal jump (keys that disagree with each other or with the
+   motion), a lost contact, a contradicted print. Answer it with other keys, not by
+   dropping the evidence.
+6. Fine pass: walk the whole clip in windows of about 10 frames at the view's zoom, the
+   adjusted run against the source. Where a frame is still off (a few degrees, a few pixels:
+   an edge that does not sit on the object's edge, print that slides), add a key there and
+   solve again; also small adjust/candidates edits (Local visual loop) for a single frame.
+   Repeat until no window has a frame off. Keep each run; compare the last with the one
+   before over every window before selecting it.
+   Support (support.py; every solve, polish and seam repair): a rest stands on the face of its
+   own that points most down (a flat part of its hull wide enough to stand on, not a rounded
+   edge's strip), its lowest point touching (within 1 % of its length, above or below) and all
+   its corners within 2.5 % of the surface (a cardboard box bends, a generated mesh is not
+   square, but a box is not afloat); leaning on an upright surface (a declared contact
+   with one, or a barrier it touches), only the two corners of the bottom edge nearest that
+   surface: a lean goes toward what holds it, never away onto nothing. Heights are from the
+   surface itself, so a rest set afloat or sunk into it fails too; one far above every surface
+   is reported (held still, or on what the scene lacks), not pulled down. Which face is meant
+   is only read from the pose when the pose is clear about it: when another face points down
+   within 10 deg of the best one, the rest is reported as unclear and nothing is pulled (a
+   hull has slanted facets a real object never stands on; pulled onto one, an object on a
+   small base falls over). The support's cost saturates and does not grow with the frames a
+   rest lasts, so it settles a lean the outline cannot see and never trades the outline away.
+   A rest that does not stand is first turned toward or away from the camera (the turn its
+   outline hardly shows, and only when it costs the outline no more than max_outline_drop)
+   and seated until it stands, then solved.
+   How a contact moves is yours to declare, in the relation ("motion"): pinned (the object
+   turns on a point that stays put), rolling (it rolls without slipping) or sliding (it is
+   dragged or pushed along the surface). The solve holds the touching point in place only for
+   pinned and rolling; a contact declared sliding, or not declared, is left to the outline.
+   report.json support lists each rest's corner heights and what it leans on, and every
+   horizontal contact's travel in % of the object's length a second with its declared motion;
+   the audit finds a rest that does not stand, floats or sinks (support:a-b) and a contact
+   that slides (slide:a-b). When the outline will not let a rest stand, view it (the level
+   side views show a lean the outline hides): the source decides, but a box on a corner, or
+   leaning onto nothing, is never right.
+7. Done when: no print contradiction (elsewhere/away), every unseen explained, every rest
+   standing (support down) and no declared pivot skating (a drag the source shows is
+   declared sliding or recorded), no stretch whose IoU falls far below the video's typical
+   frame or below the raw seed's without a reason (an occlusion you can point at), the flow's misfit as low as the frames allow, physics clean, no new
+   temporal jump, and the full MP4 viewed at the end. Record what was wrong, what you did,
+   and what remains with the frames.
+
+
+Long-range surface point tracking: When object rotation is ambiguous, run `object_point_track` (`options.session`, optional `anchor_frames`, `motion`), followed by `object_solve` (standalone CLI: `object_refinement point-track SESSION REQUEST.json`). Each shot independently back-projects interior points from clear frames while zero-weighting human/hand-occluded observations. Inspect returned `anchors`, `observations`, and reprojection boards; document unobservable DoFs whenever textureless, symmetric, or occluded surfaces prevent resolution (printed marks and manual landmarks can still be combined). Configure CoTracker3 offline code and `scaled_offline.pth` via `cotracker3` in `runtime.yaml` (defaults to `source` and `scaled_offline.pth` under `OBJ_RETARGET_COTRACKER_ROOT`, or `~/.cache/obj-retarget/cotracker3`).

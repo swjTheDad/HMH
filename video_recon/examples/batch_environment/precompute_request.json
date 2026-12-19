@@ -1,0 +1,12 @@
+{
+  "scene_group": "current_room",
+  "reference": "view_a",
+  "fit_videos": ["view_a"],
+  "models": ["human3r", "sam3", "da3", "moge3"],
+  "gpu": {"devices": "all", "wait_seconds": 3600},
+  "cpu_workers": 4,
+  "moge3": {"num_tokens": 2400, "refine_steps": 3, "frame_stride": 1, "shard_frames": 32},
+  "videos": [
+    {"id": "view_a", "video": "${HMH_TASK_DIR}/input/video.mp4", "moving_object_prompt": "<identify the manipulated object from current source images>"}
+  ]
+}

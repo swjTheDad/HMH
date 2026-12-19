@@ -1,0 +1,6 @@
+{"type": "thread.started", "thread_id": "01a1b8cc-40f7-79c2-b904-353d3dc8eab0"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_0", "type": "agent_message", "text": "网格已交付。"}}
+{"type": "item.started", "item": {"id": "item_1", "type": "command_execution", "command": "/bin/bash -lc 'ls'", "aggregated_output": "a\nb\n", "exit_code": null, "status": "in_progress"}}
+{"type": "item.completed", "item": {"id": "item_1", "type": "command_execution", "command": "/bin/bash -lc 'ls'", "aggregated_output": "a\nb\n", "exit_code": 0, "status": "completed"}}
+{"type": "turn.completed", "usage": {"input_tokens": 6404453, "cached_input_tokens": 6289920, "cache_write_input_tokens": 0, "output_tokens": 25744, "reasoning_output_tokens": 6209}}

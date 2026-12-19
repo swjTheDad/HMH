@@ -1,0 +1,19 @@
+[
+  {
+    "name": "wall",
+    "kind": "xml",
+    "xml": "wall.xml",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0,
+    "friction": [
+      0.8,
+      0.015,
+      0.001
+    ],
+    "protect_robot_body": true
+  }
+]

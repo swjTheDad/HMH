@@ -1,0 +1,57 @@
+{
+  "schema": "a3-room-validation/v1",
+  "room_id": "t3_room_pkg",
+  "all_gates_passed": true,
+  "gates": {
+    "gate1_human_and_wrist_clearance": {
+      "passed": true,
+      "max_human_penetration_mm": 0.0,
+      "tolerance_mm": 3.0,
+      "worst_human": null,
+      "min_active_grasp_wrist_clearance_mm": 117.27,
+      "required_wrist_clearance_mm": 22.0,
+      "worst_wrist": {
+        "episode": "t3_03",
+        "frame": 68,
+        "side": "right",
+        "geom": "wall/wall_pillar_splayed_reveal_col",
+        "wrist_clearance_mm": 117.27
+      }
+    },
+    "gate2_object_support_and_motion": {
+      "passed": true,
+      "max_moving_object_penetration_mm": 0.0,
+      "worst_moving_object": null,
+      "lean_entity_min_gap_mm": {}
+    },
+    "gate3_stage_a_stage_b_and_warp_smoke": {
+      "passed": true,
+      "collision_box_count": 14,
+      "stage_b_environment_spec_ok": true,
+      "stage_b_error": null,
+      "warp_smoke_gpu_ok": true,
+      "warp_smoke_report": {
+        "scene": "/tmp/t3-room-rebuild.8QPXmHWB/tmp/tmpgwt0ylvt/scene.mjb",
+        "motion": "/tmp/t3-room-rebuild.8QPXmHWB/tmp/tmpgwt0ylvt/motion.npz",
+        "worlds": 1,
+        "steps": 2,
+        "nq": 77,
+        "nv": 75,
+        "actuators": 51,
+        "equality_constraints": 12,
+        "finite": true,
+        "scope": "GPU scene/linkage load and two zero-control integration steps only",
+        "tracking_or_task_success_validated": false,
+        "training_started": false,
+        "source_disableflags": 131072,
+        "gpu_disableflags": 0,
+        "collision_backend": "Warp native; CPU libccd selection flag removed explicitly"
+      }
+    },
+    "gate4_visual_boards": {
+      "passed": true,
+      "reprojection_board": "audit_reprojection_board.jpg",
+      "textured_renders_board": "audit_textured_renders.jpg"
+    }
+  }
+}

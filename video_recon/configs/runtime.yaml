@@ -1,0 +1,80 @@
+# Relocatable defaults. Override OBJ_RETARGET_DATA_ROOT / OBJ_RETARGET_EXTERNAL_ROOT.
+# Model subprocesses preserve CUDA_VISIBLE_DEVICES set by the caller.
+cache_root: ${data_root}/cache
+sam3:
+  python: ${project_root}/environments/sam3/.venv/bin/python
+  script: ${project_root}/obj_retarget/frontend/sam3_worker.py
+  checkpoint: ${data_root}/models/sam3/sam3.pt
+  cwd: ${external_root}/sam3
+  pythonpath:
+  - ${external_root}/sam3
+  env:
+    HF_HOME: ${data_root}/cache/huggingface
+    TORCH_HOME: ${data_root}/cache/torch
+    XDG_CACHE_HOME: ${data_root}/cache/xdg
+da3:
+  python: ${project_root}/environments/da3/.venv/bin/python
+  model: ${data_root}/models/da3
+  cwd: ${external_root}/da3
+  pythonpath:
+  - ${external_root}/da3/src
+  env:
+    HF_HOME: ${data_root}/cache/huggingface
+    TORCH_HOME: ${data_root}/cache/torch
+    XDG_CACHE_HOME: ${data_root}/cache/xdg
+moge3:
+  python: ${external_root}/moge/.venv/bin/python
+  checkpoint: ${data_root}/models/moge3/model.pt
+  cwd: ${external_root}/moge
+  pythonpath:
+  - ${external_root}/moge
+  env:
+    XFORMERS_DISABLED: '1'
+    HF_HOME: ${data_root}/cache/huggingface
+    TORCH_HOME: ${data_root}/cache/torch
+    XDG_CACHE_HOME: ${data_root}/cache/xdg
+human3r:
+  python: ${project_root}/environments/human3r/.venv/bin/python
+  script: ${external_root}/human3r/demo.py
+  checkpoint: ${data_root}/models/human3r/human3r_896L.pth
+  cwd: ${external_root}/human3r
+  env:
+    OBJ_RETARGET_DINOV2_ROOT: ${external_root}/dinov2
+    HF_HOME: ${data_root}/cache/huggingface
+    TORCH_HOME: ${data_root}/cache/torch
+    XDG_CACHE_HOME: ${data_root}/cache/xdg
+  pythonpath:
+  - ${external_root}/human3r
+  - ${external_root}/human3r/src
+hunyuan2mv:
+  python: ${project_root}/environments/hunyuan2mv/.venv/bin/python
+  script: ${project_root}/scripts/run_hunyuan_multiview.py
+  model: ${data_root}/models/hunyuan2mv
+  cwd: ${external_root}/hunyuan2mv
+  pythonpath:
+  - ${external_root}/hunyuan2mv
+  env:
+    HF_HOME: ${data_root}/cache/huggingface
+    TORCH_HOME: ${data_root}/cache/torch
+    XDG_CACHE_HOME: ${data_root}/cache/xdg
+hamer:
+  python: ${project_root}/environments/hamer/.venv/bin/python
+  repository: ${external_root}/hamer
+  cwd: ${external_root}/hamer
+  pythonpath:
+  - ${external_root}/hamer
+  checkpoint: ${data_root}/models/hamer/hamer.ckpt
+  model_config: ${data_root}/models/hamer/model_config.yaml
+  mano_dir: ${data_root}/models/mano
+  batch_size: 16
+  device: cuda
+human:
+  smplx_model: ${data_root}/models/smplx/SMPLX_MALE.pkl
+  gender: male
+  fit_smplx_model: null
+  fit_gender: null
+cotracker3:
+  repository: null
+  checkpoint: null
+perception:
+  providers: {}

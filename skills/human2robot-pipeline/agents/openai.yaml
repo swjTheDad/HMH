@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human2Robot 流程"
+  short_description: "数字人到 G1、手部接触优化、场景奖励审阅和 MJLab RL"
+  default_prompt: "Use $human2robot-pipeline to process the explicit task JSON and validate each stage."

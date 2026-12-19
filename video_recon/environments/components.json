@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "components": {
+    "sam3": {
+      "url": "https://github.com/facebookresearch/sam3.git",
+      "revision": "8f0b7f4d4e7eda2ed606ebde6702c93359ad01da",
+      "pythonpath": [
+        "."
+      ],
+      "imports": [
+        "sam3.model_builder"
+      ]
+    },
+    "da3": {
+      "url": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+      "revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "pythonpath": [
+        "src"
+      ],
+      "imports": [
+        "depth_anything_3.api"
+      ]
+    },
+    "human3r": {
+      "url": "https://github.com/fanegg/Human3R.git",
+      "revision": "402f2b2c7f20514e99cb42e4126c46b4ff75593f",
+      "pythonpath": [
+        ".",
+        "src"
+      ],
+      "imports": [
+        "dust3r.model",
+        "dust3r.inference",
+        "viser_utils"
+      ],
+      "patch": "environments/human3r/male_smplx.patch",
+      "previous_patch": "environments/human3r/compat.patch"
+    },
+    "hunyuan2mv": {
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git",
+      "revision": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+      "pythonpath": [
+        "."
+      ],
+      "imports": [
+        "hy3dgen.shapegen"
+      ]
+    },
+    "pytorch3d": {
+      "url": "https://github.com/facebookresearch/pytorch3d.git",
+      "revision": "0a7d4c1a171e8b768c63f15b17564f9ad495f49b",
+      "build_env": "main"
+    },
+    "nvdiffrast": {
+      "url": "https://github.com/NVlabs/nvdiffrast.git",
+      "revision": "253ac4fcea7de5f396371124af597e6cc957bfae",
+      "build_env": "main"
+    },
+    "dinov2": {
+      "url": "https://github.com/facebookresearch/dinov2.git",
+      "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "used_by": "human3r",
+      "notes": "Architecture source only; pretrained=False, model weights are supplied by Human3R checkpoint."
+    }
+  }
+}

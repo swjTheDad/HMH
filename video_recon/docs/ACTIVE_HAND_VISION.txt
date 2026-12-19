@@ -1,0 +1,84 @@
+Active Hand Vision & Clear Reference Preparation
+
+Entry point: `python -B -m obj_retarget.active_vision` (invoked inside a `video_task`
+session via `video_task hands`; see `docs/VIDEO_TASK.md`).
+Handles source-video observation, event-frame selection, and clear hand reference
+preparation/review without modifying body, object, or core commands.
+
+Workflow and Division of Responsibility
+1. `init` generates a sparse full-clip overview contact sheet. Open the images and
+   summarize left and right hand timelines first.
+2. Mark event intervals independently for left and right hands. `phase` is a free-form
+   semantic task label (e.g., distinguishing contact locations, grasp styles, or roles).
+   The tool schedules frames; all visual states, phases, single-transition checks, and
+   reference anchors are authored by the human/agent viewer.
+3. `next` bisects intervals confirmed to contain a single transition (combining left
+   and right query frames onto one sheet per round). Endpoints must be visible with
+   distinct states; if a third state or reversal appears mid-interval, split the event.
+   `unknown` never votes. Replace blurry midpoints with neighbors; if still blurry,
+   record an interval rather than fabricating an exact frame. Confirm adjacent frames
+   on both sides before recording `first_after_frame`.
+4. Sliding, gradual re-grasps, and releases require interior inspection rather than
+   collapsing to a single bisection timestamp; record start and end explicitly.
+5. Track transition boundaries (timing) separately from clear reference anchors
+   (within-state sharp frames), chosen independently per hand.
+6. `enhance` prepares a `temporal_source_v1` reference request: proportionally upscales
+   the original hand crop to >= 1024 px long edge (`edit_canvas.png`) alongside a
+   temporal context strip. Default is `reference-upscale` (`basis: enlarged_source_crop`),
+   preserving raw pixels without hallucinating fingers when the source hand is only
+   20–30 px wide. Only use an image-editing tool when a shape hint is genuinely needed
+   and cross-checked against full-clip source frames (`edit_canvas` as base, temporal
+   strip and full frame as context only), registering via `reference-image`.
+7. Audit every reference against the raw crop for framing, pose, handedness, finger
+   anatomy, object/occlusion, and landmark alignment. `pass` indicates a usable shape
+   prior with stated confidence—not sub-pixel ground truth. Never export rejected or
+   uncertain references; enhanced crops never alter source event timing.
+8. `export` emits `semantics.json` and `generated_hands.json` (AnyHand-compatible
+   `{"items": [...]}`). AnyHand outputs are initialization priors only and still require
+   wrist/arm and 3D object-geometry verification.
+
+Command Reference (all FRAME indices are 0-based source video frames)
+
+init <TASK_DIR>/active_config.json <TASK_DIR>/active_v001
+  config: {"video": "<TASK_DIR>/source.mp4", "overview_count": 16}
+  Outputs overview `board.json`, images, and blank `answer.json`.
+
+read <TASK_DIR>/active_v001 <TASK_DIR>/overview_reading_v001.json
+  Preserve template `board: {path, sha256}`; fill `actually_viewed: true`, `reviewer`, `notes`.
+  rows: [{"side": "left", "frame": FRAME, "state": "contact", "phase": "task_phase",
+          "visibility": "clear", "confidence": "medium", "notes": "visible evidence"}]
+  state: free | approach | contact | hold | slide | release | regrasp | transition | unknown
+  visibility: clear | partial | occluded; confidence: high | medium | low.
+  First round covers all overview frames and both hands plus `summary: {"left": ..., "right": ...}`.
+  Optional `events`: [{"id": "event_v001", "side": "left", "interval": [FIRST, LAST],
+                       "single_transition": true, "meaning": "observed state change"}]
+  Optional `anchors`: [{"side": "right", "frame": FRAME, "reason": "clear representative frame",
+                        "contact": ["index", "middle", "ring", "palm"], "free": ["pinky"]}]
+  `contact`/`free` provide soft grasp priors (lower priority than `--contacts`).
+  Withdraw an anchor later by posting the same side/frame with `"withdrawn": true` and `reason`.
+  All images, boards, and readings bind SHA-256 hashes (updates save new files; never overwrite).
+
+next <TASK_DIR>/active_v001
+  Returns per-event `status`, next `frames`, current `interval`, and selected anchors.
+
+board <TASK_DIR>/active_v001 <TASK_DIR>/detail_request_v001.json
+  request: {"id": "detail_v001", "kind": "detail", "side": "both",
+            "frames": [FRAME1, FRAME2], "bbox_xyxy": [X0, Y0, X1, Y1]}
+  Up to 9 strictly increasing frames; optional `bbox_xyxy` in source pixels preserving wrist + object context.
+
+enhance <ACTIVE_DIR> <TASK_DIR>/enhance_request_v001.json
+  request: {"id": "right_reference_v001", "side": "right", "frame": FRAME, "bbox_xyxy": [X0, Y0, X1, Y1]}
+  Emits `request.json`, `source_crop.png`, `edit_canvas.png`, `temporal_context.jpg`, `review.template.json`.
+  Register enlarged source crop via `reference-upscale` (no synthetic finger drawing), or an audited
+  edited image via `reference-image`.
+
+reference-review <TASK_DIR>/active_v001 <TASK_DIR>/reference_review_v001.json
+  Fill `job`, `image`, `actually_viewed`, `reviewer`, `notes`, `decision` (`pass|reject|uncertain`),
+  `confidence` in `(0, 1]`, and all 6 checks (`same_pose`, `side_identity`, `finger_anatomy`,
+  `object_and_occlusion`, `same_framing`, `landmark_alignment`).
+
+export <TASK_DIR>/active_v001 <TASK_DIR>/export_v001
+  Writes `semantics.json` and `generated_hands.json`. Run AnyHand into a fresh output dir:
+    python -B -m obj_retarget.workflow.anyhand_worker --request <TASK_DIR>/anyhand_request.json
+
+Unit tests: `../bin/py-recon -m pytest tests/workflow/test_active_vision.py -q`
