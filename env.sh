@@ -43,8 +43,10 @@ export HMH_RUFF_BIN="$(_hmh_pick_bin "${HMH_RUFF_BIN:-${RUFF_BIN:-}}" \
     "ruff")"
 
 # Agent backends (Sol via Codex CLI, Neon via AGY CLI)
-export HMH_SOL_MODEL="${HMH_SOL_MODEL:-${OBJ_RETARGET_CODEX_MODEL:-gpt-5.4}}"
-export HMH_NEON_MODEL="${HMH_NEON_MODEL:-${OBJ_RETARGET_AGY_MODEL:-gemini-3.1-pro-high}}"
+export HMH_SOL_MODEL="${HMH_SOL_MODEL:-${OBJ_RETARGET_CODEX_MODEL:-gpt-6.2-sol}}"
+export HMH_SOL_EFFORT="${HMH_SOL_EFFORT:-${OBJ_RETARGET_CODEX_EFFORT:-max}}"
+export HMH_NEON_MODEL="${HMH_NEON_MODEL:-${OBJ_RETARGET_AGY_MODEL:-gemini-4-neon-high}}"
+export HMH_NEON_EFFORT="${HMH_NEON_EFFORT:-${OBJ_RETARGET_AGY_EFFORT:-high}}"
 export OBJ_RETARGET_CODEX_MODEL="${HMH_SOL_MODEL}"
 export OBJ_RETARGET_AGY_MODEL="${HMH_NEON_MODEL}"
 

@@ -170,7 +170,7 @@ def _run_codex_room_refinement(room_dir: Path, context_dir: Path, gpu_id: int) -
             "-p",
             prompt,
             "--model",
-            model or os.environ.get("A3_SCENE_AGENT_MODEL", "gemini-3.1-pro-high"),
+            model or os.environ.get("HMH_NEON_MODEL") or os.environ.get("A3_SCENE_AGENT_MODEL", "gemini-4-neon-high"),
             "--effort",
             effort or os.environ.get("A3_SCENE_AGENT_EFFORT", "high"),
             "--dangerously-skip-permissions",

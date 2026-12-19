@@ -6,10 +6,12 @@ import os
 # video from its handoff to its delivery (one MP4, or chained across VIDEO_LEGS). backend: agy (`agy -p`), codex
 # (`codex exec`) or claude (`claude -p`); a batch's pipeline.json overrides them per tier ("tiers") and per stage
 # ("stage_agents"): agents.model
-_CODEX_MODEL = os.environ.get('HMH_SOL_MODEL') or os.environ.get('OBJ_RETARGET_CODEX_MODEL', 'gpt-5.4')
-_AGY_MODEL = os.environ.get('HMH_NEON_MODEL') or os.environ.get('OBJ_RETARGET_AGY_MODEL', 'gemini-3.1-pro-high')
-CODEX_VIDEO = dict(backend='codex', model=_CODEX_MODEL, effort='high')
-AGY_VIDEO = dict(backend='agy', model=_AGY_MODEL, effort='high')
+_CODEX_MODEL = os.environ.get('HMH_SOL_MODEL') or os.environ.get('OBJ_RETARGET_CODEX_MODEL', 'gpt-6.2-sol')
+_CODEX_EFFORT = os.environ.get('HMH_SOL_EFFORT') or os.environ.get('OBJ_RETARGET_CODEX_EFFORT', 'max')
+_AGY_MODEL = os.environ.get('HMH_NEON_MODEL') or os.environ.get('OBJ_RETARGET_AGY_MODEL', 'gemini-4-neon-high')
+_AGY_EFFORT = os.environ.get('HMH_NEON_EFFORT') or os.environ.get('OBJ_RETARGET_AGY_EFFORT', 'high')
+CODEX_VIDEO = dict(backend='codex', model=_CODEX_MODEL, effort=_CODEX_EFFORT)
+AGY_VIDEO = dict(backend='agy', model=_AGY_MODEL, effort=_AGY_EFFORT)
 
 TIERS = dict(T1=dict(backend='codex', model=_CODEX_MODEL, effort='high'),
              T2=dict(backend='codex', model=_CODEX_MODEL, effort='high'),

@@ -64,15 +64,15 @@ Configure tiers and per-stage overrides in `pipeline/pipeline.json` (priority: `
 ```json
 {
   "tiers": {
-    "T1": {"backend": "agy",   "model": "gemini-3.1-pro-high", "effort": "medium"},
-    "T2": {"backend": "agy",   "model": "gemini-3.1-pro-high", "effort": "high"},
-    "T3": {"backend": "agy",   "model": "gemini-3.1-pro-high", "effort": "high"},
-    "TV": {"backend": "codex", "model": "gpt-5.4",             "effort": "high"}
+    "T1": {"backend": "agy",   "model": "gemini-4-neon-high", "effort": "medium"},
+    "T2": {"backend": "agy",   "model": "gemini-4-neon-high", "effort": "high"},
+    "T3": {"backend": "agy",   "model": "gemini-4-neon-high", "effort": "high"},
+    "TV": {"backend": "codex", "model": "gpt-6.2-sol",        "effort": "max"}
   },
   "stage_agents": {
-    "mesh":          {"backend": "codex", "model": "gpt-5.4",             "effort": "high"},
-    "video.hands":   {"backend": "agy",   "model": "gemini-3.1-pro-high", "effort": "high"},
-    "video.deliver": {"backend": "agy",   "model": "gemini-3.1-pro-high", "effort": "high"}
+    "mesh":          {"backend": "codex", "model": "gpt-6.2-sol",        "effort": "max"},
+    "video.hands":   {"backend": "agy",   "model": "gemini-4-neon-high", "effort": "high"},
+    "video.deliver": {"backend": "agy",   "model": "gemini-4-neon-high", "effort": "high"}
   }
 }
 ```

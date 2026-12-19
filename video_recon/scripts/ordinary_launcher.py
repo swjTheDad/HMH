@@ -23,10 +23,10 @@ CODE_DEFAULT = Path(__file__).resolve().parents[1]
 ROOT = Path(os.environ.get("OBJ_RETARGET_HARNESS_ROOT", str(CODE_DEFAULT.parent)))
 PYTHON = os.environ.get("CARI4D_PYTHON", sys.executable)
 AGY_BIN = os.environ.get("AGY_BIN") or shutil.which("agy") or str(Path.home() / ".local/bin/agy")
-DEFAULT_MODEL = os.environ.get("HMH_NEON_MODEL") or os.environ.get("OBJ_RETARGET_AGY_MODEL", "gemini-3.1-pro-high")
+DEFAULT_MODEL = os.environ.get("HMH_NEON_MODEL") or os.environ.get("OBJ_RETARGET_AGY_MODEL", "gemini-4-neon-high")
 DEFAULT_EFFORT = os.environ.get("HMH_NEON_EFFORT") or os.environ.get("OBJ_RETARGET_AGY_EFFORT", "high")
-DEFAULT_VIDEO_MODEL = os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-5.4")
-DEFAULT_VIDEO_EFFORT = os.environ.get("HMH_SOL_EFFORT") or os.environ.get("OBJ_RETARGET_CODEX_EFFORT", "high")
+DEFAULT_VIDEO_MODEL = os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-6.2-sol")
+DEFAULT_VIDEO_EFFORT = os.environ.get("HMH_SOL_EFFORT") or os.environ.get("OBJ_RETARGET_CODEX_EFFORT", "max")
 BLENDER_PORT_BASE = int(os.environ.get("OBJ_RETARGET_BLENDER_PORT_BASE", "11400"))
 BUDGET = int(os.environ.get("OBJ_RETARGET_BUDGET_S", "2700"))
 

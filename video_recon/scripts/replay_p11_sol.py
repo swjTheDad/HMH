@@ -43,8 +43,8 @@ def setup_p11_replay(
     case_name: str,
     gpus: list[str],
     video_backend: str = "codex",
-    video_model: str = os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-5.4"),
-    video_effort: str = os.environ.get("HMH_SOL_EFFORT") or os.environ.get("OBJ_RETARGET_CODEX_EFFORT", "high"),
+    video_model: str = os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-6.2-sol"),
+    video_effort: str = os.environ.get("HMH_SOL_EFFORT") or os.environ.get("OBJ_RETARGET_CODEX_EFFORT", "max"),
     blender_port_base: int = BLENDER_PORT_BASE,
 ) -> tuple[Path, Path, dict[str, str]]:
     parent_batch = parent_batch.resolve()
@@ -142,8 +142,8 @@ def main() -> None:
     p.add_argument("--case-name", default="repro_p11_sol", help="Batch/execution name")
     p.add_argument("--gpus", default="0", help="Comma-separated GPU IDs")
     p.add_argument("--video-backend", default="codex", choices=("codex", "agy"))
-    p.add_argument("--video-model", default=os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-5.4"))
-    p.add_argument("--video-effort", default="high")
+    p.add_argument("--video-model", default=os.environ.get("HMH_SOL_MODEL") or os.environ.get("OBJ_RETARGET_CODEX_MODEL", "gpt-6.2-sol"))
+    p.add_argument("--video-effort", default=os.environ.get("HMH_SOL_EFFORT") or os.environ.get("OBJ_RETARGET_CODEX_EFFORT", "max"))
     p.add_argument("--blender-port-base", type=int, default=11400)
     p.add_argument("--setup-only", action="store_true")
     p.add_argument("--resume", action="store_true")

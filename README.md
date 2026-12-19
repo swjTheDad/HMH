@@ -116,8 +116,8 @@ HMH commits **zero symlinks** and **zero machine-specific paths**. All data, thi
 | `HMH_DATA_ROOT` | `${HMH_ROOT}/data` | Downloaded model weights, SMPL-X, and robot assets (see [`configs/external_manifest.json`](configs/external_manifest.json)) |
 | `HMH_WORK_ROOT` | `${HMH_ROOT}/work` | Run outputs, batches, clips, checkpoints, and renders |
 | `HMH_EXTERNAL_ROOT` | `${HMH_ROOT}/video_recon/external` | Cloned third-party perception repos (`sam3`, `da3`, `human3r`, `hunyuan2mv`, `dinov2`, `moge`, `hamer`, `sapiens`) |
-| `HMH_SOL_MODEL` | `gpt-5.4` | Model identifier for the **Sol** (`codex`) agent backend |
-| `HMH_NEON_MODEL` | `gemini-3.1-pro-high` | Model identifier for the **Neon** (`agy`) agent backend |
+| `HMH_SOL_MODEL` | `gpt-6.2-sol` | Model identifier for the **Sol** (`codex`) agent backend |
+| `HMH_NEON_MODEL` | `gemini-4-neon-high` | Model identifier for the **Neon** (`agy`) agent backend |
 
 Activate the environment and run the sanity check:
 
